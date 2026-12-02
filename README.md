@@ -4,7 +4,7 @@ The rules engine that computes patent office deadlines for the FlowLeap Firm Rec
 
 The library is TypeScript compiled to ESM JavaScript in `dist/`, with type declarations. It has no runtime dependencies. It runs on Node 22 or later.
 
-> **No attorney has signed off a rule version yet.** Every rule has `reviewedBy: null`. Do not use a due date from this library as the only source for a real deadline. A person must check each date.
+> **No attorney has signed off a rule version yet.** Every rule and every renewal rule has `reviewedBy: null`. Do not use a due date from this library as the only source for a real deadline. A person must check each date.
 
 ## Install
 
@@ -17,7 +17,7 @@ npm install github:flowleap-ai/flowleap-deadlines#<commit>
 ## Use
 
 ```js
-import { epoCalendars, parseEventCode, parseLocalDate, rulesFor } from 'flowleap-deadlines';
+import { epoCalendars, parseEventCode, parseLocalDate, renewalRules, rulesFor } from 'flowleap-deadlines';
 
 const event = parseEventCode('EPO:R71(3)');
 for (const rule of rulesFor(event)) {
@@ -31,6 +31,11 @@ for (const rule of rulesFor(a94)) {
   rule.compute({ event: a94, documentDate: parseLocalDate('2026-06-09'), receivedAt: null, periodMonths: 4 }, epoCalendars);
   // { ok: true, due: '2026-10-09', ... }
 }
+
+const [renewal] = renewalRules;
+const schedule = renewal.schedule({ filingDate: parseLocalDate('2023-06-15') }, epoCalendars);
+// { ok: true, years: [{ ok: true, year: 3, payTo: 'EPO', earliestPayment: '2024-12-31', due: '2025-06-30',
+//   lastDayWithoutSurcharge: '2025-06-30', graceEnd: '2026-01-02', surcharges: [...], trace: [...], notes: [] }, ...] }
 ```
 
 Parse each external value at your boundary. `parseLocalDate` accepts only a real date written `YYYY-MM-DD`. `parseEventCode` accepts only `<OFFICE>:<code>`. Both throw `RangeError` for other text. `compute` parses its input again, because a JavaScript caller can pass a value that was never parsed, and refuses it with `invalid-input`.
@@ -81,10 +86,72 @@ The library never guesses a date. It refuses with a named error:
 |---|---|---|---|---|---|
 | `ep.r71-3.grant-communication` | 1 | `EPO:R71(3)` | 4 months from the date the document bears, then Rule 134(1) | from 2023-11-01 | [R.71](https://www.epo.org/en/legal/epc/2020/r71.html), [R.126](https://www.epo.org/en/legal/epc/2020/r126.html), [R.127](https://www.epo.org/en/legal/epc/2020/r127.html), [R.131](https://www.epo.org/en/legal/epc/2020/r131.html), [R.134](https://www.epo.org/en/legal/epc/2020/r134.html), [OJ EPO 2022, A101](https://www.epo.org/en/legal/official-journal/2022/11/a101), [OJ EPO 2023, A29](https://www.epo.org/en/legal/official-journal/2023/03/a29) |
 | `ep.a94-3.examination-communication` | 1 | `EPO:A94(3)` | `periodMonths` (2 to 6 months, set in the communication) from the date the document bears, then Rule 134(1) | from 2023-11-01 | [Art.94](https://www.epo.org/en/legal/epc/2020/a94.html), [R.71](https://www.epo.org/en/legal/epc/2020/r71.html), [R.126](https://www.epo.org/en/legal/epc/2020/r126.html), [R.127](https://www.epo.org/en/legal/epc/2020/r127.html), [R.131](https://www.epo.org/en/legal/epc/2020/r131.html), [R.132](https://www.epo.org/en/legal/epc/2020/r132.html), [R.134](https://www.epo.org/en/legal/epc/2020/r134.html), [OJ EPO 2022, A101](https://www.epo.org/en/legal/official-journal/2022/11/a101), [OJ EPO 2023, A29](https://www.epo.org/en/legal/official-journal/2023/03/a29), [Guidelines E-VIII, 1.2](https://www.epo.org/en/legal/guidelines-epc/2026/e_viii_1_2.html) |
+| `ep.renewal.application` | 1 | the facts of the application (renewal schedule) | years 3 to 20: earliest day, due date, end of grace, 50 % additional fee | from 2018-04-01 (earliest day of the year) | [Art.63](https://www.epo.org/en/legal/epc/2020/a63.html), [Art.76](https://www.epo.org/en/legal/epc/2020/a76.html), [Art.86](https://www.epo.org/en/legal/epc/2020/a86.html), [Art.122](https://www.epo.org/en/legal/epc/2020/a122.html), [R.51](https://www.epo.org/en/legal/epc/2020/r51.html), [R.131](https://www.epo.org/en/legal/epc/2020/r131.html), [R.134](https://www.epo.org/en/legal/epc/2020/r134.html), [R.159](https://www.epo.org/en/legal/epc/2020/r159.html), [Art. 2 RFees](https://www.epo.org/en/legal/epc/2020/f2.html), [OJ EPO 2018, A2](https://www.epo.org/en/legal/official-journal/2018/01/a2.html), [Guidelines A-X, 5.2.4](https://www.epo.org/en/legal/guidelines-epc/2026/a_x_5_2_4.html), [Guidelines A-IV, 1.4.3](https://www.epo.org/en/legal/guidelines-epc/2026/a_iv_1_4_3.html), [J 4/91](https://www.epo.org/en/boards-of-appeal/decisions/j910004ep1) |
 
 Both version 1 rules start on 1 November 2023 because the delivery rules of Rule 126(2) and Rule 127(2) EPC changed on that day. They apply to documents to be notified on or after that day (CA/D 10/22, Article 3, OJ EPO 2022, A101), and the date that the document bears decides (OJ EPO 2023, A29, section V). Version 1 does not compute remedies, a disruption under Rule 134(2) EPC, an extension under Rule 134(5) EPC, or an extension under the second sentence of Rule 134(1) EPC when the EPO's electronic filing services cannot receive documents. The EPO announces such an outage in a separate notice; a person must check for one.
 
 The law does not fix the period of an Art. 94(3) communication. Rule 71(1) EPC says "within a period to be specified", and Rule 132(2) EPC limits a period that the EPO specifies to two to four months, in certain circumstances up to six months. The communication must state the period (Guidelines C-III, 4.2). In practice it is four months for substantive matters and two months for minor or formal deficiencies (Guidelines E-VIII, 1.2). `ep.a94-3.examination-communication` version 1 therefore takes the period as `periodMonths` and refuses a trigger without it. Version 1 does not compute an extension on request under Rule 132(2) EPC: the EPO tells the parties the new time limit, which counts from the start of the original period (Guidelines E-VIII, 1.6.1). `remedies` is empty, but the law has further processing for a missed reply (Article 121 EPC, Rule 135 EPC, Guidelines C-III, 4.2 and E-VIII, 2).
+
+## Renewal schedules
+
+A renewal rule is a second kind of rule. It does not compute one period from one event. It gives every renewal year of a matter from its facts. `renewalRules` lists every renewal rule version; old versions stay.
+
+`rule.schedule(facts, calendars)` reads these facts. Give only facts that the file proves:
+
+| Fact | Meaning | Source |
+|---|---|---|
+| `filingDate` | The date of filing. For a divisional application, the date of filing of the earlier (root) application. For a Euro-PCT application, the international filing date. | Art. 80, Art. 76(1), Art. 153(2) EPC |
+| `euroPct: { priorityDate }` | A Euro-PCT application, with its earliest priority date or `null`. | Rule 159(1) EPC |
+| `divisional: { filedOn }` | A divisional application, with the day on which it was actually filed. | Rule 51(3) EPC |
+| `reEstablishment: { lossOfRights, notifiedOn }` | Re-establishment of rights after a missed time limit: the day of the loss of rights and the date of notification of the decision. | Art. 122, Rule 51(4) EPC |
+
+A schedule has one of two forms:
+
+- `{ ok: true, years }`. Each year is `{ ok: true, year, payTo, rule, earliestPayment, due, lastDayWithoutSurcharge, graceEnd, surcharges, trace, notes }`, or `{ ok: false, year, payTo, rule, error, detail }` for a year that the library cannot compute. `rule` names the rule id and version that made the year. A payment before `earliestPayment` is not valid. `graceEnd` is the last day of payment with the surcharge. Each surcharge gives the days it applies to, a share of the fee, and its legal source. The library holds no fee amount.
+- `{ ok: false, error: 'invalid-input', detail }`. The facts are not valid, for example a divisional application filed before its parent, or a Euro-PCT application that is also a divisional application.
+
+A year is refused alone, with `calendar-missing` when it needs a calendar that is not loaded, or `rule-not-effective` when its earliest day of payment is outside the rule version. The other years stay. A year that ends in a year without a calendar gets its dates when FlowLeap ships that calendar.
+
+The trace steps of a renewal year:
+
+| `op` | Step |
+|---|---|
+| `anniversary` | From the date of filing to the anniversary that starts the year (Art. 86(1) EPC). |
+| `due` | The due date: the last day of the month containing the anniversary (Rule 51(1) EPC). |
+| `earliest` | The earliest day of payment, or a later earliest day that an event gives. |
+| `euro-pct-deferral` | The due date of the 3rd year moves to the end of the 31-month period (Rule 159(1)(g) EPC). |
+| `divisional`, `re-establishment` | The due date or the grace that the event gives (Rule 51(3), Rule 51(4) EPC). |
+| `window` | The four months without the additional fee (Rule 51(3), Rule 51(4)(a) EPC). |
+| `grace` | The end of the six months of grace before Rule 134(1) EPC (Rule 51(2) EPC). |
+| `closure-roll` | Rule 134(1) EPC, as for the other rules. |
+
+### `ep.renewal.application` version 1
+
+The renewal fees of a European patent application, paid to the EPO, for years 3 to 20.
+
+| Date | Rule | Source |
+|---|---|---|
+| Due date | The last day of the month containing the anniversary of the date of filing that starts the year: the 3rd year after the 2nd anniversary. | Art. 86(1), Rule 51(1) EPC, first sentence |
+| Earliest day | 6 months before the due date for the 3rd year, 3 months for later years, from the last day of a month to the last day of a month: due 30.11.2018, earliest 31.05.2018. A payment before it is not valid. | Rule 51(1) EPC, second and third sentences; Guidelines A-X, 5.2.4, Example A |
+| Last day without the additional fee | The due date. When the due date is a closed day, a note gives the next open day (see the open questions). | Rule 51(1) EPC |
+| End of grace | The last day of the sixth month after the due date, then Rule 134(1) EPC. The six months start on the due date even when it is a closed day. | Rule 51(2) EPC; J 4/91; Guidelines A-X, 5.2.4 |
+| Surcharge | 50 % of the belated renewal fee, from the day after the last day without it to the end of grace. | Rule 51(2) EPC; Art. 2(1), item 5, RFees |
+| Euro-PCT | When the 3rd-year fee falls due before the end of the 31 months from the priority date (or the filing date), the due date is the end of the 31 months. Payment without the additional fee to that day after Rule 134(1) EPC; grace six months from the deferred due date (Rule 131(4) EPC). | Rule 159(1)(g) EPC; Guidelines A-X, 5.2.4; J 1/89 |
+| Divisional | The years count from the date of filing of the earlier application. A fee already due when the divisional is filed falls due on its filing; it and a fee due within four months of the filing are paid within the four months without the additional fee. The grace of a fee already due is six months from the filing (Rule 131(4) EPC); of a later fee, six months from its own due date. No earliest day before the filing. | Art. 76(1), Rule 51(3) EPC; Guidelines A-IV, 1.4.3 |
+| Re-establishment | (a) A fee that would have fallen due after the loss of rights, up to and including the notification of the decision, falls due on the notification; it and a fee due within four months of the notification are paid within the four months without the additional fee. (b) A fee already due on the loss of rights, whose grace had not expired, may be paid with the additional fee within six months of the notification. | Rule 51(4) EPC |
+
+Version 1 applies to a year whose earliest day of payment, after the events, is on or after 1 April 2018: the amended Rule 51(1) EPC applies to a renewal fee paid on or after that day (CA/D 13/17, Art. 3, OJ EPO 2018, A2). So the back fees of a divisional of an old parent, which fall due on its filing, get their dates. Version 1 does not know the mention of grant (Art. 86(2) EPC), a new application under Art. 61(1)(b) EPC (Rule 51(6) EPC), a petition for review (Rule 51(5) EPC), an interruption of the proceedings (Rule 142(4) EPC: the time limits for renewal fees do not start again; Guidelines E-VIII, 1.4), or the reductions for micro-entities.
+
+### Open questions for an attorney
+
+The official texts do not settle these points. The library takes the earliest safe reading and gives a note of kind `open-question` or `closed-due-date`. An attorney must decide each one before version 1 is reviewed.
+
+1. **A due date on a closed day.** Guidelines A-X, 5.2.4 and J 4/91 (headnote 2) say that the six months of grace start on the last day of the month "even if" Rule 134(1) EPC applies. Commentators say that a payment on the next open day is without the additional fee. No official text that we read says so in clear words. The library keeps the due date as the last day without the additional fee, and gives a `closed-due-date` note with the next open day.
+2. **The earliest day after a Euro-PCT deferral.** Rule 51(1) EPC counts the six months of prepayment from the day the fee "falls due". The library counts them from the deferred due date (the later day), not from the due date of Rule 51(1).
+3. **A 31-month period that ends on a closed day.** Rule 134(1) EPC extends the period. The texts do not say whether the grace then counts from the end of the 31 months or from the extended day. The library counts from the end of the 31 months.
+4. **A divisional filed on the due date of a fee.** Is that fee "already due" on the filing (grace six months from the filing day) or "due within four months" (grace to the end of the sixth month)? The library takes "already due", whose grace can end up to three days earlier (due 2025-02-28: 2025-08-28, not 2025-08-31).
+5. **A due date reached only by the extension of the four months.** When the four months of Rule 51(3) or Rule 51(4)(a) EPC end on a closed day and Rule 134(1) EPC extends them past the end of a month, the library does not treat a fee due on that month end as due "within four months".
+6. **Re-establishment.** Rule 51(4)(a) EPC does not say from which day the fee may be validly paid; the library takes the day of the notification. A fee due on the day of the loss of rights fits both (a) and (b); the library applies (b), which has no time without the additional fee. When the loss of rights occurs on the last day of grace of a fee, the texts do not say whether its grace "has not yet expired"; the library does not apply (b) and gives a note.
 
 ## Calendars
 
@@ -151,11 +218,34 @@ The cases of `ep.a94-3.examination-communication` version 1. Each case in the fi
 
 The file has more cases for three and five months, month ends with two and six months, a day on which only The Hague is closed, the seven-day boundary of late receipt, and a late receipt when the period ends on a Saturday. `test/oracle.test.mjs` compares the rule with the oracle for every document date from 2023-09-01 to 2027-12-31 and every period from 2 to 6 months.
 
+The cases of `ep.renewal.application` version 1. Each case gives the years that it checks, with the earliest day, the due date, the last day without the additional fee, the end of grace and the kinds of the notes, derived by hand:
+
+| Case | Facts | Result |
+|---|---|---|
+| Plain | filing 2023-06-15 | year 3: 2024-12-31, 2025-06-30, grace 2026-01-02 (closure); year 4: grace 2027-01-04; year 5 and later: `calendar-missing` |
+| Closed due dates | filing 2023-05-02 | due 2025-05-31 (Sat) and 2026-05-31 (Sun) stay, with a note |
+| Before 1 April 2018 | filing 2015-06-15 | years 3 and 4 `rule-not-effective` (earliest 2018-03-31), year 5 `calendar-missing` |
+| Divisional, back fee and a fee in the four months | parent 2022-09-10, filed 2025-08-20 | year 3 due 2025-08-20, both without the additional fee to 2025-12-22 |
+| Divisional, earliest day | parent 2023-01-10, filed 2024-09-01 | year 3 earliest 2024-09-01 |
+| Divisional of a parent of 2015 | parent 2015-03-10, filed 2025-08-20 | years 3 to 11 due 2025-08-20, to 2025-12-22 |
+| Divisional, only Rule 134(1) reaches the due date | parent 2022-12-05, filed 2025-08-30 | year 4 keeps 2025-12-31, with an open question |
+| Divisional filed on a due date | parent 2023-04-10, filed 2025-04-30 | already due; grace 2025-10-30, with an open question |
+| Divisional, due on the last day of the four months | parent 2022-09-12, filed 2025-05-30 | year 4 within the four months |
+| Euro-PCT deferral | no priority, filing 2023-09-05 | due 2026-04-05, without the additional fee to 2026-04-07, grace 2026-10-05 |
+| Euro-PCT, no deferral | priority 2023-01-10, filing 2024-01-08 | due 2026-01-31 |
+| Re-establishment (a) | loss 2025-01-20, notified 2025-06-10 | year 3 due 2025-06-10, to 2025-10-10, grace 2025-12-10 |
+| Re-establishment (b) | loss 2025-05-15, notified 2025-07-01 | year 3 grace 2026-01-02 |
+| Re-establishment, a fee in the four months | loss 2025-07-01, notified 2025-08-05 | year 3 without the additional fee to 2025-12-05 |
+| Re-establishment, loss on the last day of grace | loss 2025-09-30 | no change, with an open question |
+| Invalid facts | five cases | `invalid-input` |
+
+`test/renewal.test.mjs` checks the examples of Guidelines A-X, 5.2.4 and A-IV, 1.4.3 with calendars that close only weekends (the A-IV example moves 28 years later, which keeps every weekday), each trace step and its citation, and the refusals. `test/oracle.test.mjs` compares each year with an oracle written from the text, for every filing date from 2016-01-01 to 2025-12-31.
+
 ## Add a rule version
 
 1. Do not change a released rule version. A change of the law, or of our reading of it, is a new version.
-2. Add the file `src/rules/<rule id>.v<version>.ts`. Make the rule with `defineRule`. Give the legal sources with their URLs, `effectiveFrom`, `effectiveTo`, the triggers, and `reviewedBy`. When the office sets the period in the document, give `setPeriod` with the range that the law allows; `due` then gets the checked `periodMonths`. When the new version replaces an old one, set `effectiveTo` of the old version to the day before `effectiveFrom` of the new version.
-3. Add the rule to `rules` in `src/index.ts`.
+2. Add the file `src/rules/<rule id>.v<version>.ts`. Make the rule with `defineRule`, or a renewal rule with `defineRenewalRule`. Give the legal sources with their URLs, `effectiveFrom`, `effectiveTo`, the triggers, and `reviewedBy`. When the office sets the period in the document, give `setPeriod` with the range that the law allows; `due` then gets the checked `periodMonths`. When the new version replaces an old one, set `effectiveTo` of the old version to the day before `effectiveFrom` of the new version.
+3. Add the rule to `rules` (or `renewalRules`) in `src/index.ts`.
 4. Write `cases/<rule id>.v<version>.json` first. Derive each expected date from the legal text, not from a run of the code.
 5. Run `npm run build` and `npm test`. Commit `dist/` with the source.
 
@@ -177,7 +267,7 @@ npm test
 
 ## Sources
 
-The closing days and the legal citations come from the European Patent Office: the European Patent Convention, the Guidelines for Examination in the EPO (April 2026 edition), OJ EPO 2022, A101, OJ EPO 2023, A29, OJ EPO 2024, A91, OJ EPO 2025, A40, OJ EPO 2026, A30, and the EPO notice of 11 December 2025, all on [epo.org](https://www.epo.org). Source: European Patent Office.
+The closing days and the legal citations come from the European Patent Office: the European Patent Convention, the Rules relating to Fees, the Guidelines for Examination in the EPO (April 2026 edition), the decision J 4/91 of the Legal Board of Appeal, OJ EPO 2018, A2, OJ EPO 2022, A101, OJ EPO 2023, A29, OJ EPO 2024, A91, OJ EPO 2025, A40, OJ EPO 2026, A30, and the EPO notice of 11 December 2025, all on [epo.org](https://www.epo.org). Source: European Patent Office.
 
 ## License
 

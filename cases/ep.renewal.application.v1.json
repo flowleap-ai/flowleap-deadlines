@@ -1,0 +1,586 @@
+{
+  "rule": "ep.renewal.application",
+  "version": 1,
+  "note": "Each case lists the years that it checks. A year gives the earliest day of payment, the due date, the last day without the additional fee, the end of grace, and the kinds of its notes; or the error of the year. Every case gives 18 years (3 to 20). The dates were derived by hand from the EPC, the Guidelines and the EPO calendars, not from a run of the code.",
+  "cases": [
+    {
+      "name": "Plain application filed 15 June 2023: years 3 and 4, then no calendar for 2028",
+      "derivation": [
+        "Art. 86(1), R.51(1) EPC: year 3 starts after the 2nd anniversary, 2025-06-15; the fee is due on the last day of that month, 2025-06-30 (Mon).",
+        "R.51(1) EPC, 2nd sentence; Guidelines A-X, 5.2.4, Example A (due 30.11.2018, earliest 31.05.2018): earliest 2024-12-31.",
+        "R.51(2) EPC; J 4/91; Guidelines A-X, 5.2.4: grace to the last day of the 6th month after the due date, 2025-12-31. OJ EPO 2024, A91: 31.12.2025 is closed; OJ EPO 2025, A40: 01.01.2026 is closed; 02.01.2026 (Fri) is open. R.134(1) EPC: grace ends 2026-01-02.",
+        "Year 4: due 2026-06-30 (Tue), earliest three months before, 2026-03-31 (R.51(1), 3rd sentence). Grace 2026-12-31 is closed (OJ EPO 2025, A40); 01.01.2027 closed (OJ EPO 2026, A30); 2 and 3 January are a weekend; grace ends 2027-01-04 (Mon).",
+        "Year 5: grace 2027-12-31 is closed (OJ EPO 2026, A30), and the next day is in 2028, for which no calendar is loaded: calendar-missing. Years 6 to 20 end in later years: calendar-missing."
+      ],
+      "facts": {
+        "filingDate": "2023-06-15"
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2024-12-31",
+            "due": "2025-06-30",
+            "lastDayWithoutSurcharge": "2025-06-30",
+            "graceEnd": "2026-01-02",
+            "notes": []
+          },
+          "4": {
+            "earliestPayment": "2026-03-31",
+            "due": "2026-06-30",
+            "lastDayWithoutSurcharge": "2026-06-30",
+            "graceEnd": "2027-01-04",
+            "notes": []
+          },
+          "5": {
+            "error": "calendar-missing"
+          },
+          "20": {
+            "error": "calendar-missing"
+          }
+        }
+      }
+    },
+    {
+      "name": "Due date on a Saturday and on a Sunday: the library keeps the due date and gives a note",
+      "derivation": [
+        "Filing 2023-05-02. Year 3: due 2025-05-31, a Saturday. Earliest 2024-11-30 (six months, month end to month end). Grace 2025-11-30 is a Sunday; R.134(1) EPC: 2025-12-01 (Mon).",
+        "The due date is closed. R.134(1) EPC may let a payment on 2025-06-02 (Mon) be without the additional fee (Guidelines A-X, 5.2.4; J 4/91, headnote 2), but no text that we read says so in clear words. The library keeps 2025-05-31 and gives a closed-due-date note.",
+        "Year 4: due 2026-05-31, a Sunday: note. Earliest 2026-02-28. Grace 2026-11-30 (Mon), open."
+      ],
+      "facts": {
+        "filingDate": "2023-05-02"
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2024-11-30",
+            "due": "2025-05-31",
+            "lastDayWithoutSurcharge": "2025-05-31",
+            "graceEnd": "2025-12-01",
+            "notes": [
+              "closed-due-date"
+            ]
+          },
+          "4": {
+            "earliestPayment": "2026-02-28",
+            "due": "2026-05-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-11-30",
+            "notes": [
+              "closed-due-date"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Filing in 2015: years whose earliest day is before 1 April 2018 are outside version 1",
+      "derivation": [
+        "CA/D 13/17, Art. 3 (OJ EPO 2018, A2): the amended R.51(1) EPC applies to a renewal fee paid on or after 1 April 2018. Version 1 applies to a year whose earliest day of payment is on or after 2018-04-01.",
+        "Filing 2015-06-15. Year 3: earliest 2016-12-31: rule-not-effective. Year 4: due 2018-06-30, earliest 2018-03-31, one day before: rule-not-effective.",
+        "Year 5: due 2019-06-30, earliest 2019-03-31: effective, but no calendar for 2019 is loaded: calendar-missing."
+      ],
+      "facts": {
+        "filingDate": "2015-06-15"
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "error": "rule-not-effective"
+          },
+          "4": {
+            "error": "rule-not-effective"
+          },
+          "5": {
+            "error": "calendar-missing"
+          }
+        }
+      }
+    },
+    {
+      "name": "Divisional application filed 20 August 2025 on a parent of 10 September 2022",
+      "derivation": [
+        "Art. 76(1) EPC; Guidelines A-IV, 1.4.3: the years count from the parent's filing date, 2022-09-10.",
+        "Year 3 fell due on 2024-09-30, before the divisional was filed. R.51(3) EPC, 1st sentence: it falls due on the filing of the divisional, 2025-08-20; that day is also the earliest day.",
+        "R.51(3) EPC, 2nd sentence: payable without the additional fee within four months of the filing: 2025-12-20, a Saturday; R.134(1) EPC: 2025-12-22 (Mon, open; the closure starts on 24.12.2025).",
+        "R.51(3), 3rd sentence, and R.51(2) EPC: six months from the due date 2025-08-20 (R.131(4) EPC): 2026-02-20 (Fri, open). Compare A-IV, 1.4.3: filing 11.01.2011, grace 11.07.2011.",
+        "Year 4: due 2025-09-30, within the four months (2025-12-20): payable without the additional fee until 2025-12-22. Earliest by R.51(1): 2025-06-30, before the divisional existed: 2025-08-20. Grace from its own due date: 2026-03-31 (Tue). Compare A-IV, 1.4.3: 4th year due 31.03.2011, grace 30.09.2011.",
+        "Year 5: plain. Due 2026-09-30 (Wed), earliest 2026-06-30, grace 2027-03-31 (Wed, open; Easter 2027 is 26 to 29 March)."
+      ],
+      "facts": {
+        "filingDate": "2022-09-10",
+        "divisional": {
+          "filedOn": "2025-08-20"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-08-20",
+            "due": "2025-08-20",
+            "lastDayWithoutSurcharge": "2025-12-22",
+            "graceEnd": "2026-02-20",
+            "notes": []
+          },
+          "4": {
+            "earliestPayment": "2025-08-20",
+            "due": "2025-09-30",
+            "lastDayWithoutSurcharge": "2025-12-22",
+            "graceEnd": "2026-03-31",
+            "notes": []
+          },
+          "5": {
+            "earliestPayment": "2026-06-30",
+            "due": "2026-09-30",
+            "lastDayWithoutSurcharge": "2026-09-30",
+            "graceEnd": "2027-03-31",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Divisional: the 3rd-year fee falls due after the four months, but its earliest day is before the filing",
+      "derivation": [
+        "Parent filed 2023-01-10, divisional filed 2024-09-01. Year 3: due 2025-01-31 (Fri). The four months end on 2025-01-01 (closed; R.134(1) EPC: 2025-01-02), before the due date: no window.",
+        "R.51(1) EPC: earliest 2024-07-31, before the divisional existed. The earliest day is the filing day, 2024-09-01.",
+        "Grace: 2025-07-31 (Thu, open)."
+      ],
+      "facts": {
+        "filingDate": "2023-01-10",
+        "divisional": {
+          "filedOn": "2024-09-01"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2024-09-01",
+            "due": "2025-01-31",
+            "lastDayWithoutSurcharge": "2025-01-31",
+            "graceEnd": "2025-07-31",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Divisional: only the extension of the four months by Rule 134(1) reaches a due date",
+      "derivation": [
+        "Parent filed 2022-12-05, divisional filed 2025-08-30. Year 3 fell due on 2024-12-31: back fee, due and earliest 2025-08-30. Four months: 2025-12-30, closed; 31.12.2025 and 01.01.2026 closed; R.134(1) EPC: 2026-01-02. Grace: 2025-08-30 plus six months is 2026-02-28, a Saturday: 2026-03-02.",
+        "Year 4: due 2025-12-31. It is after the four months (2025-12-30) but before their extended end (2026-01-02). R.51(3) EPC says \"due within four months\"; the texts do not settle this case. The safe reading: no window. Last day without the additional fee 2025-12-31, an open question note, and a closed-due-date note (31.12.2025 is closed). Earliest 2025-09-30. Grace 2026-06-30 (Tue)."
+      ],
+      "facts": {
+        "filingDate": "2022-12-05",
+        "divisional": {
+          "filedOn": "2025-08-30"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-08-30",
+            "due": "2025-08-30",
+            "lastDayWithoutSurcharge": "2026-01-02",
+            "graceEnd": "2026-03-02",
+            "notes": []
+          },
+          "4": {
+            "earliestPayment": "2025-09-30",
+            "due": "2025-12-31",
+            "lastDayWithoutSurcharge": "2025-12-31",
+            "graceEnd": "2026-06-30",
+            "notes": [
+              "open-question",
+              "closed-due-date"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Euro-PCT without priority: the 3rd-year fee is deferred to the end of 31 months, which is closed",
+      "derivation": [
+        "International filing 2023-09-05, no priority. R.159(1) EPC: 31 months from the filing date end on 2026-04-05 (R.131(4) EPC), a Sunday.",
+        "R.51(1) EPC: year 3 would fall due on 2025-09-30, before 2026-04-05. Guidelines A-X, 5.2.4: the due date is deferred to the last day of the 31-month period, 2026-04-05.",
+        "R.134(1) EPC: 2026-04-05 Sunday, 2026-04-06 Easter Monday (OJ EPO 2025, A40); the period extends to 2026-04-07 (Tue), the last day without the additional fee.",
+        "Guidelines A-X, 5.2.4 and J 1/89: the six months of R.51(2) count from the deferred due date: 2026-10-05 (Mon). Open question: from 2026-04-05 or from 2026-04-07; the library takes 2026-04-05, the earlier end.",
+        "Open question: the six months of prepayment, from the plain or the deferred due date. The library takes the later first day, 2025-10-05.",
+        "Year 4: plain. Due 2026-09-30, earliest 2026-06-30, grace 2027-03-31."
+      ],
+      "facts": {
+        "filingDate": "2023-09-05",
+        "euroPct": {
+          "priorityDate": null
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-10-05",
+            "due": "2026-04-05",
+            "lastDayWithoutSurcharge": "2026-04-07",
+            "graceEnd": "2026-10-05",
+            "notes": [
+              "open-question",
+              "open-question"
+            ]
+          },
+          "4": {
+            "earliestPayment": "2026-06-30",
+            "due": "2026-09-30",
+            "lastDayWithoutSurcharge": "2026-09-30",
+            "graceEnd": "2027-03-31",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Euro-PCT with priority: the 31 months end before the due date, so no deferral",
+      "derivation": [
+        "Priority 2023-01-10, international filing 2024-01-08. R.159(1) EPC: 31 months from the priority date end on 2025-08-10. Compare Guidelines A-X, 5.2.4, Example B.",
+        "Year 3: due 2026-01-31, after 2025-08-10: no deferral. 2026-01-31 is a Saturday: closed-due-date note. Earliest 2025-07-31. Grace 2026-07-31 (Fri)."
+      ],
+      "facts": {
+        "filingDate": "2024-01-08",
+        "euroPct": {
+          "priorityDate": "2023-01-10"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-07-31",
+            "due": "2026-01-31",
+            "lastDayWithoutSurcharge": "2026-01-31",
+            "graceEnd": "2026-07-31",
+            "notes": [
+              "closed-due-date"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Re-establishment: a fee that would have fallen due during the loss of rights falls due on the notification",
+      "derivation": [
+        "Filing 2023-02-14. Loss of rights 2025-01-20; the decision re-establishing the rights is notified on 2025-06-10.",
+        "Year 3 would fall due on 2025-02-28, after the loss and before the notification. R.51(4)(a) EPC: it falls due on 2025-06-10. The rule does not say from which day it may be paid: the library takes 2025-06-10 (open question).",
+        "R.51(4)(a) EPC, 2nd sentence: payable without the additional fee within four months of the notification: 2025-10-10 (Fri, open). R.51(2) EPC: grace six months from the due date 2025-06-10: 2025-12-10 (Wed, open).",
+        "Year 4: due 2026-02-28 (Sat), after the four months: plain, with a closed-due-date note. Earliest 2025-11-30. Grace 2026-08-31 (Mon)."
+      ],
+      "facts": {
+        "filingDate": "2023-02-14",
+        "reEstablishment": {
+          "lossOfRights": "2025-01-20",
+          "notifiedOn": "2025-06-10"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-06-10",
+            "due": "2025-06-10",
+            "lastDayWithoutSurcharge": "2025-10-10",
+            "graceEnd": "2025-12-10",
+            "notes": [
+              "open-question"
+            ]
+          },
+          "4": {
+            "earliestPayment": "2025-11-30",
+            "due": "2026-02-28",
+            "lastDayWithoutSurcharge": "2026-02-28",
+            "graceEnd": "2026-08-31",
+            "notes": [
+              "closed-due-date"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Re-establishment: a fee already due on the loss of rights, in its grace, gets six months from the notification",
+      "derivation": [
+        "Filing 2023-03-20. Year 3 fell due on 2025-03-31 (Mon); its grace runs to 2025-09-30. The loss of rights occurs on 2025-05-15, in that grace. The decision is notified on 2025-07-01.",
+        "R.51(4)(b) EPC: the fee may still be paid within six months of the notification with the additional fee: 2026-01-01, closed (OJ EPO 2025, A40); R.134(1) EPC: 2026-01-02. The last day without the additional fee stays 2025-03-31.",
+        "Year 4: due 2026-03-31, not within four months of the notification (2025-11-01): plain. Earliest 2025-12-31, grace 2026-09-30."
+      ],
+      "facts": {
+        "filingDate": "2023-03-20",
+        "reEstablishment": {
+          "lossOfRights": "2025-05-15",
+          "notifiedOn": "2025-07-01"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2024-09-30",
+            "due": "2025-03-31",
+            "lastDayWithoutSurcharge": "2025-03-31",
+            "graceEnd": "2026-01-02",
+            "notes": []
+          },
+          "4": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Re-establishment: a fee that falls due within four months of the notification",
+      "derivation": [
+        "Filing 2023-08-14. Loss of rights 2025-07-01, notification 2025-08-05.",
+        "Year 3 falls due on 2025-08-31 (Sun), after the notification and within its four months (2025-12-05, Fri, open). R.51(4)(a) EPC, 2nd sentence: payable without the additional fee until 2025-12-05. The due date stays 2025-08-31.",
+        "R.51(2) EPC: grace from the due date, 2026-02-28 (Sat); R.134(1) EPC: 2026-03-02. Earliest 2025-02-28."
+      ],
+      "facts": {
+        "filingDate": "2023-08-14",
+        "reEstablishment": {
+          "lossOfRights": "2025-07-01",
+          "notifiedOn": "2025-08-05"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-02-28",
+            "due": "2025-08-31",
+            "lastDayWithoutSurcharge": "2025-12-05",
+            "graceEnd": "2026-03-02",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Divisional filed on the due date of a fee: treated as already due, with an open question",
+      "derivation": [
+        "Parent filed 2023-04-10, divisional filed 2025-04-30 (Wed). Year 3 falls due under R.51(1) EPC on 2025-04-30, the filing day.",
+        "R.51(3) EPC, 1st sentence, names fees \"already due ... at the date on which a divisional application is filed\". The texts do not say whether a fee due on that same day is one. Both readings give the same due date and the same four months.",
+        "Read as already due: grace six months from 2025-04-30 by R.131(4) EPC, 2025-10-30 (Thu). Read as due within the four months: grace to the last day of the sixth month, 2025-10-31 (J 4/91). The library takes the earlier end, 2025-10-30, and gives an open-question note.",
+        "Four months: 2025-08-30, a Saturday; R.134(1) EPC: 2025-09-01 (Mon). Earliest: the filing day, 2025-04-30."
+      ],
+      "facts": {
+        "filingDate": "2023-04-10",
+        "divisional": {
+          "filedOn": "2025-04-30"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-04-30",
+            "due": "2025-04-30",
+            "lastDayWithoutSurcharge": "2025-09-01",
+            "graceEnd": "2025-10-30",
+            "notes": [
+              "open-question"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Divisional: a fee due on the last day of the four months is within them",
+      "derivation": [
+        "Parent filed 2022-09-12, divisional filed 2025-05-30 (Fri). The four months end on 2025-09-30 (Tue, open) (R.51(3) EPC, R.131(4) EPC).",
+        "Year 3 fell due on 2024-09-30: back fee, due and earliest 2025-05-30, last day without the additional fee 2025-09-30, grace 2025-11-30 (Sun); R.134(1) EPC: 2025-12-01.",
+        "Year 4 falls due on 2025-09-30, the last day of the four months: \"within four months\", so payable without the additional fee until 2025-09-30. Earliest 2025-06-30, after the filing. Grace 2026-03-31 (Tue)."
+      ],
+      "facts": {
+        "filingDate": "2022-09-12",
+        "divisional": {
+          "filedOn": "2025-05-30"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-05-30",
+            "due": "2025-05-30",
+            "lastDayWithoutSurcharge": "2025-09-30",
+            "graceEnd": "2025-12-01",
+            "notes": []
+          },
+          "4": {
+            "earliestPayment": "2025-06-30",
+            "due": "2025-09-30",
+            "lastDayWithoutSurcharge": "2025-09-30",
+            "graceEnd": "2026-03-31",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Divisional of a parent filed in 2015: the back fees fall due now and get their dates",
+      "derivation": [
+        "Parent filed 2015-03-10, divisional filed 2025-08-20. Years 3 to 11 fell due on the parent from 2017-03-31 to 2025-03-31, before the divisional was filed.",
+        "R.51(3) EPC, 1st sentence: each falls due on 2025-08-20; earliest day 2025-08-20. Their earliest day is after 1 April 2018, so the amended R.51(1) EPC applies (OJ EPO 2018, A2, Art. 3: fees paid on or after that day).",
+        "Four months: 2025-12-20 (Sat); R.134(1) EPC: 2025-12-22. Grace: six months from 2025-08-20, 2026-02-20 (Fri).",
+        "Year 12: due 2026-03-31, after the four months: plain. Earliest 2025-12-31, grace 2026-09-30 (Wed)."
+      ],
+      "facts": {
+        "filingDate": "2015-03-10",
+        "divisional": {
+          "filedOn": "2025-08-20"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-08-20",
+            "due": "2025-08-20",
+            "lastDayWithoutSurcharge": "2025-12-22",
+            "graceEnd": "2026-02-20",
+            "notes": []
+          },
+          "11": {
+            "earliestPayment": "2025-08-20",
+            "due": "2025-08-20",
+            "lastDayWithoutSurcharge": "2025-12-22",
+            "graceEnd": "2026-02-20",
+            "notes": []
+          },
+          "12": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Re-establishment: a loss of rights on the last day of grace gives an open question and no change",
+      "derivation": [
+        "Filing 2023-03-20. Year 3 falls due on 2025-03-31 (Mon); its grace ends 2025-09-30 (Tue, open).",
+        "The loss of rights occurs on 2025-09-30, the last day of that grace. R.51(4)(b) EPC needs a grace that \"has not yet expired\" on the day of the loss; the texts do not say whether it has on its last day. The library does not apply R.51(4)(b), keeps 2025-09-30 and gives an open-question note."
+      ],
+      "facts": {
+        "filingDate": "2023-03-20",
+        "reEstablishment": {
+          "lossOfRights": "2025-09-30",
+          "notifiedOn": "2025-11-03"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2024-09-30",
+            "due": "2025-03-31",
+            "lastDayWithoutSurcharge": "2025-03-31",
+            "graceEnd": "2025-09-30",
+            "notes": [
+              "open-question"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "A Euro-PCT application cannot also be a divisional application",
+      "derivation": [
+        "Art. 76(1) EPC: a divisional application is filed directly with the EPO. It is not an international application."
+      ],
+      "facts": {
+        "filingDate": "2023-01-10",
+        "euroPct": {
+          "priorityDate": null
+        },
+        "divisional": {
+          "filedOn": "2024-09-01"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "A divisional filed before its parent is refused",
+      "derivation": [
+        "The divisional application is filed after the earlier application."
+      ],
+      "facts": {
+        "filingDate": "2023-01-10",
+        "divisional": {
+          "filedOn": "2023-01-10"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "A priority date after the filing date is refused",
+      "derivation": [
+        "A priority date is before the filing date (Art. 87 EPC, Art. 8 PCT)."
+      ],
+      "facts": {
+        "filingDate": "2023-01-10",
+        "euroPct": {
+          "priorityDate": "2023-01-11"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "A notification of re-establishment before the loss of rights is refused",
+      "derivation": [
+        "The decision re-establishes rights that were lost before it."
+      ],
+      "facts": {
+        "filingDate": "2023-01-10",
+        "reEstablishment": {
+          "lossOfRights": "2025-03-01",
+          "notifiedOn": "2025-03-01"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "A filing date that is not a real date is refused",
+      "derivation": [
+        "parseLocalDate accepts only a real date YYYY-MM-DD."
+      ],
+      "facts": {
+        "filingDate": "2023-02-29"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    }
+  ]
+}

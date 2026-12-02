@@ -3,7 +3,7 @@
 // per filing office, as the notices print them. The engine must agree with it on every date.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { epoCalendars, parseEventCode, parseLocalDate, rollClosure, rules } from '../src/index.ts';
+import { epoCalendars, parseEventCode, parseLocalDate, renewalRules, rollClosure, rules } from '../src/index.ts';
 
 const M = 'Munich';
 const H = 'The Hague';
@@ -258,4 +258,75 @@ test('the Art. 94(3) rule agrees with the oracle for every document date from 20
     }
   }
   assert.equal(checked, 5 * 1583);
+});
+
+const renewal = renewalRules.find((r) => r.id === 'ep.renewal.application' && r.version === 1);
+
+/** The last day of the month `months` after month `m` of year `y`, with integer arithmetic only. */
+function lastOfMonth(y, m, months) {
+  const index = y * 12 + (m - 1) + months;
+  const yy = Math.floor(index / 12);
+  const mm = (index % 12) + 1;
+  return { y: yy, m: mm, d: monthLength(yy, mm) };
+}
+
+/** Rule 51(1) and (2) EPC with Rule 134(1) EPC, from the text and Guidelines A-X, 5.2.4, for a plain application. */
+function renewalOracle(filingDate, year) {
+  const filing = parse(filingDate);
+  // Art. 86(1), R.51(1): the fee for year N is due at the end of the month of the (N-1)th anniversary.
+  const due = lastOfMonth(filing.y + year - 1, filing.m, 0);
+  // R.51(1), 2nd and 3rd sentences; A-X, 5.2.4, Example A: month end to month end.
+  const earliest = lastOfMonth(due.y, due.m, year === 3 ? -6 : -3);
+  if (fmt(earliest) < '2018-04-01') return { error: 'rule-not-effective' };
+  // R.51(2); J 4/91: the last day of the sixth month after the due date; R.134(1) extends it.
+  const plainGrace = lastOfMonth(due.y, due.m, 6);
+  try {
+    const closedDue = oracleClosed(due);
+    let grace = plainGrace;
+    while (oracleClosed(grace)) grace = next(grace);
+    return { earliest: fmt(earliest), due: fmt(due), plainGrace: fmt(plainGrace), grace: fmt(grace), closedDue };
+  } catch (error) {
+    if (error instanceof NoNotice) return { error: 'calendar-missing' };
+    throw error;
+  }
+}
+
+test('the renewal schedule agrees with the oracle for every filing date from 2016-01-01 to 2025-12-31 and years 3 to 20', () => {
+  const counts = { year: 0, 'calendar-missing': 0, 'rule-not-effective': 0, closedDue: 0 };
+  for (let day = parse('2016-01-01'); fmt(day) <= '2025-12-31'; day = next(day)) {
+    const filingDate = fmt(day);
+    const schedule = renewal.schedule({ filingDate: parseLocalDate(filingDate) }, epoCalendars);
+    assert.equal(schedule.ok, true, filingDate);
+    assert.equal(schedule.years.length, 18, filingDate);
+    for (const got of schedule.years) {
+      const where = `${filingDate}, year ${got.year}`;
+      const expected = renewalOracle(filingDate, got.year);
+      if (expected.error !== undefined) {
+        assert.equal(got.error, expected.error, where);
+        counts[expected.error]++;
+        continue;
+      }
+      assert.equal(got.ok, true, where);
+      assert.deepEqual(
+        [got.earliestPayment, got.due, got.lastDayWithoutSurcharge, got.graceEnd],
+        [expected.earliest, expected.due, expected.due, expected.grace],
+        where,
+      );
+      const grace = got.trace.find((step) => step.op === 'grace');
+      assert.deepEqual([grace.from, grace.to], [expected.due, expected.plainGrace], where);
+      assert.deepEqual(
+        got.notes.map((note) => note.kind),
+        expected.closedDue ? ['closed-due-date'] : [],
+        where,
+      );
+      assert.equal(oracleClosed(parse(got.graceEnd)), false, where);
+      if (expected.closedDue) counts.closedDue++;
+      counts.year++;
+    }
+  }
+  // 3,653 filing dates times 18 years. Rule-not-effective: the 3rd year of the 274 filing dates from January
+  // to September 2016 (earliest day before 1 April 2018). Calendar-missing: a due date before 2025, or a grace
+  // that ends in 2028 or later.
+  assert.equal(counts.year + counts['calendar-missing'] + counts['rule-not-effective'], 3653 * 18);
+  assert.deepEqual(counts, { year: 7723, 'calendar-missing': 57757, 'rule-not-effective': 274, closedDue: 2948 });
 });
