@@ -67,10 +67,45 @@ const MUTATIONS = [
   ['src/rules/ep-renewal-application.v1.ts', '    if (this.due <= extended) {', '    if (false) {', 'no note when only R.134(1) reaches the due date'],
   ['src/rules/ep-renewal-application.v1.ts', "effectiveFrom: parseLocalDate('2018-04-01'),", "effectiveFrom: parseLocalDate('2018-03-31'),", 'renewal: effectiveFrom one day early'],
   ['src/renewal.ts', "if (problem !== null) return { ok: false, error: 'invalid-input', detail: problem };", '', 'renewal: unparsed facts accepted'],
-  ['src/renewal.ts', "return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };", 'return { ok: true, year };', 'renewal: missing calendar gives a year'],
-  ['src/renewal.ts', 'if (outside(dates.earliestPayment)) return notEffective(dates.earliestPayment);', '', 'renewal: computed earliest day not checked'],
-  ['src/renewal.ts', 'if (outside(day)) return notEffective(day);', '', 'renewal: uncomputed year not checked'],
+  ['src/renewal.ts', "return { ok: false, year, right, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };", 'return { ok: true, year };', 'renewal: missing calendar gives a year'],
+  ['src/renewal.ts', 'const day = dates[rule.effectiveBy];\n          if (outside(day)) return notEffective(day);', 'const day = dates[rule.effectiveBy];', 'renewal: computed earliest day not checked'],
+  ['src/renewal.ts', 'if (day !== undefined && outside(day)) return notEffective(day);', '', 'renewal: uncomputed year not checked'],
   ['src/date.ts', 'Date.UTC(year, month + months, 0)', 'Date.UTC(year, month + months, 1)', 'endOfMonth: first day of the next month'],
+  ["src/renewal.ts", "if (mentionDate <= anniversary(filingDate, year)) return year;", "if (mentionDate < anniversary(filingDate, year)) return year;", "Guidelines A-X 5.2.4: a mention on the anniversary in the next year"],
+  ["src/schedule.ts", "(year) => year.year <= last &&", "(year) => year.year < last &&", "Art. 86(2): the year of the mention not paid to the EPO"],
+  ["src/schedule.ts", "if (unitaryEffect && replaced.length > 0) {", "if (false) {", "Reg. 1257/2012 Art. 4(2): UP and DE accepted"],
+  ["src/schedule.ts", "dueOf(year, filingDate, null) > lapse.date", "dueOf(year, filingDate, null) >= lapse.date", "lapse: the year due on the lapse day dropped"],
+  ["src/rules/national.ts", "if (due <= addMonths(mention, 2)) {", "if (false) {", "Art. 141(2) EPC ignored"],
+  ["src/rules/national.ts", "if (earliest < mention) {", "if (false) {", "national fee payable before the mention of grant"],
+  ["src/rules/ep-renewal-de.v1.ts", "date: endOfMonth(due, 2)", "date: endOfMonth(due, 3)", "DE § 7(1): wrong period without surcharge"],
+  ["src/rules/ep-renewal-de.v1.ts", "date: endOfMonth(due, 6)", "date: endOfMonth(due, 7)", "DE § 7(1): wrong end of grace"],
+  ["src/rules/ep-renewal-de.v1.ts", "date: endOfMonth(due, -12)", "date: endOfMonth(due, -11)", "DE § 5(2): wrong earliest day"],
+  ["src/rules/ep-renewal-de.v1.ts", "owed: (year) => year >= 3,", "owed: (year) => year >= 4,", "DE § 17 PatG: no 3rd-year fee"],
+  ["src/rules/ep-renewal-ch.v1.ts", " || (year === 3 && due >= NEW_LAW)", "", "CH: 3rd-year fee from 2027-03-01 ignored"],
+  ["src/rules/ep-renewal-ch.v1.ts", "date: endOfMonth(due, -2)", "date: endOfMonth(due, -3)", "CH: wrong earliest day"],
+  ["src/rules/ep-renewal-ch.v1.ts", "date: endOfMonth(due, 3)", "date: endOfMonth(due, 2)", "CH: wrong period without surcharge"],
+  ["src/rules/ep-renewal-gb.v1.ts", "if (mention <= addMonths(fourth, -3)) return null;", "if (mention <= fourth) return null;", "GB r. 37(4): three months before the 4th anniversary ignored"],
+  ["src/rules/ep-renewal-gb.v1.ts", "const isA = caseA > caseB;", "const isA = caseA < caseB;", "GB r. 37(4): the earlier date, not the later"],
+  ["src/rules/ep-renewal-gb.v1.ts", "const table = from < FEES_CHANGE ?", "const table = from <= FEES_CHANGE ?", "GB fees: the old table on 1 April 2026"],
+  ["src/rules/ep-renewal-gb.v1.ts", "return addDays(endOfMonth(due, -3), 1);", "return addDays(endOfMonth(due, -4), 1);", "GB r. 38(2): wrong renewal period"],
+  ["src/rules/ep-renewal-gb.v1.ts", "owed: (year) => year >= 5,", "owed: (year) => year >= 4,", "GB r. 37(2): fee before the 4th anniversary"],
+  ["src/rules/ep-renewal-nl.v1.ts", "date: endOfMonth(addMonths(mention, 2), 0),", "date: addMonths(mention, 2),", "NL art. 61(2): no month end for the first fee"],
+  ["src/rules/ep-renewal-nl.v1.ts", "owed: (year) => year >= 4,", "owed: (year) => year >= 3,", "NL: fee before the 4th year"],
+  ["src/rules/national.ts", "  return { from, date: sameDay, cite, notes };", "  return { from, date: monthEnd, cite, notes };", "six months: the later reading"],
+  ["src/rules/ep-renewal-fr.v1.ts", "    art141End === null", "    true", "FR R. 614-16: grace not from the Art. 141(2) period"],
+  ["src/rules/ep-renewal-it.v1.ts", "owed: (year) => year >= 5,", "owed: (year) => year >= 4,", "IT: fee before the 5th year"],
+  ["src/rules/ep-renewal-it.v1.ts", "amount: 100 }", "amount: 50 }", "IT: wrong late fee"],
+  ["src/rules/ep-renewal-es.v1.ts", "date: endOfMonth(due, 9),", "date: endOfMonth(due, 8),", "ES art. 185: wrong end of grace"],
+  ["src/rules/ep-renewal-es.v1.ts", "date: addDays(due, 1),", "date: due,", "ES: payment on the due date"],
+  ["src/rules/ep-renewal-es.v1.ts", "percent: 25 }", "percent: 50 }", "ES art. 185: wrong first surcharge"],
+  ["src/rules/up-renewal.v1.ts", "let earliest = endOfMonth(plain, -3);", "let earliest = endOfMonth(plain, -6);", "UP Rule 13(2): wrong earliest day"],
+  ["src/rules/up-renewal.v1.ts", "if (plain <= notified) {", "if (plain < notified) {", "UP Rule 13(5): the notification day excluded"],
+  ["src/rules/up-renewal.v1.ts", "const window = addMonths(notified, 3);", "const window = addMonths(notified, 2);", "UP Rule 13(4): wrong window"],
+  ["src/rules/up-renewal.v1.ts", "graceEnd: end.to,", "graceEnd: grace.to,", "UP: grace without Rule 134(1)"],
+  ["src/rules/up-renewal.v1.ts", "trace.push({ ...roll, cite: `${roll.cite}; Rule 20(2)(g) UPR; ${UP_GUIDELINES} 3.8: the due date stays, the last day of payment moves` });\n      last = roll.to;", "trace.push({ ...roll, cite: `${roll.cite}; Rule 20(2)(g) UPR; ${UP_GUIDELINES} 3.8: the due date stays, the last day of payment moves` });\n      last = plain;", "UP Guidelines 3.8: a closed due date not moved"],
+  ["src/rules/us-maintenance.v1.ts", "const due = addMonths(grantDate, 12 * after + 6);", "const due = addMonths(grantDate, 12 * after + 5);", "US 1.362(d): wrong due date"],
+  ["src/rules/us-maintenance.v1.ts", "const graceEnd = addMonths(grantDate, 12 * year);", "const graceEnd = addMonths(grantDate, 12 * year - 1);", "US 1.362(e): wrong end of grace"],
+  ["src/rules/us-maintenance.v1.ts", "      open = later;", "", "US: window opening on 28 February"],
 ];
 
 const survivors = [];
@@ -80,7 +115,7 @@ for (const [file, from, to, name] of MUTATIONS) {
   writeFileSync(file, original.replace(from, to));
   let killed = false;
   try {
-    execFileSync(process.execPath, ['--test', ...(process.env.TESTS ?? 'test/engine.test.mjs test/golden.test.mjs test/oracle.test.mjs test/renewal.test.mjs').split(' ')], { stdio: 'ignore' });
+    execFileSync(process.execPath, ['--test', ...(process.env.TESTS ?? 'test/engine.test.mjs test/golden.test.mjs test/oracle.test.mjs test/renewal.test.mjs test/schedule.test.mjs').split(' ')], { stdio: 'ignore' });
   } catch {
     killed = true;
   } finally {

@@ -1,3 +1,4 @@
+import type { RenewalFacts } from '../types.ts';
 /**
  * Article 86 and Rule 51 EPC: the renewal fees of a European patent application, paid to the EPO, from the
  * 3rd year to the 20th year (Article 63(1) EPC). Each year gives the earliest day of payment, the due date,
@@ -7,4 +8,4 @@
  * their rules say. Version 1 does not know the grant: Article 86(2) EPC ends the fees to the EPO with the
  * year in which the mention of grant is published.
  */
-export declare const epRenewalApplicationV1: import("../types.ts").RenewalRule;
+export declare const epRenewalApplicationV1: import("../types.ts").RenewalRule<RenewalFacts>;
