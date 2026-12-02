@@ -37,6 +37,11 @@ export function addMonths(event, months) {
     const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
     return fromParts(target.getUTCFullYear(), target.getUTCMonth() + 1, Math.min(day, lastDay));
 }
+/** The last day of the month that is `months` months after the month of `date` (0: the month of `date`). */
+export function endOfMonth(date, months) {
+    const [year, month] = date.split('-').map(Number);
+    return fromUtc(new Date(Date.UTC(year, month + months, 0)));
+}
 function toUtc(date) {
     return new Date(`${date}T00:00:00Z`);
 }
