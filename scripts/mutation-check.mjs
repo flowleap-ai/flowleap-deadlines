@@ -106,6 +106,9 @@ const MUTATIONS = [
   ["src/rules/us-maintenance.v1.ts", "const due = addMonths(grantDate, 12 * after + 6);", "const due = addMonths(grantDate, 12 * after + 5);", "US 1.362(d): wrong due date"],
   ["src/rules/us-maintenance.v1.ts", "const graceEnd = addMonths(grantDate, 12 * year);", "const graceEnd = addMonths(grantDate, 12 * year - 1);", "US 1.362(e): wrong end of grace"],
   ["src/rules/us-maintenance.v1.ts", "      open = later;", "", "US: window opening on 28 February"],
+  ["src/rules/up-renewal.v1.ts", "if (earliest < floor) {", "if (false) {", "UP Guidelines 3.9: payment before the request"],
+  ["src/rules/up-renewal.v1.ts", "const floor = requested ?? notified;", "const floor = notified;", "UP: the request date ignored"],
+  ["src/rules/ep-renewal-gb.v1.ts", "const caseB = anniversary(filingDate, yearOfMention);", "const caseB = anniversary(filingDate, onAnniversary ? yearOfMention + 1 : yearOfMention);", "GB: a mention on an anniversary skips a year"],
 ];
 
 const survivors = [];

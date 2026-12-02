@@ -51,6 +51,10 @@ export const upRenewalV1 = defineRenewalRule<RenewalFacts>({
     if (facts.unitaryEffect.notifiedOn < facts.grant.mentionDate) {
       return `unitaryEffect.notifiedOn ${facts.unitaryEffect.notifiedOn} must not be before the mention of grant ${facts.grant.mentionDate}`;
     }
+    const requested = facts.unitaryEffect.requestedOn;
+    if (requested && requested > facts.unitaryEffect.notifiedOn) {
+      return `unitaryEffect.requestedOn ${requested} must not be after the notification of the registration ${facts.unitaryEffect.notifiedOn}`;
+    }
     return null;
   },
   years(facts) {
@@ -122,6 +126,24 @@ export const upRenewalV1 = defineRenewalRule<RenewalFacts>({
         to: endOfMonth(plain, 6),
         cite: `Rule 13(3) UPR: six months from the due date, to the last day of the sixth month (${UP_GUIDELINES} 3.11); else the Unitary Patent lapses with effect from the due date (Rule 14(1)(b) and (2) UPR)`,
       };
+    }
+    const requested = (facts.unitaryEffect as { requestedOn?: LocalDate | null }).requestedOn ?? null;
+    const floor = requested ?? notified;
+    if (earliest < floor) {
+      trace.push({
+        op: 'earliest',
+        from: earliest,
+        to: floor,
+        cite: `${UP_GUIDELINES} 3.9: a payment is valid on or after the date of the request for unitary effect${requested === null ? '; the library takes the notification of the registration' : ''}`,
+      });
+      earliest = floor;
+      if (requested === null) {
+        notes.push({
+          kind: 'open-question',
+          cite: `${UP_GUIDELINES} 3.9`,
+          text: `A payment is valid on or after the request for unitary effect. The facts do not give the date of the request, so the library takes the notification of the registration, ${notified}. Give unitaryEffect.requestedOn for the earlier day.`,
+        });
+      }
     }
     const end = closureRollStep('EPO', grace.to, calendars);
     trace.push(grace, { ...end, cite: `${end.cite}; Rule 20(2)(g) UPR; ${UP_GUIDELINES} 3.11` });
