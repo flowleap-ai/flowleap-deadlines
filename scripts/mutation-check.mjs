@@ -41,6 +41,34 @@ const MUTATIONS = [
   ['src/rule.ts', "if (invalid !== null) return refuse('invalid-input', invalid);", '', 'unparsed input accepted'],
   ['src/rule.ts', 'input.documentDate < rule.effectiveFrom', 'input.documentDate <= rule.effectiveFrom', 'effectiveFrom excluded'],
   ['src/rule.ts', "if (error instanceof CalendarMissing) return refuse('calendar-missing', error.message);", "if (error instanceof CalendarMissing) return { ok: true, due: input.documentDate, trace: [], notes: [], remedies: [] };", 'missing calendar gives a date'],
+  ['src/rules/ep-renewal-application.v1.ts', 'return year === FIRST_YEAR ? 6 : 3;', 'return year === FIRST_YEAR ? 5 : 3;', 'R.51(1): wrong earliest day of the 3rd year'],
+  ['src/rules/ep-renewal-application.v1.ts', 'return year === FIRST_YEAR ? 6 : 3;', 'return year === FIRST_YEAR ? 6 : 4;', 'R.51(1): wrong earliest day of later years'],
+  ['src/rules/ep-renewal-application.v1.ts', 'return year === FIRST_YEAR ? 6 : 3;', 'return 6;', 'R.51(1): six months of prepayment for every year'],
+  ['src/rules/ep-renewal-application.v1.ts', 'return endOfMonth(plainDue(filingDate, year), -prepaymentMonths(year));', 'return addMonths(plainDue(filingDate, year), -prepaymentMonths(year));', 'R.51(1): earliest day not at a month end'],
+  ['src/rules/ep-renewal-application.v1.ts', 'return endOfMonth(anniversary(filingDate, year), 0);', 'return anniversary(filingDate, year);', 'R.51(1): due on the anniversary'],
+  ['src/rules/ep-renewal-application.v1.ts', 'return addMonths(filingDate, 12 * (year - 1));', 'return addMonths(filingDate, 12 * year);', 'Art.86(1): one year off'],
+  ['src/rules/ep-renewal-application.v1.ts', 'const GRACE_MONTHS = 6;', 'const GRACE_MONTHS = 7;', 'R.51(2): wrong end of grace'],
+  ['src/rules/ep-renewal-application.v1.ts', 'to: endOfMonth(this.due, GRACE_MONTHS),', 'to: addMonths(this.due, GRACE_MONTHS),', 'R.51(2), J 4/91: grace not to a month end'],
+  ['src/rules/ep-renewal-application.v1.ts', 'graceEnd: roll.to,', 'graceEnd: this.grace.to,', 'R.134(1): grace without the roll'],
+  ['src/rules/ep-renewal-application.v1.ts', 'const SURCHARGE_PERCENT = 50;', 'const SURCHARGE_PERCENT = 40;', 'RFees Art. 2(1), item 5: wrong additional fee'],
+  ['src/rules/ep-renewal-application.v1.ts', 'from: addDays(this.last, 1),', 'from: this.last,', 'surcharge from the last day without it'],
+  ['src/rules/ep-renewal-application.v1.ts', 'if (this.lastIsDueDate) this.closedDueDateNote();', '', 'no note for a closed due date'],
+  ['src/rules/ep-renewal-application.v1.ts', 'const EURO_PCT_MONTHS = 31;', 'const EURO_PCT_MONTHS = 30;', 'R.159(1): wrong Euro-PCT period'],
+  ['src/rules/ep-renewal-application.v1.ts', 'if (end <= this.due) return;', 'return;', 'A-X, 5.2.4: no Euro-PCT deferral'],
+  ['src/rules/ep-renewal-application.v1.ts', 'this.euroPct(euroPct.priorityDate ?? this.facts.filingDate)', 'this.euroPct(this.facts.filingDate)', 'R.159(1): priority date ignored'],
+  ['src/rules/ep-renewal-application.v1.ts', "      to: addMonths(end, GRACE_MONTHS),\n      cite: 'Rule 51(2) EPC: six months from the deferred due date", "      to: endOfMonth(end, GRACE_MONTHS),\n      cite: 'Rule 51(2) EPC: six months from the deferred due date", 'J 1/89: deferred grace to a month end'],
+  ['src/rules/ep-renewal-application.v1.ts', 'const WINDOW_MONTHS = 4;', 'const WINDOW_MONTHS = 3;', 'R.51(3) and (4): wrong window'],
+  ['src/rules/ep-renewal-application.v1.ts', 'if (this.due <= filedOn) {', 'if (this.due < filedOn) {', 'R.51(3): a fee due on the filing day is not a back fee'],
+  ['src/rules/ep-renewal-application.v1.ts', "        to: addMonths(filedOn, GRACE_MONTHS),", "        to: endOfMonth(filedOn, GRACE_MONTHS),", 'R.51(3): back-fee grace to a month end'],
+  ['src/rules/ep-renewal-application.v1.ts', '    if (this.earliest < filedOn) {', '    if (false) {', 'R.51(3): earliest day before the divisional exists'],
+  ['src/rules/ep-renewal-application.v1.ts', 'if (loss < this.due && this.due <= notified) {', 'if (loss <= this.due && this.due <= notified) {', 'R.51(4): the loss day under (a)'],
+  ['src/rules/ep-renewal-application.v1.ts', '      if (loss < graceEnd) {', '      if (false) {', 'R.51(4)(b) ignored'],
+  ['src/rules/ep-renewal-application.v1.ts', '    if (this.due <= window) {', '    if (this.due < window) {', 'window end excluded'],
+  ['src/rules/ep-renewal-application.v1.ts', '    if (this.due <= extended) {', '    if (false) {', 'no note when only R.134(1) reaches the due date'],
+  ['src/rules/ep-renewal-application.v1.ts', "effectiveFrom: parseLocalDate('2018-04-01'),", "effectiveFrom: parseLocalDate('2018-03-31'),", 'renewal: effectiveFrom one day early'],
+  ['src/renewal.ts', "if (problem !== null) return { ok: false, error: 'invalid-input', detail: problem };", '', 'renewal: unparsed facts accepted'],
+  ['src/renewal.ts', "if (error instanceof CalendarMissing) return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };", "if (error instanceof CalendarMissing) return { ok: true, year };", 'renewal: missing calendar gives a year'],
+  ['src/date.ts', 'Date.UTC(year, month + months, 0)', 'Date.UTC(year, month + months, 1)', 'endOfMonth: first day of the next month'],
 ];
 
 const survivors = [];
@@ -50,7 +78,7 @@ for (const [file, from, to, name] of MUTATIONS) {
   writeFileSync(file, original.replace(from, to));
   let killed = false;
   try {
-    execFileSync(process.execPath, ['--test', ...(process.env.TESTS ?? 'test/engine.test.mjs test/golden.test.mjs test/oracle.test.mjs').split(' ')], { stdio: 'ignore' });
+    execFileSync(process.execPath, ['--test', ...(process.env.TESTS ?? 'test/engine.test.mjs test/golden.test.mjs test/oracle.test.mjs test/renewal.test.mjs').split(' ')], { stdio: 'ignore' });
   } catch {
     killed = true;
   } finally {

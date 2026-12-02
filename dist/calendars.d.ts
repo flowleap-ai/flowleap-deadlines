@@ -13,4 +13,6 @@ export declare function calendars(list: readonly Calendar[]): Calendars;
  */
 export declare function rollClosure(office: OfficeCode, date: LocalDate, calendars: Calendars): LocalDate;
 /** The trace step of `rollClosure`; it cites each calendar that the roll read. */
-export declare function closureRollStep(office: OfficeCode, from: LocalDate, calendars: Calendars): TraceStep;
+export declare function closureRollStep(office: OfficeCode, from: LocalDate, calendars: Calendars): TraceStep & {
+    readonly op: 'closure-roll';
+};
