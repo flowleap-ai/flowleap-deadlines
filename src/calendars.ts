@@ -44,7 +44,7 @@ export function rollClosure(office: OfficeCode, date: LocalDate, calendars: Cale
 }
 
 /** The trace step of `rollClosure`; it cites each calendar that the roll read. */
-export function closureRollStep(office: OfficeCode, from: LocalDate, calendars: Calendars): TraceStep {
+export function closureRollStep(office: OfficeCode, from: LocalDate, calendars: Calendars): TraceStep & { readonly op: 'closure-roll' } {
   const to = rollClosure(office, from, calendars);
   const sources = [];
   for (let year = yearOf(from); year <= yearOf(to); year++) sources.push(calendars.calendar(office, year).source.cite);

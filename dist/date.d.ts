@@ -14,3 +14,5 @@ export declare function startDay(event: LocalDate): LocalDate;
  * number as the event day, or on the last day of that month when it has no such day.
  */
 export declare function addMonths(event: LocalDate, months: number): LocalDate;
+/** The last day of the month that is `months` months after the month of `date` (0: the month of `date`). */
+export declare function endOfMonth(date: LocalDate, months: number): LocalDate;
