@@ -1,0 +1,129 @@
+{
+  "rule": "ep.renewal.nl",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Facts A: year 6 to Octrooicentrum Nederland",
+      "derivation": [
+        "Facts A: filing 2021-03-10; mention of grant 2025-11-12. Patent year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4), so the mention is in year 5: the EPO takes year 5 (Art. 86(2) EPC), the state takes year 6 and later (Art. 141(1) EPC). Year 6 starts after the 5th anniversary, 2026-03-10.",
+        "Art. 61(2) ROW: due 2026-03-31. No legal limit on early payment (EPO VI.A NL 2(c)): the mention, 2025-11-12. No time without the surcharge (art. 61(3)).",
+        "Art. 62 ROW: six calendar months after the due date: 2026-09-30, the same for both readings. 50 % (art. 6(8) UB)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-11-12",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": [],
+            "surcharges": [
+              [
+                "2026-04-01",
+                "2026-09-30",
+                "50%"
+              ]
+            ]
+          }
+        },
+        "count": 15,
+        "first": 6
+      }
+    },
+    {
+      "name": "First fee within two months of the mention: to the end of that month (art. 61(2), second sentence)",
+      "derivation": [
+        "Filing 2021-03-10, mention 2026-03-03. Year 6 is due 2026-03-31, within two months of the mention (to 2026-05-03). Art. 61(2) ROW: payable on the last day of the month in which those two months end, 2026-05-31 (a Sunday: art. 16 ROW, note).",
+        "The grace counts from the due date (the library takes the earlier reading): 2026-09-30."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2026-03-03"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2026-03-03",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        },
+        "first": 6
+      }
+    },
+    {
+      "name": "Due on 28 February: six calendar months end on 28 August or 31 August (open question)",
+      "derivation": [
+        "Filing 2022-02-15, mention 2025-05-07 (year 4 runs to 2026-02-15). Year 5 due 2026-02-28, a Saturday (note).",
+        "Art. 62 ROW: 'zes kalendermaanden na de vervaldag'. Same day number: 2026-08-28; last day of the month: 2026-08-31. The library takes 2026-08-28 and gives an open question."
+      ],
+      "facts": {
+        "filingDate": "2022-02-15",
+        "grant": {
+          "mentionDate": "2025-05-07"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "5": {
+            "earliestPayment": "2025-05-07",
+            "due": "2026-02-28",
+            "lastDayWithoutSurcharge": "2026-02-28",
+            "graceEnd": "2026-08-28",
+            "notes": [
+              "open-question",
+              "closed-day"
+            ]
+          }
+        },
+        "first": 5
+      }
+    },
+    {
+      "name": "Mention in year 2: the first Dutch fee is for year 4 (art. 61(2) ROW)",
+      "derivation": [
+        "Filing 2024-01-10, mention 2025-06-05 (year 2). Art. 61(2) ROW: not earlier than the 4th year. Year 3 is not owed.",
+        "Year 4: due 2027-01-31, a Sunday (note); earliest the mention; grace 2027-07-31, a Saturday (note), the same for both readings. Years 4 to 20: 17."
+      ],
+      "facts": {
+        "filingDate": "2024-01-10",
+        "grant": {
+          "mentionDate": "2025-06-05"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "4": {
+            "earliestPayment": "2025-06-05",
+            "due": "2027-01-31",
+            "lastDayWithoutSurcharge": "2027-01-31",
+            "graceEnd": "2027-07-31",
+            "notes": [
+              "closed-day",
+              "closed-day"
+            ]
+          }
+        },
+        "count": 17,
+        "first": 4
+      }
+    }
+  ]
+}

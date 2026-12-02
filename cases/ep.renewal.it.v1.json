@@ -1,0 +1,98 @@
+{
+  "rule": "ep.renewal.it",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Facts A: year 6 to UIBM",
+      "derivation": [
+        "Facts A: filing 2021-03-10; mention of grant 2025-11-12. Patent year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4), so the mention is in year 5: the EPO takes year 5 (Art. 86(2) EPC), the state takes year 6 and later (Art. 141(1) EPC). Year 6 starts after the 5th anniversary, 2026-03-10.",
+        "Art. 227(1) CPI: due within the month of filing, 2026-03-31. No limit on early payment (art. 227(6)): the mention. Grace six months: 2026-09-30. Diritto di mora EUR 100."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-11-12",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": [],
+            "surcharges": [
+              [
+                "2026-04-01",
+                "2026-09-30",
+                "EUR 100"
+              ]
+            ]
+          }
+        },
+        "count": 15,
+        "first": 6
+      }
+    },
+    {
+      "name": "Mention in year 3: Italy takes the fees from year 5",
+      "derivation": [
+        "Filing 2023-01-10, mention 2025-06-04 (year 3 runs to 2026-01-10). Italy charges from the 5th year: year 4 is not owed.",
+        "Year 5: due 2027-01-31 (a Sunday: note). Grace: 2027-07-31 for both readings, a Saturday (note)."
+      ],
+      "facts": {
+        "filingDate": "2023-01-10",
+        "grant": {
+          "mentionDate": "2025-06-04"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "5": {
+            "earliestPayment": "2025-06-04",
+            "due": "2027-01-31",
+            "lastDayWithoutSurcharge": "2027-01-31",
+            "graceEnd": "2027-07-31",
+            "notes": [
+              "closed-day",
+              "closed-day"
+            ]
+          }
+        },
+        "count": 16,
+        "first": 5
+      }
+    },
+    {
+      "name": "Due on 30 June: the grace ends 30 December (open question: 31 December)",
+      "derivation": [
+        "Filing 2022-06-15, mention 2025-09-03 (year 4). Year 5 due 2026-06-30. Same day number: 2026-12-30; last day: 2026-12-31. The library takes 2026-12-30."
+      ],
+      "facts": {
+        "filingDate": "2022-06-15",
+        "grant": {
+          "mentionDate": "2025-09-03"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "5": {
+            "earliestPayment": "2025-09-03",
+            "due": "2026-06-30",
+            "lastDayWithoutSurcharge": "2026-06-30",
+            "graceEnd": "2026-12-30",
+            "notes": [
+              "open-question"
+            ]
+          }
+        },
+        "first": 5
+      }
+    }
+  ]
+}

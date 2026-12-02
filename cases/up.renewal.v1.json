@@ -1,0 +1,256 @@
+{
+  "rule": "up.renewal",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Facts A with unitary effect notified 2025-12-01: year 6 to the EPO",
+      "derivation": [
+        "Facts A: filing 2021-03-10; mention of grant 2025-11-12. Patent year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4), so the mention is in year 5: the EPO takes year 5 (Art. 86(2) EPC), the state takes year 6 and later (Art. 141(1) EPC). Year 6 starts after the 5th anniversary, 2026-03-10.",
+        "Rule 13(2) UPR: due 2026-03-31; at the earliest three months before, 2025-12-31. The notification of Rule 7(1) UPR is 2025-12-01; its three months end 2026-03-01, before the due date: Rule 13(4) does not apply.",
+        "Rule 134(1) EPC: 2026-03-31 is open. Rule 13(3) UPR; UP Guidelines 3.11: grace to 2026-09-30. 50 % (Art. 2(1), item 2, RFeesUPP)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-12-01"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": [],
+            "surcharges": [
+              [
+                "2026-04-01",
+                "2026-09-30",
+                "50%"
+              ]
+            ]
+          }
+        },
+        "count": 15,
+        "first": 6
+      }
+    },
+    {
+      "name": "Rule 13(4) UPR: the fee falls due within three months of the notification",
+      "derivation": [
+        "Facts A, notification 2026-01-15. Year 6 due 2026-03-31, within the three months to 2026-04-15 (a Wednesday, open): payable without the additional fee to 2026-04-15. The grace still counts from the due date: 2026-09-30 (UP Guidelines 3.14.1)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2026-01-15"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-04-15",
+            "graceEnd": "2026-09-30",
+            "notes": []
+          }
+        },
+        "first": 6
+      }
+    },
+    {
+      "name": "Rule 13(5) UPR: the fee fell due between the mention and the notification",
+      "derivation": [
+        "Filing 2021-03-10, mention 2026-03-04 (year 5), notification 2026-04-08. Year 6 would fall due 2026-03-31, in that period: due on 2026-04-08.",
+        "Without the additional fee to three months later, 2026-07-08. Grace: 2026-10-08 (same day number; open question). Earliest: the later of 2025-12-31 and 2026-01-08 (open question)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2026-03-04"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2026-04-08"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2026-01-08",
+            "due": "2026-04-08",
+            "lastDayWithoutSurcharge": "2026-07-08",
+            "graceEnd": "2026-10-08",
+            "notes": [
+              "open-question",
+              "open-question"
+            ]
+          }
+        },
+        "first": 6
+      }
+    },
+    {
+      "name": "A due date on a Sunday: the last day of payment moves to Monday (UP Guidelines 3.8)",
+      "derivation": [
+        "Filing 2021-05-10, mention 2025-11-12 (year 5 runs to 2026-05-10), notification 2025-12-01. Year 6 due 2026-05-31, a Sunday; Rule 134(1) EPC: 2026-06-01 (open).",
+        "Earliest 2026-02-28. Grace to 2026-11-30 (Monday)."
+      ],
+      "facts": {
+        "filingDate": "2021-05-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-12-01"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2026-02-28",
+            "due": "2026-05-31",
+            "lastDayWithoutSurcharge": "2026-06-01",
+            "graceEnd": "2026-11-30",
+            "notes": []
+          }
+        },
+        "first": 6
+      }
+    },
+    {
+      "name": "Mention in year 1: the first Unitary Patent fee is year 2 (Art. 2(1), item 1, RFeesUPP)",
+      "derivation": [
+        "Filing 2024-06-10, mention 2025-05-14 (year 1 runs to 2025-06-10), notification 2025-06-20. Year 2 due 2025-06-30, within three months of the notification (to 2025-09-20, a Saturday; Rule 134(1) EPC: 2025-09-22): Rule 13(4).",
+        "Earliest 2025-03-31. Grace 2025-12-31, closed; 2026-01-01 closed; 2026-01-02."
+      ],
+      "facts": {
+        "filingDate": "2024-06-10",
+        "grant": {
+          "mentionDate": "2025-05-14"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-06-20"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "2": {
+            "earliestPayment": "2025-03-31",
+            "due": "2025-06-30",
+            "lastDayWithoutSurcharge": "2025-09-22",
+            "graceEnd": "2026-01-02",
+            "notes": []
+          }
+        },
+        "count": 19,
+        "first": 2
+      }
+    },
+    {
+      "name": "Rule 13(5) UPR with the notification on the due date: the earliest day does not move",
+      "derivation": [
+        "Facts A, notification 2026-03-31, the day on which year 6 falls due: Rule 13(5), due 2026-03-31. Three months before it is 2025-12-31, the same as the earliest day of Rule 13(2). Without the additional fee to 2026-06-30; grace 2026-09-30 (same day number; open question)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2026-03-31"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-06-30",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "open-question",
+              "open-question"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Rule 13(4) UPR window that ends on the due date adds nothing",
+      "derivation": [
+        "Facts A, notification 2025-12-31: the three months end 2026-03-31, the due date of year 6. Rule 13(4) applies but gives no later day."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-12-31"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "No registration of unitary effect: refused",
+      "derivation": [
+        "The Unitary Patent fees need the registration (Rule 13(1) UPR)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "A notification before the mention of grant is refused",
+      "derivation": [
+        "Rule 7(1) UPR: the registration follows the request, filed after the mention (Rule 6(1) UPR)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-11-11"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    }
+  ]
+}

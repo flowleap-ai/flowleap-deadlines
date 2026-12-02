@@ -1,0 +1,54 @@
+{
+  "rule": "ep.renewal.es",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Facts A: year 6 to the OEPM",
+      "derivation": [
+        "Facts A: filing 2021-03-10; mention of grant 2025-11-12. Patent year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4), so the mention is in year 5: the EPO takes year 5 (Art. 86(2) EPC), the state takes year 6 and later (Art. 141(1) EPC). Year 6 starts after the 5th anniversary, 2026-03-10.",
+        "Art. 184(2) Ley 24/2015: due 2026-03-31. No payment before the due date; the EPO table says from the day after: 2026-04-01.",
+        "Art. 184(3); art. 68(1) RD 316/2017: within three calendar months, to 2026-06-30. Art. 185(1): 25 % to 2026-09-30, 50 % to 2026-12-31."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2026-04-01",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-06-30",
+            "graceEnd": "2026-12-31",
+            "notes": [],
+            "surcharges": [
+              [
+                "2026-07-01",
+                "2026-09-30",
+                "25%"
+              ],
+              [
+                "2026-10-01",
+                "2026-12-31",
+                "50%"
+              ]
+            ]
+          },
+          "7": {
+            "earliestPayment": "2027-04-01",
+            "due": "2027-03-31",
+            "lastDayWithoutSurcharge": "2027-06-30",
+            "graceEnd": "2027-12-31",
+            "notes": []
+          }
+        },
+        "count": 15,
+        "first": 6
+      }
+    }
+  ]
+}
