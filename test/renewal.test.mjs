@@ -263,6 +263,7 @@ test('a year that needs a calendar that is not loaded is refused alone, and name
   assert.deepEqual(fifth, {
     ok: false,
     year: 5,
+    right: 'EP',
     payTo: 'EPO',
     rule: { id: 'ep.renewal.application', version: 1 },
     error: 'calendar-missing',
@@ -309,8 +310,10 @@ const definition = {
   version: 1,
   office: 'EPO',
   payTo: 'EPO',
+  right: 'EP',
   effectiveFrom: parseLocalDate('2025-01-01'),
   effectiveTo: parseLocalDate('2025-12-31'),
+  effectiveBy: 'earliestPayment',
   reviewedBy: null,
   legalSource: [],
   check: () => null,
