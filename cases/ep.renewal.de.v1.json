@@ -1,0 +1,130 @@
+{
+  "rule": "ep.renewal.de",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Facts A: year 6 to the DPMA, the first fee after grant",
+      "derivation": [
+        "Facts A: filing 2021-03-10; mention of grant 2025-11-12. Patent year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4), so the mention is in year 5: the EPO takes year 5 (Art. 86(2) EPC), the state takes year 6 and later (Art. 141(1) EPC). Year 6 starts after the 5th anniversary, 2026-03-10.",
+        "§ 3(2) PatKostG: due on the last day of the month of the anniversary: 2026-03-31.",
+        "§ 5(2) PatKostG: at the earliest one year before, 2025-03-31; the fees of DE start with the mention of grant, so 2025-11-12.",
+        "§ 7(1) PatKostG: without the surcharge to the end of the second month after the due date, 2026-05-31 (a Sunday: § 193 BGB may extend it; closed-day note); with the surcharge of EUR 50 to the end of the sixth month, 2026-09-30.",
+        "Year 20: due 2040-03-31, earliest 2039-03-31, 2040-05-31, grace 2040-09-30 (a Sunday: note). Years 6 to 20: 15 years."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-11-12",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "closed-day"
+            ],
+            "surcharges": [
+              [
+                "2026-06-01",
+                "2026-09-30",
+                "EUR 50"
+              ]
+            ]
+          },
+          "7": {
+            "earliestPayment": "2026-03-31",
+            "due": "2027-03-31",
+            "lastDayWithoutSurcharge": "2027-05-31",
+            "graceEnd": "2027-09-30",
+            "notes": []
+          },
+          "20": {
+            "earliestPayment": "2039-03-31",
+            "due": "2040-03-31",
+            "lastDayWithoutSurcharge": "2040-05-31",
+            "graceEnd": "2040-09-30",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        },
+        "count": 15,
+        "first": 6
+      }
+    },
+    {
+      "name": "Mention a week before the anniversary: Art. 141(2) EPC applies but does not move the DE date",
+      "derivation": [
+        "Filing 2021-03-10, mention 2026-03-03 (year 5). Year 6 is due 2026-03-31, within two months of the mention (to 2026-05-03): Art. 141(2) EPC.",
+        "The DE period without the surcharge ends later, 2026-05-31, so it stays. Earliest: the mention, 2026-03-03."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2026-03-03"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2026-03-03",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        },
+        "first": 6
+      }
+    },
+    {
+      "name": "Mention in year 2: DE takes the fees from year 3 (§ 17 PatG)",
+      "derivation": [
+        "Filing 2024-01-10, mention 2025-06-05: year 2 runs from 2025-01-11 to 2026-01-10. Year 3 is due 2026-01-31.",
+        "Earliest: one year before is 2025-01-31, before the mention; so 2025-06-05. Without surcharge to 2026-03-31; grace 2026-07-31."
+      ],
+      "facts": {
+        "filingDate": "2024-01-10",
+        "grant": {
+          "mentionDate": "2025-06-05"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-06-05",
+            "due": "2026-01-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-07-31",
+            "notes": []
+          }
+        },
+        "count": 18,
+        "first": 3
+      }
+    },
+    {
+      "name": "No mention of grant: refused",
+      "derivation": [
+        "The national fees start after the mention of grant (Art. 141(1) EPC)."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "rule": "ep.renewal.fr",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Facts A: year 6 to INPI",
+      "derivation": [
+        "Facts A: filing 2021-03-10; mention of grant 2025-11-12. Patent year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4), so the mention is in year 5: the EPO takes year 5 (Art. 86(2) EPC), the state takes year 6 and later (Art. 141(1) EPC). Year 6 starts after the 5th anniversary, 2026-03-10.",
+        "Art. R. 613-46 CPI: due 2026-03-31; not more than one year before (2025-03-31), and not before the mention: 2025-11-12.",
+        "Art. R. 613-47 and R. 618-3 CPI: six months from the day after the due date, ending on the same day number: 2026-09-30. 50 %."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-11-12",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": [],
+            "surcharges": [
+              [
+                "2026-04-01",
+                "2026-09-30",
+                "50%"
+              ]
+            ]
+          }
+        },
+        "count": 15,
+        "first": 6
+      }
+    },
+    {
+      "name": "First fee within two months of the mention: the grace starts at the end of the Art. 141(2) period (art. R. 614-16 CPI)",
+      "derivation": [
+        "Filing 2021-03-10, mention 2026-03-03. Year 6 due 2026-03-31, within two months of the mention: Art. 141(2) EPC to 2026-05-03 (a Sunday: art. R. 618-3 CPI, note).",
+        "Art. R. 614-16 CPI: six further months from the end of that period: 2026-11-03."
+      ],
+      "facts": {
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2026-03-03"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2026-03-03",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-03",
+            "graceEnd": "2026-11-03",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        },
+        "first": 6
+      }
+    },
+    {
+      "name": "Due on 30 April: the grace ends 30 October (open question: 31 October)",
+      "derivation": [
+        "Filing 2021-04-10, mention 2025-11-12 (year 5 runs to 2026-04-10). Year 6 due 2026-04-30.",
+        "Same day number: 2026-10-30; last day of the month: 2026-10-31. The library takes 2026-10-30, with an open question."
+      ],
+      "facts": {
+        "filingDate": "2021-04-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "6": {
+            "earliestPayment": "2025-11-12",
+            "due": "2026-04-30",
+            "lastDayWithoutSurcharge": "2026-04-30",
+            "graceEnd": "2026-10-30",
+            "notes": [
+              "open-question"
+            ]
+          }
+        },
+        "first": 6
+      }
+    }
+  ]
+}

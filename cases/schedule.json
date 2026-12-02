@@ -1,0 +1,460 @@
+{
+  "note": "Cases of renewalSchedule, which joins the rules at grant. Each lists the order of the first years (right and year), the number of years, and the dates of some years, derived by hand.",
+  "cases": [
+    {
+      "name": "The switch at grant: the mention is in year 5, the EPO takes year 5, Germany year 6 (Art. 86(2), 141(1) EPC)",
+      "derivation": [
+        "Filing 2021-03-10, mention 2025-11-12. Year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4). The EPO takes years 3 to 5; years 3 and 4 need the calendars of 2023 and 2024 (calendar-missing). Year 5: due 2025-03-31, earliest 2024-12-31, grace 2025-09-30.",
+        "Germany takes years 6 to 20: 15 years. 18 years in all."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5",
+          "DE 6",
+          "DE 7"
+        ],
+        "count": 18,
+        "years": {
+          "EP 3": {
+            "error": "calendar-missing"
+          },
+          "EP 5": {
+            "earliestPayment": "2024-12-31",
+            "due": "2025-03-31",
+            "lastDayWithoutSurcharge": "2025-03-31",
+            "graceEnd": "2025-09-30",
+            "notes": []
+          },
+          "DE 6": {
+            "earliestPayment": "2025-11-12",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "The switch at grant: a mention early in the patent year, before the due date of that year",
+      "derivation": [
+        "Mention 2025-03-20, after the anniversary 2025-03-10: year 5. Guidelines A-X, 5.2.4, Example 1: the start of the patent year decides, not the due date. The EPO takes year 5 (due 2025-03-31, after the mention); Germany takes year 6."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-03-20"
+        },
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5",
+          "DE 6"
+        ],
+        "count": 18,
+        "years": {
+          "DE 6": {
+            "earliestPayment": "2025-03-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "The switch at grant: a mention on the anniversary is in the year that ends on it",
+      "derivation": [
+        "Mention 2026-03-10, the 5th anniversary. Guidelines A-X, 5.2.4: the fee of the next year is no longer paid to the EPO. Germany takes year 6, due 2026-03-31, within two months of the mention (Art. 141(2) EPC, to 2026-05-10); the DE period to 2026-05-31 is later. Earliest: the mention."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2026-03-10"
+        },
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5",
+          "DE 6"
+        ],
+        "count": 18,
+        "years": {
+          "DE 6": {
+            "earliestPayment": "2026-03-10",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-05-31",
+            "graceEnd": "2026-09-30",
+            "notes": [
+              "closed-day"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "The switch at grant: a mention the day after the anniversary moves year 6 to the EPO",
+      "derivation": [
+        "Mention 2026-03-11: year 6. The EPO takes year 6 (due 2026-03-31, earliest 2025-12-31, grace 2026-09-30); Germany takes year 7 (due 2027-03-31, earliest one year before, 2026-03-31)."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2026-03-11"
+        },
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5",
+          "EP 6",
+          "DE 7"
+        ],
+        "count": 18,
+        "years": {
+          "EP 6": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": []
+          },
+          "DE 7": {
+            "earliestPayment": "2026-03-31",
+            "due": "2027-03-31",
+            "lastDayWithoutSurcharge": "2027-05-31",
+            "graceEnd": "2027-09-30",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Unitary Patent with GB, ES and CH: four offices for each year after grant, in the order of the due dates",
+      "derivation": [
+        "Facts of the first case, unitary effect notified 2025-12-01, validations GB, ES, CH. Each year from 6 has four rows, all due on 31 March. 3 + 4 x 15 = 63 years."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-12-01"
+        },
+        "validations": [
+          "GB",
+          "ES",
+          "CH"
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5",
+          "UP 6",
+          "GB 6",
+          "ES 6",
+          "CH 6",
+          "UP 7"
+        ],
+        "count": 63
+      }
+    },
+    {
+      "name": "An application withdrawn on 2025-06-30: no fee after it",
+      "derivation": [
+        "No grant. Years 3, 4 and 5 fall due on 2023-03-31, 2024-03-31 and 2025-03-31; year 6 (2026-03-31) is after the withdrawal."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "withdrawal": {
+          "date": "2025-06-30"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "name": "A European patent that lapses in Germany on 2027-03-31: no German fee after it",
+      "derivation": [
+        "Germany keeps years 6 (2026-03-31) and 7 (2027-03-31, the day of the lapse)."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "validations": [
+          "DE"
+        ],
+        "lapses": [
+          {
+            "right": "DE",
+            "date": "2027-03-31"
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "EP 3",
+          "EP 4",
+          "EP 5",
+          "DE 6",
+          "DE 7"
+        ],
+        "count": 5
+      }
+    },
+    {
+      "name": "An application without grant: the EPO takes years 3 to 20",
+      "derivation": [
+        "No mention of grant: every year is an application year (Art. 86(1) EPC)."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10"
+      },
+      "expect": {
+        "ok": true,
+        "count": 18
+      }
+    },
+    {
+      "name": "A US patent that lapsed on 2027-01-01: only the first fee",
+      "derivation": [
+        "Grant 2022-08-31: the 4-year fee is due 2026-02-28; the 8-year fee (2030-02-28) is after the lapse."
+      ],
+      "matter": {
+        "office": "US",
+        "grantDate": "2022-08-31",
+        "lapse": {
+          "date": "2027-01-01"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "order": [
+          "US 4"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "name": "Refused: a Unitary Patent and a German validation (Art. 4(2) Regulation (EU) No 1257/2012)",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-12-01"
+        },
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: validations without the mention of grant",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: a state listed twice",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "validations": [
+          "DE",
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: a withdrawal of a granted patent",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "withdrawal": {
+          "date": "2026-01-10"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: a lapse of a Unitary Patent that the patent does not have",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "validations": [
+          "DE"
+        ],
+        "lapses": [
+          {
+            "right": "UP",
+            "date": "2027-03-31"
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: filing on 29 February and a mention on 1 March of a year without 29 February (open question)",
+      "derivation": [
+        "Filing 2024-02-29, mention 2027-03-01. Guidelines A-X, 5.2.4: the patent year ends 'on the same day as the date of filing'; 2027 has no 29 February. The year of the mention is 3 or 4. A person must decide."
+      ],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2024-02-29",
+        "grant": {
+          "mentionDate": "2027-03-01"
+        },
+        "validations": [
+          "DE"
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: a notification of unitary effect before the mention of grant",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "grant": {
+          "mentionDate": "2025-11-12"
+        },
+        "unitaryEffect": {
+          "notifiedOn": "2025-11-01"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: a mention of grant before the divisional was filed",
+      "derivation": [],
+      "matter": {
+        "office": "EP",
+        "filingDate": "2021-03-10",
+        "divisional": {
+          "filedOn": "2025-12-01"
+        },
+        "grant": {
+          "mentionDate": "2025-11-12"
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "Refused: an office that is not EP or US",
+      "derivation": [],
+      "matter": {
+        "office": "JP",
+        "filingDate": "2021-03-10"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    }
+  ]
+}
