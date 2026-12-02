@@ -67,7 +67,9 @@ const MUTATIONS = [
   ['src/rules/ep-renewal-application.v1.ts', '    if (this.due <= extended) {', '    if (false) {', 'no note when only R.134(1) reaches the due date'],
   ['src/rules/ep-renewal-application.v1.ts', "effectiveFrom: parseLocalDate('2018-04-01'),", "effectiveFrom: parseLocalDate('2018-03-31'),", 'renewal: effectiveFrom one day early'],
   ['src/renewal.ts', "if (problem !== null) return { ok: false, error: 'invalid-input', detail: problem };", '', 'renewal: unparsed facts accepted'],
-  ['src/renewal.ts', "if (error instanceof CalendarMissing) return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };", "if (error instanceof CalendarMissing) return { ok: true, year };", 'renewal: missing calendar gives a year'],
+  ['src/renewal.ts', "return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };", 'return { ok: true, year };', 'renewal: missing calendar gives a year'],
+  ['src/renewal.ts', 'if (outside(dates.earliestPayment)) return notEffective(dates.earliestPayment);', '', 'renewal: computed earliest day not checked'],
+  ['src/renewal.ts', 'if (outside(day)) return notEffective(day);', '', 'renewal: uncomputed year not checked'],
   ['src/date.ts', 'Date.UTC(year, month + months, 0)', 'Date.UTC(year, month + months, 1)', 'endOfMonth: first day of the next month'],
 ];
 

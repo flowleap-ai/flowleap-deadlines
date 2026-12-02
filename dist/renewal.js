@@ -20,25 +20,30 @@ export function defineRenewalRule(definition) {
             return {
                 ok: true,
                 years: years(facts).map((year) => {
-                    const day = effectiveDay(facts, year);
-                    if (day < rule.effectiveFrom || (rule.effectiveTo !== null && day > rule.effectiveTo)) {
-                        return {
-                            ok: false,
-                            year,
-                            payTo,
-                            rule: ref,
-                            error: 'rule-not-effective',
-                            detail: `${name} applies to a year whose earliest day of payment is from ${rule.effectiveFrom} to ${rule.effectiveTo ?? 'no end date'}; year ${year} has ${day}`,
-                        };
-                    }
+                    const notEffective = (day) => ({
+                        ok: false,
+                        year,
+                        payTo,
+                        rule: ref,
+                        error: 'rule-not-effective',
+                        detail: `${name} applies to a year whose earliest day of payment is from ${rule.effectiveFrom} to ${rule.effectiveTo ?? 'no end date'}; year ${year} has ${day}`,
+                    });
+                    const outside = (day) => day < rule.effectiveFrom || (rule.effectiveTo !== null && day > rule.effectiveTo);
+                    let dates;
                     try {
-                        return { ok: true, year, payTo, rule: ref, ...compute(facts, year, calendars) };
+                        dates = compute(facts, year, calendars);
                     }
                     catch (error) {
-                        if (error instanceof CalendarMissing)
-                            return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };
-                        throw error;
+                        if (!(error instanceof CalendarMissing))
+                            throw error;
+                        const day = effectiveDay(facts, year);
+                        if (outside(day))
+                            return notEffective(day);
+                        return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };
                     }
+                    if (outside(dates.earliestPayment))
+                        return notEffective(dates.earliestPayment);
+                    return { ok: true, year, payTo, rule: ref, ...dates };
                 }),
             };
         },

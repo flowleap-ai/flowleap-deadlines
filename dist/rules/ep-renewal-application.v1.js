@@ -207,7 +207,7 @@ class Year {
                 this.notes.push({
                     kind: 'open-question',
                     cite: 'Rule 51(3) EPC',
-                    text: `The fee falls due under Rule 51(1) EPC on ${filedOn}, the day on which the divisional application is filed. The texts do not say whether it is "already due" on that day. The library treats it as already due; its six months of grace then count from ${filedOn} by Rule 131(4) EPC, which can end one day earlier than the end of the month.`,
+                    text: `The fee falls due under Rule 51(1) EPC on ${filedOn}, the day on which the divisional application is filed. The texts do not say whether it is "already due" on that day. The library treats it as already due; its six months of grace then count from ${filedOn} by Rule 131(4) EPC, which can end up to three days earlier than the end of the sixth month.`,
                 });
             }
             this.trace.push({
@@ -285,6 +285,13 @@ class Year {
                     to: addMonths(notified, GRACE_MONTHS),
                     cite: 'Rule 51(4)(b) EPC: a fee already due on the loss of rights, whose six months of grace had not expired, may be paid within six months of the notification of the decision with the additional fee; Rule 131(4) EPC',
                 };
+            }
+            else if (loss === graceEnd) {
+                this.notes.push({
+                    kind: 'open-question',
+                    cite: 'Rule 51(4)(b) EPC',
+                    text: `The loss of rights occurs on ${loss}, the last day of the grace of this fee. The texts do not say whether its grace "has not yet expired" on that day. The library does not apply Rule 51(4)(b) EPC and keeps the end of grace ${graceEnd}.`,
+                });
             }
             return;
         }

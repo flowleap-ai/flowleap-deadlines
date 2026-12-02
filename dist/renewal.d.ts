@@ -10,8 +10,10 @@ export type YearDates = {
     readonly notes: readonly Note[];
 };
 /**
- * `years` lists the renewal years of the facts. `effectiveDay` gives the day of a year that decides
- * whether the rule version applies to it. `year` computes one year and may throw `CalendarMissing`.
+ * `years` lists the renewal years of the facts. `year` computes one year and may throw `CalendarMissing`.
+ * The earliest day of payment of a computed year decides whether the rule version applies to it. When a
+ * year cannot be computed, `effectiveDay` gives the day that decides: the earliest day of payment without
+ * the events, which can only move it later.
  * `check` gives a problem of the facts that the rule refuses, or `null`.
  */
 export type RenewalRuleDefinition = Omit<RenewalRule, 'kind' | 'schedule'> & {

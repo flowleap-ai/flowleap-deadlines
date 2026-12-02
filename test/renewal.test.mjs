@@ -316,7 +316,10 @@ const definition = {
   check: () => null,
   years: () => [1, 2],
   effectiveDay: (_facts, number) => (number === 1 ? parseLocalDate('2025-12-31') : parseLocalDate('2026-01-01')),
-  year: (facts) => ({ earliestPayment: facts.filingDate, due: facts.filingDate, lastDayWithoutSurcharge: facts.filingDate, graceEnd: facts.filingDate, surcharges: [], trace: [], notes: [] }),
+  year: (facts, number) => {
+    const earliestPayment = number === 1 ? parseLocalDate('2025-12-31') : parseLocalDate('2026-01-01');
+    return { earliestPayment, due: facts.filingDate, lastDayWithoutSurcharge: facts.filingDate, graceEnd: facts.filingDate, surcharges: [], trace: [], notes: [] };
+  },
 };
 
 test('a renewal rule with an end date refuses a year after it', () => {
@@ -345,5 +348,9 @@ test('a renewal rule passes on an error that is not a missing calendar', () => {
       throw new CalendarMissing('EPO', 2030);
     },
   });
-  assert.equal(missing.schedule({ filingDate: '2025-06-01' }, weekends).years[0].error, 'calendar-missing');
+  // A year that cannot be computed: the earliest day without the events decides whether it is effective.
+  assert.deepEqual(
+    missing.schedule({ filingDate: '2025-06-01' }, weekends).years.map((candidate) => candidate.error),
+    ['calendar-missing', 'rule-not-effective'],
+  );
 });

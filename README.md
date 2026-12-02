@@ -140,7 +140,7 @@ The renewal fees of a European patent application, paid to the EPO, for years 3 
 | Divisional | The years count from the date of filing of the earlier application. A fee already due when the divisional is filed falls due on its filing; it and a fee due within four months of the filing are paid within the four months without the additional fee. The grace of a fee already due is six months from the filing (Rule 131(4) EPC); of a later fee, six months from its own due date. No earliest day before the filing. | Art. 76(1), Rule 51(3) EPC; Guidelines A-IV, 1.4.3 |
 | Re-establishment | (a) A fee that would have fallen due after the loss of rights, up to and including the notification of the decision, falls due on the notification; it and a fee due within four months of the notification are paid within the four months without the additional fee. (b) A fee already due on the loss of rights, whose grace had not expired, may be paid with the additional fee within six months of the notification. | Rule 51(4) EPC |
 
-Version 1 applies to a year whose earliest day of payment is on or after 1 April 2018: the amended Rule 51(1) EPC applies to a renewal fee paid on or after that day (CA/D 13/17, Art. 3, OJ EPO 2018, A2). Version 1 does not know the mention of grant (Art. 86(2) EPC), a new application under Art. 61(1)(b) EPC (Rule 51(6) EPC), a petition for review (Rule 51(5) EPC), or the reductions for micro-entities.
+Version 1 applies to a year whose earliest day of payment, after the events, is on or after 1 April 2018: the amended Rule 51(1) EPC applies to a renewal fee paid on or after that day (CA/D 13/17, Art. 3, OJ EPO 2018, A2). So the back fees of a divisional of an old parent, which fall due on its filing, get their dates. Version 1 does not know the mention of grant (Art. 86(2) EPC), a new application under Art. 61(1)(b) EPC (Rule 51(6) EPC), a petition for review (Rule 51(5) EPC), an interruption of the proceedings (Rule 142(4) EPC: the time limits for renewal fees do not start again; Guidelines E-VIII, 1.4), or the reductions for micro-entities.
 
 ### Open questions for an attorney
 
@@ -149,9 +149,9 @@ The official texts do not settle these points. The library takes the earliest sa
 1. **A due date on a closed day.** Guidelines A-X, 5.2.4 and J 4/91 (headnote 2) say that the six months of grace start on the last day of the month "even if" Rule 134(1) EPC applies. Commentators say that a payment on the next open day is without the additional fee. No official text that we read says so in clear words. The library keeps the due date as the last day without the additional fee, and gives a `closed-due-date` note with the next open day.
 2. **The earliest day after a Euro-PCT deferral.** Rule 51(1) EPC counts the six months of prepayment from the day the fee "falls due". The library counts them from the deferred due date (the later day), not from the due date of Rule 51(1).
 3. **A 31-month period that ends on a closed day.** Rule 134(1) EPC extends the period. The texts do not say whether the grace then counts from the end of the 31 months or from the extended day. The library counts from the end of the 31 months.
-4. **A divisional filed on the due date of a fee.** Is that fee "already due" on the filing (grace six months from the filing day) or "due within four months" (grace to the end of the sixth month)? The library takes "already due", whose grace can end one day earlier.
+4. **A divisional filed on the due date of a fee.** Is that fee "already due" on the filing (grace six months from the filing day) or "due within four months" (grace to the end of the sixth month)? The library takes "already due", whose grace can end up to three days earlier (due 2025-02-28: 2025-08-28, not 2025-08-31).
 5. **A due date reached only by the extension of the four months.** When the four months of Rule 51(3) or Rule 51(4)(a) EPC end on a closed day and Rule 134(1) EPC extends them past the end of a month, the library does not treat a fee due on that month end as due "within four months".
-6. **Re-establishment.** Rule 51(4)(a) EPC does not say from which day the fee may be validly paid; the library takes the day of the notification. A fee due on the day of the loss of rights fits both (a) and (b); the library applies (b), which has no time without the additional fee.
+6. **Re-establishment.** Rule 51(4)(a) EPC does not say from which day the fee may be validly paid; the library takes the day of the notification. A fee due on the day of the loss of rights fits both (a) and (b); the library applies (b), which has no time without the additional fee. When the loss of rights occurs on the last day of grace of a fee, the texts do not say whether its grace "has not yet expired"; the library does not apply (b) and gives a note.
 
 ## Calendars
 
@@ -227,6 +227,7 @@ The cases of `ep.renewal.application` version 1. Each case gives the years that 
 | Before 1 April 2018 | filing 2015-06-15 | years 3 and 4 `rule-not-effective` (earliest 2018-03-31), year 5 `calendar-missing` |
 | Divisional, back fee and a fee in the four months | parent 2022-09-10, filed 2025-08-20 | year 3 due 2025-08-20, both without the additional fee to 2025-12-22 |
 | Divisional, earliest day | parent 2023-01-10, filed 2024-09-01 | year 3 earliest 2024-09-01 |
+| Divisional of a parent of 2015 | parent 2015-03-10, filed 2025-08-20 | years 3 to 11 due 2025-08-20, to 2025-12-22 |
 | Divisional, only Rule 134(1) reaches the due date | parent 2022-12-05, filed 2025-08-30 | year 4 keeps 2025-12-31, with an open question |
 | Divisional filed on a due date | parent 2023-04-10, filed 2025-04-30 | already due; grace 2025-10-30, with an open question |
 | Divisional, due on the last day of the four months | parent 2022-09-12, filed 2025-05-30 | year 4 within the four months |
@@ -235,6 +236,7 @@ The cases of `ep.renewal.application` version 1. Each case gives the years that 
 | Re-establishment (a) | loss 2025-01-20, notified 2025-06-10 | year 3 due 2025-06-10, to 2025-10-10, grace 2025-12-10 |
 | Re-establishment (b) | loss 2025-05-15, notified 2025-07-01 | year 3 grace 2026-01-02 |
 | Re-establishment, a fee in the four months | loss 2025-07-01, notified 2025-08-05 | year 3 without the additional fee to 2025-12-05 |
+| Re-establishment, loss on the last day of grace | loss 2025-09-30 | no change, with an open question |
 | Invalid facts | five cases | `invalid-input` |
 
 `test/renewal.test.mjs` checks the examples of Guidelines A-X, 5.2.4 and A-IV, 1.4.3 with calendars that close only weekends (the A-IV example moves 28 years later, which keeps every weekday), each trace step and its citation, and the refusals. `test/oracle.test.mjs` compares each year with an oracle written from the text, for every filing date from 2016-01-01 to 2025-12-31.
