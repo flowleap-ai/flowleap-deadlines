@@ -433,6 +433,75 @@
       }
     },
     {
+      "name": "Divisional of a parent filed in 2015: the back fees fall due now and get their dates",
+      "derivation": [
+        "Parent filed 2015-03-10, divisional filed 2025-08-20. Years 3 to 11 fell due on the parent from 2017-03-31 to 2025-03-31, before the divisional was filed.",
+        "R.51(3) EPC, 1st sentence: each falls due on 2025-08-20; earliest day 2025-08-20. Their earliest day is after 1 April 2018, so the amended R.51(1) EPC applies (OJ EPO 2018, A2, Art. 3: fees paid on or after that day).",
+        "Four months: 2025-12-20 (Sat); R.134(1) EPC: 2025-12-22. Grace: six months from 2025-08-20, 2026-02-20 (Fri).",
+        "Year 12: due 2026-03-31, after the four months: plain. Earliest 2025-12-31, grace 2026-09-30 (Wed)."
+      ],
+      "facts": {
+        "filingDate": "2015-03-10",
+        "divisional": {
+          "filedOn": "2025-08-20"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2025-08-20",
+            "due": "2025-08-20",
+            "lastDayWithoutSurcharge": "2025-12-22",
+            "graceEnd": "2026-02-20",
+            "notes": []
+          },
+          "11": {
+            "earliestPayment": "2025-08-20",
+            "due": "2025-08-20",
+            "lastDayWithoutSurcharge": "2025-12-22",
+            "graceEnd": "2026-02-20",
+            "notes": []
+          },
+          "12": {
+            "earliestPayment": "2025-12-31",
+            "due": "2026-03-31",
+            "lastDayWithoutSurcharge": "2026-03-31",
+            "graceEnd": "2026-09-30",
+            "notes": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Re-establishment: a loss of rights on the last day of grace gives an open question and no change",
+      "derivation": [
+        "Filing 2023-03-20. Year 3 falls due on 2025-03-31 (Mon); its grace ends 2025-09-30 (Tue, open).",
+        "The loss of rights occurs on 2025-09-30, the last day of that grace. R.51(4)(b) EPC needs a grace that \"has not yet expired\" on the day of the loss; the texts do not say whether it has on its last day. The library does not apply R.51(4)(b), keeps 2025-09-30 and gives an open-question note."
+      ],
+      "facts": {
+        "filingDate": "2023-03-20",
+        "reEstablishment": {
+          "lossOfRights": "2025-09-30",
+          "notifiedOn": "2025-11-03"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "3": {
+            "earliestPayment": "2024-09-30",
+            "due": "2025-03-31",
+            "lastDayWithoutSurcharge": "2025-03-31",
+            "graceEnd": "2025-09-30",
+            "notes": [
+              "open-question"
+            ]
+          }
+        }
+      }
+    },
+    {
       "name": "A Euro-PCT application cannot also be a divisional application",
       "derivation": [
         "Art. 76(1) EPC: a divisional application is filed directly with the EPO. It is not an international application."
