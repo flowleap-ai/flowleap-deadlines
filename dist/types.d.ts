@@ -142,6 +142,8 @@ export type RenewalFacts = {
      */
     readonly unitaryEffect?: {
         readonly notifiedOn: LocalDate;
+        /** The date of the request for unitary effect, when known (Rule 6 UPR; Unitary Patent Guidelines 3.9). */
+        readonly requestedOn?: LocalDate | null;
     } | null;
     /** The states in which the European patent is validated, each once. */
     readonly validations?: readonly NationalState[] | null;

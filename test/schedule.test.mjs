@@ -22,6 +22,8 @@ test('renewalSchedule refuses a matter that is not an object or has another offi
 test('renewalSchedule refuses the new European facts that a caller did not parse', () => {
   refused(ep({ grant: { mentionDate: '2025-13-01' } }), /^grant\.mentionDate: RangeError/);
   refused(ep({ ...granted, unitaryEffect: { notifiedOn: null } }), /^unitaryEffect\.notifiedOn: RangeError/);
+  refused(ep({ ...granted, unitaryEffect: { notifiedOn: '2025-12-01', requestedOn: '2025-11' } }), /^unitaryEffect\.requestedOn: RangeError/);
+  assert.equal(ep({ ...granted, unitaryEffect: { notifiedOn: '2025-12-01', requestedOn: null } }).ok, true);
   refused(ep({ withdrawal: { date: 'soon' } }), /^withdrawal\.date: RangeError/);
   refused(ep({ ...granted, validations: 'DE' }), /^validations: not a list or null/);
   refused(ep({ ...granted, validations: ['DE', 'PL'] }), /^validations\[1\]: not a state of version 1/);

@@ -140,7 +140,11 @@ export type RenewalFacts = {
    * Unitary effect is registered: the date of notification of the communication of Rule 7(1) UPR (EPO Form
    * 7030) that gives the date of registration (Rule 13(4) and (5) UPR).
    */
-  readonly unitaryEffect?: { readonly notifiedOn: LocalDate } | null;
+  readonly unitaryEffect?: {
+    readonly notifiedOn: LocalDate;
+    /** The date of the request for unitary effect, when known (Rule 6 UPR; Unitary Patent Guidelines 3.9). */
+    readonly requestedOn?: LocalDate | null;
+  } | null;
   /** The states in which the European patent is validated, each once. */
   readonly validations?: readonly NationalState[] | null;
   /** The application is refused, withdrawn or deemed withdrawn on this day: no later fee falls due. */

@@ -109,10 +109,11 @@
       }
     },
     {
-      "name": "A mention on an anniversary: the first UK fee is for year 7 (rule 37(4), open question)",
+      "name": "A mention on an anniversary: the first UK fee is for year 6 by case A (MoPP 25.08, open question)",
       "derivation": [
-        "Filing 2021-03-10, mention 2026-03-10, the 5th anniversary (year 5). Case A: 2026-06-10. Case B: the next anniversary to fall after the mention, 2027-03-10. The later is case B: the first renewal date is 2027-03-10; the last anniversary on or before it is the 6th: year 7.",
-        "Due 2027-03-31, earliest 2027-01-01, grace 2027-09-30. By the text, no UK fee is due for year 6. An attorney must confirm: open question."
+        "Filing 2021-03-10, mention 2026-03-10, the 5th anniversary (year 5). Read word for word, rule 37(4)(a)(ii) PR names the next anniversary after the mention, 2027-03-10, and no UK fee would be due for year 6. MoPP 25.08: UK fees are due for each year following the year of the mention, so year 6 too.",
+        "The library takes the reading that misses no fee: the anniversary of the mention, 2026-03-10, against case A, 2026-06-10. Case A is later: the first renewal date is 2026-06-10; the last anniversary on or before it is the 5th: year 6.",
+        "Due 2026-06-30; the renewal period begins with the mention, 2026-03-10; grace 2026-12-31. An open-question note. Years 6 to 20: 15."
       ],
       "facts": {
         "filingDate": "2021-03-10",
@@ -123,18 +124,25 @@
       "expect": {
         "ok": true,
         "years": {
+          "6": {
+            "earliestPayment": "2026-03-10",
+            "due": "2026-06-30",
+            "lastDayWithoutSurcharge": "2026-06-30",
+            "graceEnd": "2026-12-31",
+            "notes": [
+              "open-question"
+            ]
+          },
           "7": {
             "earliestPayment": "2027-01-01",
             "due": "2027-03-31",
             "lastDayWithoutSurcharge": "2027-03-31",
             "graceEnd": "2027-09-30",
-            "notes": [
-              "open-question"
-            ]
+            "notes": []
           }
         },
-        "count": 14,
-        "first": 7
+        "count": 15,
+        "first": 6
       }
     },
     {

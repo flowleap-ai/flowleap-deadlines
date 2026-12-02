@@ -65,7 +65,7 @@ export function invalidEpFacts(facts) {
             problems.push(`${field}: ${String(error)}`);
         }
     };
-    const part = (field, value, dates, nullable = []) => {
+    const part = (field, value, dates, nullable = [], optional = []) => {
         if (value === undefined || value === null)
             return;
         if (typeof value !== 'object') {
@@ -74,7 +74,7 @@ export function invalidEpFacts(facts) {
         }
         for (const key of dates) {
             const inner = value[key];
-            if (!(nullable.includes(key) && inner === null))
+            if (!(nullable.includes(key) && inner === null) && !(optional.includes(key) && (inner === undefined || inner === null)))
                 date(`${field}.${key}`, inner);
         }
     };
@@ -83,7 +83,7 @@ export function invalidEpFacts(facts) {
     part('divisional', facts.divisional, ['filedOn']);
     part('reEstablishment', facts.reEstablishment, ['lossOfRights', 'notifiedOn']);
     part('grant', facts.grant, ['mentionDate']);
-    part('unitaryEffect', facts.unitaryEffect, ['notifiedOn']);
+    part('unitaryEffect', facts.unitaryEffect, ['notifiedOn', 'requestedOn'], [], ['requestedOn']);
     part('withdrawal', facts.withdrawal, ['date']);
     const list = (field, value, each) => {
         if (value === undefined || value === null)

@@ -59,8 +59,11 @@ export const epRenewalGbV1 = defineNationalRule({
         if (mention <= addMonths(fourth, -3))
             return null;
         const caseA = addMonths(mention, 3);
+        // The next anniversary after the mention. On an anniversary the text names the following one, which leaves the
+        // next year without a fee; MoPP 25.08 says the fees are due for each year after the year of the mention. The
+        // library takes the anniversary of the mention, so that case A gives the fee of that year.
         const onAnniversary = mention === anniversary(filingDate, yearOfMention);
-        const caseB = anniversary(filingDate, onAnniversary ? yearOfMention + 1 : yearOfMention);
+        const caseB = anniversary(filingDate, yearOfMention);
         const isA = caseA > caseB;
         const renewalDate = isA ? caseA : caseB;
         let relevant = 0;
@@ -88,11 +91,11 @@ export const epRenewalGbV1 = defineNationalRule({
             },
         ];
         const notes = [];
-        if (relevant + 1 > yearOfMention + 1) {
+        if (onAnniversary) {
             notes.push({
                 kind: 'open-question',
-                cite: 'Patents Rules 2007, rule 37(4); Patents (Fees) Rules 2007, rule 4(3) and (4)',
-                text: `The mention of grant ${mention} is on an anniversary. By rule 37(4) the first renewal date is the next anniversary, so the first fee to the UKIPO is for year ${relevant + 1} and no fee is due for year ${yearOfMention + 1}. An attorney must confirm this reading.`,
+                cite: 'Patents Rules 2007, rule 37(4)(a)(ii); Manual of Patent Practice 25.08',
+                text: `The mention of grant ${mention} is on an anniversary. Read word for word, rule 37(4)(a)(ii) names the next anniversary, and no fee would be due for year ${yearOfMention + 1}. MoPP 25.08 says the fees are due for each year after the year of the mention. The library gives the fee of year ${yearOfMention + 1} by case A, so that no fee is missed. An attorney must confirm.`,
             });
         }
         return { year: relevant + 1, due, earliest, trace, notes };

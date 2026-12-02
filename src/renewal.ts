@@ -102,7 +102,7 @@ export function invalidEpFacts(facts: RenewalFacts): string | null {
       problems.push(`${field}: ${String(error)}`);
     }
   };
-  const part = (field: string, value: unknown, dates: readonly string[], nullable: readonly string[] = []) => {
+  const part = (field: string, value: unknown, dates: readonly string[], nullable: readonly string[] = [], optional: readonly string[] = []) => {
     if (value === undefined || value === null) return;
     if (typeof value !== 'object') {
       problems.push(`${field}: not an object or null: ${String(value)}`);
@@ -110,7 +110,7 @@ export function invalidEpFacts(facts: RenewalFacts): string | null {
     }
     for (const key of dates) {
       const inner = (value as Record<string, unknown>)[key];
-      if (!(nullable.includes(key) && inner === null)) date(`${field}.${key}`, inner);
+      if (!(nullable.includes(key) && inner === null) && !(optional.includes(key) && (inner === undefined || inner === null))) date(`${field}.${key}`, inner);
     }
   };
   date('filingDate', facts.filingDate);
@@ -118,7 +118,7 @@ export function invalidEpFacts(facts: RenewalFacts): string | null {
   part('divisional', facts.divisional, ['filedOn']);
   part('reEstablishment', facts.reEstablishment, ['lossOfRights', 'notifiedOn']);
   part('grant', facts.grant, ['mentionDate']);
-  part('unitaryEffect', facts.unitaryEffect, ['notifiedOn']);
+  part('unitaryEffect', facts.unitaryEffect, ['notifiedOn', 'requestedOn'], [], ['requestedOn']);
   part('withdrawal', facts.withdrawal, ['date']);
   const list = (field: string, value: unknown, each: (item: unknown, at: string) => void) => {
     if (value === undefined || value === null) return;
