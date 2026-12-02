@@ -1,4 +1,4 @@
-import type { Calendars, LocalDate, Note, RenewalFacts, RenewalOffice, RenewalRule, RenewalStep, Surcharge } from './types.ts';
+import type { Calendars, LocalDate, Note, RenewalFacts, RenewalOffice, RenewalRight, RenewalRule, RenewalStep, Surcharge } from './types.ts';
 /** The dates of one computed renewal year, before the rule adds its name and its office. */
 export type YearDates = {
     readonly earliestPayment: LocalDate;
@@ -10,23 +10,40 @@ export type YearDates = {
     readonly notes: readonly Note[];
 };
 /**
- * `years` lists the renewal years of the facts. `year` computes one year and may throw `CalendarMissing`.
- * The earliest day of payment of a computed year decides whether the rule version applies to it. When a
- * year cannot be computed, `effectiveDay` gives the day that decides: the earliest day of payment without
- * the events, which can only move it later.
- * `check` gives a problem of the facts that the rule refuses, or `null`.
+ * `check` gives a problem of the facts that the rule refuses, or `null`; it must also refuse a value that
+ * a parse function refuses, because a JavaScript caller can pass any value. `years` lists the renewal years
+ * of the facts. `year` computes one year and may throw `CalendarMissing`. The deciding day of a computed
+ * year (`effectiveBy`) decides whether the rule version applies to it. When a year cannot be computed,
+ * `effectiveDay` gives the day that decides: a day that the events can only move later. A rule that reads
+ * no calendar gives no `effectiveDay`.
  */
-export type RenewalRuleDefinition = Omit<RenewalRule, 'kind' | 'schedule'> & {
+export type RenewalRuleDefinition<Facts> = Omit<RenewalRule<Facts>, 'kind' | 'schedule'> & {
     readonly payTo: RenewalOffice;
-    check(facts: RenewalFacts): string | null;
-    years(facts: RenewalFacts): readonly number[];
-    effectiveDay(facts: RenewalFacts, year: number): LocalDate;
-    year(facts: RenewalFacts, year: number, calendars: Calendars): YearDates;
+    readonly right: RenewalRight | 'US';
+    check(facts: Facts): string | null;
+    years(facts: Facts): readonly number[];
+    effectiveDay?(facts: Facts, year: number): LocalDate;
+    year(facts: Facts, year: number, calendars: Calendars): YearDates;
 };
 /**
- * Makes a renewal rule whose `schedule` refuses facts that the parse functions refuse (a caller in
- * JavaScript can pass any value) and facts that the rule's own check refuses. A year outside the rule's
+ * Makes a renewal rule whose `schedule` refuses facts that its check refuses. A year outside the rule's
  * effective range, or a year that needs a calendar that is not loaded, is refused alone; the other years
  * of the schedule stay.
  */
-export declare function defineRenewalRule(definition: RenewalRuleDefinition): RenewalRule;
+export declare function defineRenewalRule<Facts>(definition: RenewalRuleDefinition<Facts>): RenewalRule<Facts>;
+/** The problems of European facts that a parse function refuses, or `null`. */
+export declare function invalidEpFacts(facts: RenewalFacts): string | null;
+/** The anniversary of the date of filing that ends patent year `year`, by Rule 131(3) EPC. */
+export declare function anniversary(filingDate: LocalDate, year: number): LocalDate;
+/**
+ * The patent year in which the mention of grant is published (Article 86(2), Article 141(1) EPC). The first
+ * patent year runs from the date of filing to its first anniversary; each later year starts on the day after
+ * an anniversary and ends on the next anniversary (Guidelines A-X, 5.2.4). A mention on an anniversary is in
+ * the year that ends on it. `null` when the mention is not within the 20 years.
+ */
+export declare function yearOfMention(filingDate: LocalDate, mentionDate: LocalDate): number | null;
+/**
+ * A `closed-day` note when `day` is a Saturday or a Sunday. The law of the office (`rule`) extends a period
+ * that ends on such a day; the library has no calendar of the office and keeps the day.
+ */
+export declare function weekendNote(day: LocalDate, what: string, rule: string): Note | null;

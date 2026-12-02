@@ -1,6 +1,6 @@
 import { closureRollStep } from '../calendars.js';
 import { addDays, addMonths, endOfMonth, parseLocalDate } from '../date.js';
-import { defineRenewalRule } from '../renewal.js';
+import { defineRenewalRule, invalidEpFacts } from '../renewal.js';
 const FIRST_YEAR = 3;
 const LAST_YEAR = 20;
 const GRACE_MONTHS = 6;
@@ -40,8 +40,10 @@ export const epRenewalApplicationV1 = defineRenewalRule({
     version: 1,
     office: 'EPO',
     payTo: 'EPO',
+    right: 'EP',
     effectiveFrom: parseLocalDate('2018-04-01'),
     effectiveTo: null,
+    effectiveBy: 'earliestPayment',
     reviewedBy: null,
     legalSource: [
         { cite: 'Article 63 EPC', url: 'https://www.epo.org/en/legal/epc/2020/a63.html' },
@@ -58,7 +60,11 @@ export const epRenewalApplicationV1 = defineRenewalRule({
         { cite: 'Guidelines A-IV, 1.4.3', url: 'https://www.epo.org/en/legal/guidelines-epc/2026/a_iv_1_4_3.html' },
         { cite: 'J 4/91', url: 'https://www.epo.org/en/boards-of-appeal/decisions/j910004ep1' },
     ],
-    check({ filingDate, euroPct, divisional, reEstablishment }) {
+    check(facts) {
+        const invalid = invalidEpFacts(facts);
+        if (invalid !== null)
+            return invalid;
+        const { filingDate, euroPct, divisional, reEstablishment } = facts;
         if (euroPct && divisional)
             return 'euroPct and divisional: a divisional application is a European application, not a Euro-PCT application (Article 76(1) EPC)';
         if (euroPct && euroPct.priorityDate !== null && euroPct.priorityDate > filingDate) {

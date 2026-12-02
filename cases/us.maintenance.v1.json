@@ -1,0 +1,134 @@
+{
+  "rule": "us.maintenance",
+  "version": 1,
+  "note": "Each case lists the years that it checks, derived by hand from the national law, the EPO table VI.A and the office's pages, not from a run of the code. A surcharge is [from, to, amount].",
+  "cases": [
+    {
+      "name": "Grant on 31 August: due dates on the last day of February (open question)",
+      "derivation": [
+        "Grant 2022-08-31. 37 CFR 1.362(d): the first window opens 2025-08-31 and ends 3.5 years after grant, '2026-02-31', a day that does not exist. No official text says which day; the library takes 2026-02-28, a Saturday (1.362(f): note).",
+        "1.362(e): grace through the 4th anniversary, 2026-08-31. Year 8: 2029-08-31, 2030-02-28, grace 2030-08-31 (a Saturday: note). Year 12: 2033-08-31, 2034-02-28, 2034-08-31."
+      ],
+      "facts": {
+        "grantDate": "2022-08-31"
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "4": {
+            "earliestPayment": "2025-08-31",
+            "due": "2026-02-28",
+            "lastDayWithoutSurcharge": "2026-02-28",
+            "graceEnd": "2026-08-31",
+            "notes": [
+              "open-question",
+              "closed-day"
+            ],
+            "surcharges": [
+              [
+                "2026-03-01",
+                "2026-08-31",
+                "fee-schedule"
+              ]
+            ]
+          },
+          "8": {
+            "earliestPayment": "2029-08-31",
+            "due": "2030-02-28",
+            "lastDayWithoutSurcharge": "2030-02-28",
+            "graceEnd": "2030-08-31",
+            "notes": [
+              "open-question",
+              "closed-day"
+            ]
+          },
+          "12": {
+            "earliestPayment": "2033-08-31",
+            "due": "2034-02-28",
+            "lastDayWithoutSurcharge": "2034-02-28",
+            "graceEnd": "2034-08-31",
+            "notes": [
+              "open-question"
+            ]
+          }
+        },
+        "count": 3,
+        "first": 4
+      }
+    },
+    {
+      "name": "MPEP 2504 example: grant 27 August 2010, 7.5-year due date 27 February 2018",
+      "derivation": [
+        "MPEP 2504: due 2018-02-27; grace 2018-02-28 to 2018-08-27. The 4-year fee (due 2014-02-27) is before 2018-01-16: rule-not-effective.",
+        "Year 12: due 2022-02-27, a Sunday; grace 2022-08-27, a Saturday (notes)."
+      ],
+      "facts": {
+        "grantDate": "2010-08-27"
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "4": {
+            "error": "rule-not-effective"
+          },
+          "8": {
+            "earliestPayment": "2017-08-27",
+            "due": "2018-02-27",
+            "lastDayWithoutSurcharge": "2018-02-27",
+            "graceEnd": "2018-08-27",
+            "notes": []
+          },
+          "12": {
+            "earliestPayment": "2021-08-27",
+            "due": "2022-02-27",
+            "lastDayWithoutSurcharge": "2022-02-27",
+            "graceEnd": "2022-08-27",
+            "notes": [
+              "closed-day",
+              "closed-day"
+            ]
+          }
+        },
+        "count": 3
+      }
+    },
+    {
+      "name": "Grant on 29 February: the window opens 1 March (open question)",
+      "derivation": [
+        "Grant 2028-02-29. Three years after is '2031-02-29', a day that does not exist; the USPTO refuses an early payment, so the library takes the later day, 2031-03-01.",
+        "Due 2031-08-29; grace through 2032-02-29, a Sunday (note)."
+      ],
+      "facts": {
+        "grantDate": "2028-02-29"
+      },
+      "expect": {
+        "ok": true,
+        "years": {
+          "4": {
+            "earliestPayment": "2031-03-01",
+            "due": "2031-08-29",
+            "lastDayWithoutSurcharge": "2031-08-29",
+            "graceEnd": "2032-02-29",
+            "notes": [
+              "open-question",
+              "closed-day"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "A grant date that is not a real date is refused",
+      "derivation": [
+        "parseLocalDate accepts only a real date."
+      ],
+      "facts": {
+        "grantDate": "2022-02-30"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    }
+  ]
+}
