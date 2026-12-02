@@ -1,20 +1,20 @@
 import { CalendarMissing } from './calendars.js';
-import { parseLocalDate } from './date.js';
+import { addMonths, parseLocalDate, weekday } from './date.js';
 /**
- * Makes a renewal rule whose `schedule` refuses facts that the parse functions refuse (a caller in
- * JavaScript can pass any value) and facts that the rule's own check refuses. A year outside the rule's
+ * Makes a renewal rule whose `schedule` refuses facts that its check refuses. A year outside the rule's
  * effective range, or a year that needs a calendar that is not loaded, is refused alone; the other years
  * of the schedule stay.
  */
 export function defineRenewalRule(definition) {
-    const { payTo, check, years, effectiveDay, year: compute, ...rule } = definition;
+    const { payTo, right, check, years, effectiveDay, year: compute, ...rule } = definition;
     const ref = { id: rule.id, version: rule.version };
     const name = `${rule.id} v${rule.version}`;
+    const deciding = rule.effectiveBy === 'due' ? 'due date' : 'earliest day of payment';
     return {
         kind: 'renewal-schedule',
         ...rule,
         schedule(facts, calendars) {
-            const problem = invalidFacts(facts) ?? check(facts);
+            const problem = check(facts);
             if (problem !== null)
                 return { ok: false, error: 'invalid-input', detail: problem };
             return {
@@ -23,10 +23,11 @@ export function defineRenewalRule(definition) {
                     const notEffective = (day) => ({
                         ok: false,
                         year,
+                        right,
                         payTo,
                         rule: ref,
                         error: 'rule-not-effective',
-                        detail: `${name} applies to a year whose earliest day of payment is from ${rule.effectiveFrom} to ${rule.effectiveTo ?? 'no end date'}; year ${year} has ${day}`,
+                        detail: `${name} applies to a year whose ${deciding} is from ${rule.effectiveFrom} to ${rule.effectiveTo ?? 'no end date'}; year ${year} has ${day}`,
                     });
                     const outside = (day) => day < rule.effectiveFrom || (rule.effectiveTo !== null && day > rule.effectiveTo);
                     let dates;
@@ -36,21 +37,23 @@ export function defineRenewalRule(definition) {
                     catch (error) {
                         if (!(error instanceof CalendarMissing))
                             throw error;
-                        const day = effectiveDay(facts, year);
-                        if (outside(day))
+                        const day = effectiveDay?.(facts, year);
+                        if (day !== undefined && outside(day))
                             return notEffective(day);
-                        return { ok: false, year, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };
+                        return { ok: false, year, right, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };
                     }
-                    if (outside(dates.earliestPayment))
-                        return notEffective(dates.earliestPayment);
-                    return { ok: true, year, payTo, rule: ref, ...dates };
+                    const day = dates[rule.effectiveBy];
+                    if (outside(day))
+                        return notEffective(day);
+                    return { ok: true, year, right, payTo, rule: ref, ...dates };
                 }),
             };
         },
     };
 }
-/** The problems of the facts that a parse function refuses, or `null`. */
-function invalidFacts(facts) {
+const STATES = ['DE', 'FR', 'GB', 'NL', 'IT', 'ES', 'CH'];
+/** The problems of European facts that a parse function refuses, or `null`. */
+export function invalidEpFacts(facts) {
     if (typeof facts !== 'object' || facts === null)
         return `facts: not an object: ${String(facts)}`;
     const problems = [];
@@ -79,5 +82,61 @@ function invalidFacts(facts) {
     part('euroPct', facts.euroPct, ['priorityDate'], ['priorityDate']);
     part('divisional', facts.divisional, ['filedOn']);
     part('reEstablishment', facts.reEstablishment, ['lossOfRights', 'notifiedOn']);
+    part('grant', facts.grant, ['mentionDate']);
+    part('unitaryEffect', facts.unitaryEffect, ['notifiedOn']);
+    part('withdrawal', facts.withdrawal, ['date']);
+    const list = (field, value, each) => {
+        if (value === undefined || value === null)
+            return;
+        if (!Array.isArray(value)) {
+            problems.push(`${field}: not a list or null: ${String(value)}`);
+            return;
+        }
+        value.forEach((item, index) => each(item, `${field}[${index}]`));
+    };
+    list('validations', facts.validations, (state, at) => {
+        if (!STATES.includes(state))
+            problems.push(`${at}: not a state of version 1 (${STATES.join(', ')}): ${String(state)}`);
+    });
+    list('lapses', facts.lapses, (lapse, at) => {
+        if (typeof lapse !== 'object' || lapse === null) {
+            problems.push(`${at}: not an object: ${String(lapse)}`);
+            return;
+        }
+        const { right, date: day } = lapse;
+        if (right !== 'UP' && !STATES.includes(right))
+            problems.push(`${at}.right: not UP or a state of version 1: ${String(right)}`);
+        date(`${at}.date`, day);
+    });
     return problems.length === 0 ? null : problems.join('; ');
+}
+/** The anniversary of the date of filing that ends patent year `year`, by Rule 131(3) EPC. */
+export function anniversary(filingDate, year) {
+    return addMonths(filingDate, 12 * year);
+}
+/**
+ * The patent year in which the mention of grant is published (Article 86(2), Article 141(1) EPC). The first
+ * patent year runs from the date of filing to its first anniversary; each later year starts on the day after
+ * an anniversary and ends on the next anniversary (Guidelines A-X, 5.2.4). A mention on an anniversary is in
+ * the year that ends on it. `null` when the mention is not within the 20 years.
+ */
+export function yearOfMention(filingDate, mentionDate) {
+    for (let year = 1; year <= 20; year++)
+        if (mentionDate <= anniversary(filingDate, year))
+            return year;
+    return null;
+}
+/**
+ * A `closed-day` note when `day` is a Saturday or a Sunday. The law of the office (`rule`) extends a period
+ * that ends on such a day; the library has no calendar of the office and keeps the day.
+ */
+export function weekendNote(day, what, rule) {
+    const dayOfWeek = weekday(day);
+    if (dayOfWeek !== 0 && dayOfWeek !== 6)
+        return null;
+    return {
+        kind: 'closed-day',
+        cite: rule,
+        text: `${what} ${day} is a ${dayOfWeek === 6 ? 'Saturday' : 'Sunday'}. ${rule} extends a period that ends on such a day to the next working day. The library has no calendar of this office and keeps ${day}.`,
+    };
 }

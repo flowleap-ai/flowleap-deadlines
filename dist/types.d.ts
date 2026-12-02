@@ -34,10 +34,12 @@ export type TraceStep = {
 /**
  * A fact that a person must check. `late-receipt`: a later date that depends on a fact the library cannot
  * prove. `closed-due-date`: the due date is a closed day, and a later day may be in time. `open-question`:
- * the official texts do not settle the point; the library takes the earliest safe reading.
+ * the official texts do not settle the point; the library takes the earliest safe reading. `closed-day`: the
+ * day is a Saturday or a Sunday, the law of a national office extends a period that ends on it, and the
+ * library has no calendar of that office, so it keeps the day.
  */
 export type Note = {
-    readonly kind: 'late-receipt' | 'closed-due-date' | 'open-question';
+    readonly kind: 'late-receipt' | 'closed-due-date' | 'open-question' | 'closed-day';
     readonly text: string;
     readonly cite: string;
 };
@@ -96,8 +98,12 @@ export type Calendars = {
     /** Throws `CalendarMissing` when no calendar for that office and year is loaded. */
     calendar(office: OfficeCode, year: number): Calendar;
 };
-/** The office that takes a renewal fee. */
-export type RenewalOffice = 'EPO';
+/** A state of version 1 in which a European patent is validated: its national office takes the fees after grant. */
+export type NationalState = 'DE' | 'FR' | 'GB' | 'NL' | 'IT' | 'ES' | 'CH';
+/** The office that takes a renewal fee. The EPO takes the fees of an application and of a Unitary Patent. */
+export type RenewalOffice = 'EPO' | NationalState | 'USPTO';
+/** The right whose renewal a year keeps: the application, the Unitary Patent, or a European patent in one state. */
+export type RenewalRight = 'EP' | 'UP' | NationalState;
 /**
  * The facts of one European patent application that a renewal schedule reads. Give only facts that the
  * file proves. A fact that is not known is absent or `null`.
@@ -126,17 +132,64 @@ export type RenewalFacts = {
         readonly lossOfRights: LocalDate;
         readonly notifiedOn: LocalDate;
     } | null;
+    /** The date of publication of the mention of grant in the European Patent Bulletin (Article 97(3) EPC). */
+    readonly grant?: {
+        readonly mentionDate: LocalDate;
+    } | null;
+    /**
+     * Unitary effect is registered: the date of notification of the communication of Rule 7(1) UPR (EPO Form
+     * 7030) that gives the date of registration (Rule 13(4) and (5) UPR).
+     */
+    readonly unitaryEffect?: {
+        readonly notifiedOn: LocalDate;
+    } | null;
+    /** The states in which the European patent is validated, each once. */
+    readonly validations?: readonly NationalState[] | null;
+    /** The application is refused, withdrawn or deemed withdrawn on this day: no later fee falls due. */
+    readonly withdrawal?: {
+        readonly date: LocalDate;
+    } | null;
+    /** The European patent lapses in a state, or the Unitary Patent lapses, on this day: no later fee falls due there. */
+    readonly lapses?: readonly {
+        readonly right: 'UP' | NationalState;
+        readonly date: LocalDate;
+    }[] | null;
 };
+/** The facts of a US utility patent that its maintenance fees read. */
+export type UsPatentFacts = {
+    /** The date of grant (issue date). For a reissue patent, the date of grant of the original patent (37 CFR 1.362(h)). */
+    readonly grantDate: LocalDate;
+    /** The patent expired or lapsed on this day: no later fee falls due. */
+    readonly lapse?: {
+        readonly date: LocalDate;
+    } | null;
+};
+/** The facts of one matter: a European application or patent, or a US utility patent. */
+export type Matter = ({
+    readonly office: 'EP';
+} & RenewalFacts) | ({
+    readonly office: 'US';
+} & UsPatentFacts);
 export type RenewalStep = {
-    readonly op: 'anniversary' | 'due' | 'earliest' | 'grace' | 'closure-roll' | 'euro-pct-deferral' | 'divisional' | 're-establishment' | 'window';
+    readonly op: 'anniversary' | 'due' | 'earliest' | 'grace' | 'closure-roll' | 'euro-pct-deferral' | 'divisional' | 're-establishment' | 'window' | 'grant' | 'first-renewal' | 'art-141-2' | 'free-period' | 'unitary-effect';
     readonly from: LocalDate;
     readonly to: LocalDate;
     readonly cite: string;
 };
-/** A surcharge as a share of the renewal fee of the year. The library holds no fee amount. */
+/**
+ * A surcharge: a share of the renewal fee of the year, a fixed amount that the law states, or the amount of
+ * a fee schedule that depends on facts the library does not hold (for example the entity status). The
+ * library holds no renewal fee amount.
+ */
 export type SurchargeAmount = {
     readonly kind: 'percent-of-fee';
     readonly percent: number;
+} | {
+    readonly kind: 'fixed';
+    readonly currency: 'EUR' | 'GBP' | 'CHF';
+    readonly amount: number;
+} | {
+    readonly kind: 'fee-schedule';
 };
 /** The surcharge for a payment from `from` to `to`, ends included. */
 export type Surcharge = {
@@ -150,10 +203,14 @@ export type RuleRef = {
     readonly version: number;
 };
 export type RenewalYearError = 'calendar-missing' | 'rule-not-effective';
-/** One renewal year. `year` counts from the date of filing: the 3rd year is the first with a fee. */
+/**
+ * One renewal year. `year` counts from the date of filing: the 3rd year is the first with a fee. For a US
+ * patent, `year` is the year after grant from which the fee keeps the patent in force: 4, 8 or 12.
+ */
 export type RenewalYear = {
     readonly ok: true;
     readonly year: number;
+    readonly right: RenewalRight | 'US';
     readonly payTo: RenewalOffice;
     readonly rule: RuleRef;
     /** The first day on which a payment is valid. A payment before it is not valid. */
@@ -170,6 +227,7 @@ export type RenewalYear = {
 } | {
     readonly ok: false;
     readonly year: number;
+    readonly right: RenewalRight | 'US';
     readonly payTo: RenewalOffice;
     readonly rule: RuleRef;
     readonly error: RenewalYearError;
@@ -184,21 +242,23 @@ export type RenewalSchedule = {
     readonly detail: string;
 };
 /** A rule that gives the renewal years of a matter, not one period from one event. */
-export type RenewalRule = {
+export type RenewalRule<Facts = RenewalFacts> = {
     readonly kind: 'renewal-schedule';
     readonly id: RuleId;
     /** A change of the law or of its reading is a new version. Old versions stay. */
     readonly version: number;
     readonly office: RenewalOffice;
     readonly legalSource: readonly Source[];
-    /** The rule applies to a year whose earliest day of payment under the rule is in this range, ends included. */
+    /** The rule applies to a year whose deciding day (`effectiveBy`) is in this range, ends included. */
     readonly effectiveFrom: LocalDate;
     readonly effectiveTo: LocalDate | null;
+    /** The day of a year that decides whether the version applies: its earliest day of payment, or its due date. */
+    readonly effectiveBy: 'earliestPayment' | 'due';
     /** `null` until a qualified attorney signs off this version. */
     readonly reviewedBy: {
         readonly attorney: string;
         readonly date: LocalDate;
     } | null;
-    schedule(facts: RenewalFacts, calendars: Calendars): RenewalSchedule;
+    schedule(facts: Facts, calendars: Calendars): RenewalSchedule;
 };
 export {};
