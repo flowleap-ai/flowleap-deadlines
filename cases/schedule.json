@@ -4,7 +4,7 @@
     {
       "name": "The switch at grant: the mention is in year 5, the EPO takes year 5, Germany year 6 (Art. 86(2), 141(1) EPC)",
       "derivation": [
-        "Filing 2021-03-10, mention 2025-11-12. Year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4). The EPO takes years 3 to 5; years 3 and 4 need the calendars of 2023 and 2024 (calendar-missing). Year 5: due 2025-03-31, earliest 2024-12-31, grace 2025-09-30.",
+        "Filing 2021-03-10, mention 2025-11-12. Year 5 runs from 2025-03-11 to 2026-03-10 (Guidelines A-X, 5.2.4). The EPO takes years 3 to 5; years 3 and 4 need the calendars of 2023 and 2024, which are not loaded: their plain days, with a note (calendar-missing). Year 3: due 2023-03-31, earliest 2022-09-30, grace 2023-09-30 (Sat), which R.134(1) EPC would move later. Year 5: due 2025-03-31, earliest 2024-12-31, grace 2025-09-30.",
         "Germany takes years 6 to 20: 15 years. 18 years in all."
       ],
       "matter": {
@@ -29,7 +29,13 @@
         "count": 18,
         "years": {
           "EP 3": {
-            "error": "calendar-missing"
+            "earliestPayment": "2022-09-30",
+            "due": "2023-03-31",
+            "lastDayWithoutSurcharge": "2023-03-31",
+            "graceEnd": "2023-09-30",
+            "notes": [
+              "calendar-missing"
+            ]
           },
           "EP 5": {
             "earliestPayment": "2024-12-31",

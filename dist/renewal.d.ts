@@ -12,10 +12,11 @@ export type YearDates = {
 /**
  * `check` gives a problem of the facts that the rule refuses, or `null`; it must also refuse a value that
  * a parse function refuses, because a JavaScript caller can pass any value. `years` lists the renewal years
- * of the facts. `year` computes one year and may throw `CalendarMissing`. The deciding day of a computed
- * year (`effectiveBy`) decides whether the rule version applies to it. When a year cannot be computed,
- * `effectiveDay` gives the day that decides: a day that the events can only move later. A rule that reads
- * no calendar gives no `effectiveDay`.
+ * of the facts. `year` computes one year. A roll of Rule 134(1) EPC (`closureRollStep`) over a missing
+ * calendar stops at the first day of that year and adds a `calendar-missing` note to the year; a rule that
+ * reads a calendar in another way may throw `CalendarMissing`, which refuses the year alone. The deciding day
+ * of a computed year (`effectiveBy`) decides whether the rule version applies to it. When a year cannot be
+ * computed, `effectiveDay` gives the day that decides: a day that the events can only move later.
  */
 export type RenewalRuleDefinition<Facts> = Omit<RenewalRule<Facts>, 'kind' | 'schedule'> & {
     readonly payTo: RenewalOffice;
@@ -27,8 +28,8 @@ export type RenewalRuleDefinition<Facts> = Omit<RenewalRule<Facts>, 'kind' | 'sc
 };
 /**
  * Makes a renewal rule whose `schedule` refuses facts that its check refuses. A year outside the rule's
- * effective range, or a year that needs a calendar that is not loaded, is refused alone; the other years
- * of the schedule stay.
+ * effective range is refused alone; the other years of the schedule stay. A year that meets a calendar
+ * that is not loaded keeps the days of the loaded calendars, with a note.
  */
 export declare function defineRenewalRule<Facts>(definition: RenewalRuleDefinition<Facts>): RenewalRule<Facts>;
 /** The problems of European facts that a parse function refuses, or `null`. */

@@ -257,18 +257,14 @@ test('a Euro-PCT application without a deferral of a later year is plain', () =>
   assert.deepEqual(dates(year(facts, 5)), dates(year({ filingDate: '2023-09-05' }, 5)));
 });
 
-test('a year that needs a calendar that is not loaded is refused alone, and names the year', () => {
-  const schedule = rule.schedule({ filingDate: '2023-06-15' }, epoCalendars);
-  const fifth = schedule.years.find((candidate) => candidate.year === 5);
-  assert.deepEqual(fifth, {
-    ok: false,
-    year: 5,
-    right: 'EP',
-    payTo: 'EPO',
-    rule: { id: 'ep.renewal.application', version: 1 },
-    error: 'calendar-missing',
-    detail: 'year 5: no EPO calendar of closing days for 2028 is loaded',
-  });
+test('a year that needs a calendar that is not loaded keeps the days of the loaded calendars, and names the year', () => {
+  // Grace 2027-12-31 is closed (OJ EPO 2026, A30); the roll stops at 2028-01-01, the first day with no calendar.
+  const fifth = year({ filingDate: '2023-06-15' }, 5, epoCalendars);
+  assert.deepEqual(dates(fifth), { earliestPayment: '2027-03-31', due: '2027-06-30', lastDayWithoutSurcharge: '2027-06-30', graceEnd: '2028-01-01' });
+  assert.deepEqual(
+    fifth.notes.map((note) => [note.kind, note.years, note.dates]),
+    [['calendar-missing', [2028], ['graceEnd']]],
+  );
   const effective = rule.schedule({ filingDate: '2015-06-15' }, epoCalendars).years[1];
   assert.equal(
     effective.detail,

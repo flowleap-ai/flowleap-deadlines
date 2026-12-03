@@ -4,13 +4,13 @@
   "note": "Each case lists the years that it checks. A year gives the earliest day of payment, the due date, the last day without the additional fee, the end of grace, and the kinds of its notes; or the error of the year. Every case gives 18 years (3 to 20). The dates were derived by hand from the EPC, the Guidelines and the EPO calendars, not from a run of the code.",
   "cases": [
     {
-      "name": "Plain application filed 15 June 2023: years 3 and 4, then no calendar for 2028",
+      "name": "Plain application filed 15 June 2023: years 3 and 4, then the years after the last calendar",
       "derivation": [
         "Art. 86(1), R.51(1) EPC: year 3 starts after the 2nd anniversary, 2025-06-15; the fee is due on the last day of that month, 2025-06-30 (Mon).",
         "R.51(1) EPC, 2nd sentence; Guidelines A-X, 5.2.4, Example A (due 30.11.2018, earliest 31.05.2018): earliest 2024-12-31.",
         "R.51(2) EPC; J 4/91; Guidelines A-X, 5.2.4: grace to the last day of the 6th month after the due date, 2025-12-31. OJ EPO 2024, A91: 31.12.2025 is closed; OJ EPO 2025, A40: 01.01.2026 is closed; 02.01.2026 (Fri) is open. R.134(1) EPC: grace ends 2026-01-02.",
         "Year 4: due 2026-06-30 (Tue), earliest three months before, 2026-03-31 (R.51(1), 3rd sentence). Grace 2026-12-31 is closed (OJ EPO 2025, A40); 01.01.2027 closed (OJ EPO 2026, A30); 2 and 3 January are a weekend; grace ends 2027-01-04 (Mon).",
-        "Year 5: grace 2027-12-31 is closed (OJ EPO 2026, A30), and the next day is in 2028, for which no calendar is loaded: calendar-missing. Years 6 to 20 end in later years: calendar-missing."
+        "Year 5: due 2027-06-30 (Wed), earliest 2027-03-31. Grace 2027-12-31 is closed (OJ EPO 2026, A30); the next day, 2028-01-01, is in a year with no calendar: R.134(1) EPC may move it later, so the library stops there and notes it (calendar-missing, the end of grace). Year 20: due 2042-06-30, earliest 2042-03-31, grace 2042-12-31; no calendar of 2042: the due date may be a closed day and the end of grace may move later, so both are noted."
       ],
       "facts": {
         "filingDate": "2023-06-15"
@@ -33,10 +33,22 @@
             "notes": []
           },
           "5": {
-            "error": "calendar-missing"
+            "earliestPayment": "2027-03-31",
+            "due": "2027-06-30",
+            "lastDayWithoutSurcharge": "2027-06-30",
+            "graceEnd": "2028-01-01",
+            "notes": [
+              "calendar-missing"
+            ]
           },
           "20": {
-            "error": "calendar-missing"
+            "earliestPayment": "2042-03-31",
+            "due": "2042-06-30",
+            "lastDayWithoutSurcharge": "2042-06-30",
+            "graceEnd": "2042-12-31",
+            "notes": [
+              "calendar-missing"
+            ]
           }
         }
       }
@@ -80,7 +92,7 @@
       "derivation": [
         "CA/D 13/17, Art. 3 (OJ EPO 2018, A2): the amended R.51(1) EPC applies to a renewal fee paid on or after 1 April 2018. Version 1 applies to a year whose earliest day of payment is on or after 2018-04-01.",
         "Filing 2015-06-15. Year 3: earliest 2016-12-31: rule-not-effective. Year 4: due 2018-06-30, earliest 2018-03-31, one day before: rule-not-effective.",
-        "Year 5: due 2019-06-30, earliest 2019-03-31: effective, but no calendar for 2019 is loaded: calendar-missing."
+        "Year 5: due 2019-06-30, earliest 2019-03-31: effective. No calendar for 2019 is loaded: the due date may be a closed day and the grace, 2019-12-31, may move later (R.134(1) EPC); the library keeps the plain days and notes them (calendar-missing)."
       ],
       "facts": {
         "filingDate": "2015-06-15"
@@ -95,7 +107,13 @@
             "error": "rule-not-effective"
           },
           "5": {
-            "error": "calendar-missing"
+            "earliestPayment": "2019-03-31",
+            "due": "2019-06-30",
+            "lastDayWithoutSurcharge": "2019-06-30",
+            "graceEnd": "2019-12-31",
+            "notes": [
+              "calendar-missing"
+            ]
           }
         }
       }
