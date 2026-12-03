@@ -13,8 +13,11 @@ const MUTATIONS = [
   ['src/calendars.ts', 'day === 0 || day === 6', 'day === 0', 'R.134(1): Saturday open'],
   ['src/calendars.ts', 'day === 0 || day === 6', 'day === 6', 'R.134(1): Sunday open'],
   ['src/calendars.ts', ' || closedDays.some((closed) => closed.date === date)', '', 'R.134(1): calendar ignored'],
-  ['src/calendars.ts', 'while (isClosed(office, day, calendars)) day = addDays(day, 1);', 'if (isClosed(office, day, calendars)) day = addDays(day, 1);', 'R.134(1): roll one day only'],
-  ['src/calendars.ts', 'year <= yearOf(to)', 'year < yearOf(to)', 'trace: last calendar not cited'],
+  ['src/calendars.ts', 'if (!closed) return { to: day, missing: null };', 'if (!closed || day !== date) return { to: day, missing: null };', 'R.134(1): roll one day only'],
+  ['src/calendars.ts', '  if (missing === null) sources.push(calendars.calendar(office, yearOf(to)).source.cite);\n', '', 'trace: last calendar not cited'],
+  ['src/calendars.ts', 'return { to: day, missing: error };', 'return { to: addDays(day, 1), missing: error };', 'missing calendar: a day later than the loaded calendars give'],
+  ['src/calendars.ts', '    record.push({ office, year: missing.year, to });\n', '', 'missing calendar: the roll not recorded'],
+  ['src/calendars.ts', 'if (record === undefined) throw missing;', "if (record === undefined) return { op: 'closure-roll', from, to, cite: '' };", 'missing calendar: a period rule gets a day'],
   ['src/calendars.ts', 'yearOf(date));\n  const day', 'yearOf(date) - 1);\n  const day', 'calendar of the wrong year'],
   ['src/calendars/epo-2025.ts', "      ['2025-05-05', 'Liberation Day'],\n", '', 'calendar: one-office day dropped (2025)'],
   ['src/calendars/epo-2026.ts', "      ['2026-04-27', \"King's Day\"],\n", '', 'calendar: one-office day dropped (2026)'],
@@ -70,6 +73,9 @@ const MUTATIONS = [
   ['src/renewal.ts', "return { ok: false, year, right, payTo, rule: ref, error: 'calendar-missing', detail: `year ${year}: ${error.message}` };", 'return { ok: true, year };', 'renewal: missing calendar gives a year'],
   ['src/renewal.ts', 'const day = dates[rule.effectiveBy];\n          if (outside(day)) return notEffective(day);', 'const day = dates[rule.effectiveBy];', 'renewal: computed earliest day not checked'],
   ['src/renewal.ts', 'if (day !== undefined && outside(day)) return notEffective(day);', '', 'renewal: uncomputed year not checked'],
+  ['src/renewal.ts', 'if (first === undefined) return dates;', 'return dates;', 'missing calendar: no note'],
+  ['src/renewal.ts', 'const moved = MOVABLE.filter(', 'const moved = [].filter(', 'missing calendar: the days that may be later not named'],
+  ['src/renewal.ts', 'const years = [...new Set(missing.map((roll) => roll.year))]', 'const years = [...new Set(missing.map((roll) => roll.year + 1))]', 'missing calendar: the wrong year named'],
   ['src/date.ts', 'Date.UTC(year, month + months, 0)', 'Date.UTC(year, month + months, 1)', 'endOfMonth: first day of the next month'],
   ["src/renewal.ts", "if (mentionDate <= anniversary(filingDate, year)) return year;", "if (mentionDate < anniversary(filingDate, year)) return year;", "Guidelines A-X 5.2.4: a mention on the anniversary in the next year"],
   ["src/schedule.ts", "(year) => year.year <= last &&", "(year) => year.year < last &&", "Art. 86(2): the year of the mention not paid to the EPO"],
@@ -118,7 +124,7 @@ for (const [file, from, to, name] of MUTATIONS) {
   writeFileSync(file, original.replace(from, to));
   let killed = false;
   try {
-    execFileSync(process.execPath, ['--test', ...(process.env.TESTS ?? 'test/engine.test.mjs test/golden.test.mjs test/oracle.test.mjs test/renewal.test.mjs test/schedule.test.mjs').split(' ')], { stdio: 'ignore' });
+    execFileSync(process.execPath, ['--test', ...(process.env.TESTS ?? 'test/engine.test.mjs test/golden.test.mjs test/oracle.test.mjs test/renewal.test.mjs test/schedule.test.mjs test/calendar-missing.test.mjs').split(' ')], { stdio: 'ignore' });
   } catch {
     killed = true;
   } finally {

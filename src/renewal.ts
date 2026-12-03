@@ -1,4 +1,4 @@
-import { CalendarMissing } from './calendars.ts';
+import { CalendarMissing, type MissingCalendar, watchMissing } from './calendars.ts';
 import { addMonths, parseLocalDate, weekday } from './date.ts';
 import type {
   Calendars,
@@ -28,10 +28,11 @@ export type YearDates = {
 /**
  * `check` gives a problem of the facts that the rule refuses, or `null`; it must also refuse a value that
  * a parse function refuses, because a JavaScript caller can pass any value. `years` lists the renewal years
- * of the facts. `year` computes one year and may throw `CalendarMissing`. The deciding day of a computed
- * year (`effectiveBy`) decides whether the rule version applies to it. When a year cannot be computed,
- * `effectiveDay` gives the day that decides: a day that the events can only move later. A rule that reads
- * no calendar gives no `effectiveDay`.
+ * of the facts. `year` computes one year. A roll of Rule 134(1) EPC (`closureRollStep`) over a missing
+ * calendar stops at the first day of that year and adds a `calendar-missing` note to the year; a rule that
+ * reads a calendar in another way may throw `CalendarMissing`, which refuses the year alone. The deciding day
+ * of a computed year (`effectiveBy`) decides whether the rule version applies to it. When a year cannot be
+ * computed, `effectiveDay` gives the day that decides: a day that the events can only move later.
  */
 export type RenewalRuleDefinition<Facts> = Omit<RenewalRule<Facts>, 'kind' | 'schedule'> & {
   readonly payTo: RenewalOffice;
@@ -44,8 +45,8 @@ export type RenewalRuleDefinition<Facts> = Omit<RenewalRule<Facts>, 'kind' | 'sc
 
 /**
  * Makes a renewal rule whose `schedule` refuses facts that its check refuses. A year outside the rule's
- * effective range, or a year that needs a calendar that is not loaded, is refused alone; the other years
- * of the schedule stay.
+ * effective range is refused alone; the other years of the schedule stay. A year that meets a calendar
+ * that is not loaded keeps the days of the loaded calendars, with a note.
  */
 export function defineRenewalRule<Facts>(definition: RenewalRuleDefinition<Facts>): RenewalRule<Facts> {
   const { payTo, right, check, years, effectiveDay, year: compute, ...rule } = definition;
@@ -73,7 +74,8 @@ export function defineRenewalRule<Facts>(definition: RenewalRuleDefinition<Facts
           const outside = (day: LocalDate) => day < rule.effectiveFrom || (rule.effectiveTo !== null && day > rule.effectiveTo);
           let dates: YearDates;
           try {
-            dates = compute(facts, year, calendars);
+            const watched = watchMissing(calendars);
+            dates = withMissingNote(compute(facts, year, watched.calendars), watched.missing);
           } catch (error) {
             if (!(error instanceof CalendarMissing)) throw error;
             const day = effectiveDay?.(facts, year);
@@ -87,6 +89,32 @@ export function defineRenewalRule<Facts>(definition: RenewalRuleDefinition<Facts
       };
     },
   };
+}
+
+const MOVABLE = ['lastDayWithoutSurcharge', 'graceEnd'] as const;
+const capital = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+const DATE_NAMES = { lastDayWithoutSurcharge: 'the last day without the surcharge', graceEnd: 'the end of grace' } as const;
+
+/**
+ * The note of a year that met a missing calendar. A day of the year that a roll left at a missing year
+ * may be later; the other days need no calendar. A roll that only decided between two readings names no
+ * day: the library took the earlier one.
+ */
+function withMissingNote(dates: YearDates, missing: readonly MissingCalendar[]): YearDates {
+  const [first] = missing;
+  if (first === undefined) return dates;
+  const years = [...new Set(missing.map((roll) => roll.year))].sort((a, b) => a - b);
+  const moved = MOVABLE.filter((name) => missing.some((roll) => roll.to === dates[name]));
+  const later = moved.length === 0 ? 'A day that decides between two readings may be a closed day; the library takes the earlier reading.' : `${capital(moved.map((name) => `${DATE_NAMES[name]} (${dates[name]})`).join(' and '))} may be later, when an ${first.office} filing office is closed.`;
+  const note = {
+    kind: 'calendar-missing',
+    cite: 'Rule 134(1) EPC',
+    office: first.office,
+    years,
+    dates: moved,
+    text: `No ${first.office} calendar of closed days for ${years.join(' and ')} is loaded. ${later} The days given are the earliest that the calendar can give, so a payment by them is in time.`,
+  } as const;
+  return { ...dates, notes: [...dates.notes, note] };
 }
 
 const STATES: readonly NationalState[] = ['DE', 'FR', 'GB', 'NL', 'IT', 'ES', 'CH'];

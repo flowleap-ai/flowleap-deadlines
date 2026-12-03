@@ -85,9 +85,6 @@ export const epRenewalApplicationV1 = defineRenewalRule({
     years() {
         return Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, index) => FIRST_YEAR + index);
     },
-    effectiveDay({ filingDate }, year) {
-        return plainEarliest(filingDate, year);
-    },
     year(facts, year, calendars) {
         return new Year(facts, year, calendars).dates();
     },

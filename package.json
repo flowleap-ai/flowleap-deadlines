@@ -1,6 +1,6 @@
 {
   "name": "flowleap-deadlines",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "FlowLeap deadlines: the pure rules engine that computes patent office deadlines with a trace of each step and its legal source.",
   "exports": {
