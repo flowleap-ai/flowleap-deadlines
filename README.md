@@ -79,7 +79,7 @@ The library never guesses a date. It refuses with a named error:
 | `invalid-input` | An input value is not a real date `YYYY-MM-DD`, not an event code `<OFFICE>:<code>`, or missing. `receivedAt` must be a date or `null`. For a rule with `setPeriod`, `periodMonths` is not a whole number; `compute` checks `periodMonths` after the event and the effective dates, so a wrong event or an early document date gives those errors first. |
 | `period-missing` | The rule has `setPeriod` and the input has no `periodMonths`, or it is `null`. |
 | `period-out-of-range` | `periodMonths` is outside `setPeriod` of the rule, for example 1 or 7 months for an Art. 94(3) communication (Rule 132(2) EPC). |
-| `calendar-missing` | The computation needs a calendar year that is not loaded, for example a due date in 2028. |
+| `calendar-missing` | The computation needs a calendar year that is not loaded, for example a due date in 2028. A renewal year is not refused for it: see "A missing calendar gives the earliest day in time". |
 | `rule-not-effective` | The document date is before `effectiveFrom` or after `effectiveTo` of the rule version. |
 | `unknown-event` | The event code is not a trigger of the rule. |
 
@@ -126,7 +126,9 @@ A schedule has one of two forms:
 - `{ ok: true, years }`. Each year is `{ ok: true, year, right, payTo, rule, earliestPayment, due, lastDayWithoutSurcharge, graceEnd, surcharges, trace, notes }`, or `{ ok: false, year, right, payTo, rule, error, detail }` for a year that the library cannot compute. `right` is `'EP'` (the application), `'UP'` (the Unitary Patent), a state, or `'US'`. `payTo` is the office that takes the fee. `rule` names the rule id and version that made the year. A payment before `earliestPayment` is not valid. `graceEnd` is the last day of payment with the surcharge. Each surcharge gives the days it applies to, its amount (a share of the fee, a fixed amount that the law states, or `fee-schedule` when the amount depends on facts that the library does not hold, such as the US entity status) and its legal source. The library holds no renewal fee amount. For a US patent, `year` is 4, 8 or 12: the year after grant from which the fee keeps the patent in force.
 - `{ ok: false, error: 'invalid-input', detail }`. The facts are not valid, for example a divisional application filed before its parent, or a Euro-PCT application that is also a divisional application.
 
-A year is refused alone, with `calendar-missing` when it needs a calendar that is not loaded, or `rule-not-effective` when its deciding day (`rule.effectiveBy`: the earliest day of payment, or the due date) is outside the rule version. The other years stay. A year that ends in a year without a calendar gets its dates when FlowLeap ships that calendar.
+A year is refused alone, with `rule-not-effective` when its deciding day (`rule.effectiveBy`: the earliest day of payment, or the due date) is outside the rule version. The other years stay.
+
+**A missing calendar gives the earliest day in time, with a note.** A year that needs a calendar of closed days that is not loaded (for example the EPO calendar of 2028) keeps every day that needs no calendar: the earliest day of payment and the due date. A roll of Rule 134(1) EPC stops at the first day of the year with no calendar. A closure only moves a day later, so each day given is the earliest of the days that the full calendar could give: a payment by it is in time. The year gets a note `{ kind: 'calendar-missing', office, years, dates, text, cite }`: `years` are the missing calendar years and `dates` names the days that may be later (`lastDayWithoutSurcharge`, `graceEnd`). The due date of the EPO and of a Unitary Patent stays (Rule 51(1) EPC; Rule 20(2)(g) UPR and UP Guidelines 3.8: the last day of payment moves, not the due date). When FlowLeap ships that calendar, the same year can only get later days, and loses the note. The library never fills a stand-in calendar.
 
 The trace steps of a renewal year:
 
@@ -280,9 +282,9 @@ The cases of `ep.renewal.application` version 1. Each case gives the years that 
 
 | Case | Facts | Result |
 |---|---|---|
-| Plain | filing 2023-06-15 | year 3: 2024-12-31, 2025-06-30, grace 2026-01-02 (closure); year 4: grace 2027-01-04; year 5 and later: `calendar-missing` |
+| Plain | filing 2023-06-15 | year 3: 2024-12-31, 2025-06-30, grace 2026-01-02 (closure); year 4: grace 2027-01-04; year 5: grace 2028-01-01 (2027-12-31 is closed, and 2028 has no calendar), with a `calendar-missing` note; year 20: the plain days, with the note |
 | Closed due dates | filing 2023-05-02 | due 2025-05-31 (Sat) and 2026-05-31 (Sun) stay, with a note |
-| Before 1 April 2018 | filing 2015-06-15 | years 3 and 4 `rule-not-effective` (earliest 2018-03-31), year 5 `calendar-missing` |
+| Before 1 April 2018 | filing 2015-06-15 | years 3 and 4 `rule-not-effective` (earliest 2018-03-31), year 5 the plain days of 2019, with a `calendar-missing` note |
 | Divisional, back fee and a fee in the four months | parent 2022-09-10, filed 2025-08-20 | year 3 due 2025-08-20, both without the additional fee to 2025-12-22 |
 | Divisional, earliest day | parent 2023-01-10, filed 2024-09-01 | year 3 earliest 2024-09-01 |
 | Divisional of a parent of 2015 | parent 2015-03-10, filed 2025-08-20 | years 3 to 11 due 2025-08-20, to 2025-12-22 |
