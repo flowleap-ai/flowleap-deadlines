@@ -42,6 +42,21 @@ export type Note = {
     readonly kind: 'late-receipt' | 'closed-due-date' | 'open-question' | 'closed-day';
     readonly text: string;
     readonly cite: string;
+} | CalendarMissingNote;
+/**
+ * `calendar-missing`: a renewal year needed a calendar of closed days that is not loaded. The year keeps
+ * the days that need no calendar; a day that Rule 134(1) EPC would move past a closed day stays where the
+ * known calendars leave it. A closure only moves a day later, so each day given is the earliest of the
+ * days the full calendar could give: a payment by it is in time. `dates` names the days that may be later.
+ */
+export type CalendarMissingNote = {
+    readonly kind: 'calendar-missing';
+    readonly text: string;
+    readonly cite: string;
+    readonly office: OfficeCode;
+    /** The calendar years that are missing, in order. */
+    readonly years: readonly number[];
+    readonly dates: readonly ('lastDayWithoutSurcharge' | 'graceEnd')[];
 };
 export type ComputationError = 'invalid-input' | 'calendar-missing' | 'unknown-event' | 'rule-not-effective' | 'period-missing' | 'period-out-of-range';
 /** The whole months, ends included, that the law allows for a period that the office sets in the document. */

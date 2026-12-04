@@ -33,22 +33,73 @@ export function calendars(list: readonly Calendar[]): Calendars {
 }
 
 /**
+ * A calendar year that a roll needed and did not find, and the day at which the roll stopped: the first
+ * day whose year has no calendar. The true day is that day or later.
+ */
+export type MissingCalendar = {
+  readonly office: OfficeCode;
+  readonly year: number;
+  readonly to: LocalDate;
+};
+
+/** The calendars that a renewal rule reads, and the missing years that each roll over them met. */
+const WATCHED = new WeakMap<Calendars, MissingCalendar[]>();
+
+/**
+ * Calendars whose rolls stop at a missing year instead of throwing, and the list where each such roll is
+ * recorded. It is not a stand-in calendar: `calendar` still throws `CalendarMissing` for a missing year.
+ */
+export function watchMissing(calendars: Calendars): { readonly calendars: Calendars; readonly missing: readonly MissingCalendar[] } {
+  const missing: MissingCalendar[] = [];
+  const watched: Calendars = { calendar: (office, year) => calendars.calendar(office, year) };
+  WATCHED.set(watched, missing);
+  return { calendars: watched, missing };
+}
+
+/**
  * Rule 134(1) EPC: a period that expires on a day on which a filing office is closed extends to the
  * next day on which all filing offices are open. Saturdays and Sundays are closed days. Throws
  * `CalendarMissing` when a year on the way has no calendar.
  */
 export function rollClosure(office: OfficeCode, date: LocalDate, calendars: Calendars): LocalDate {
-  let day = date;
-  while (isClosed(office, day, calendars)) day = addDays(day, 1);
-  return day;
+  const { to, missing } = roll(office, date, calendars);
+  if (missing !== null) throw missing;
+  return to;
 }
 
-/** The trace step of `rollClosure`; it cites each calendar that the roll read. */
+/**
+ * The trace step of `rollClosure`; it cites each calendar that the roll read. Over watched calendars
+ * (`watchMissing`), a roll that meets a year with no calendar stops at its first day and records it: a
+ * closure only moves a day later, so the day it gives is the earliest day that may be the last in time.
+ */
 export function closureRollStep(office: OfficeCode, from: LocalDate, calendars: Calendars): TraceStep & { readonly op: 'closure-roll' } {
-  const to = rollClosure(office, from, calendars);
+  const { to, missing } = roll(office, from, calendars);
   const sources = [];
-  for (let year = yearOf(from); year <= yearOf(to); year++) sources.push(calendars.calendar(office, year).source.cite);
+  for (let year = yearOf(from); year < yearOf(to); year++) sources.push(calendars.calendar(office, year).source.cite);
+  if (missing === null) sources.push(calendars.calendar(office, yearOf(to)).source.cite);
+  else {
+    const record = WATCHED.get(calendars);
+    if (record === undefined) throw missing;
+    record.push({ office, year: missing.year, to });
+    sources.push(`no ${office} calendar of ${missing.year} is loaded: the day may be later`);
+  }
   return { op: 'closure-roll', from, to, cite: ['Rule 134(1) EPC', ...sources].join('; ') };
+}
+
+/** The roll of Rule 134(1) EPC up to the first open day, or up to the first day whose year has no calendar. */
+function roll(office: OfficeCode, date: LocalDate, calendars: Calendars): { readonly to: LocalDate; readonly missing: CalendarMissing | null } {
+  let day = date;
+  for (;;) {
+    let closed: boolean;
+    try {
+      closed = isClosed(office, day, calendars);
+    } catch (error) {
+      if (!(error instanceof CalendarMissing)) throw error;
+      return { to: day, missing: error };
+    }
+    if (!closed) return { to: day, missing: null };
+    day = addDays(day, 1);
+  }
 }
 
 function isClosed(office: OfficeCode, date: LocalDate, calendars: Calendars): boolean {

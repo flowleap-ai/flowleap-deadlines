@@ -280,15 +280,32 @@ function renewalOracle(filingDate, year) {
   if (fmt(earliest) < '2018-04-01') return { error: 'rule-not-effective' };
   // R.51(2); J 4/91: the last day of the sixth month after the due date; R.134(1) extends it.
   const plainGrace = lastOfMonth(due.y, due.m, 6);
+  // A year with no notice: whether the due date is closed is not known (null), and the roll of the grace
+  // stops at the first day of that year, which R.134(1) can only move later.
+  const missing = [];
+  let closedDue = null;
   try {
-    const closedDue = oracleClosed(due);
-    let grace = plainGrace;
-    while (oracleClosed(grace)) grace = next(grace);
-    return { earliest: fmt(earliest), due: fmt(due), plainGrace: fmt(plainGrace), grace: fmt(grace), closedDue };
+    closedDue = oracleClosed(due);
   } catch (error) {
-    if (error instanceof NoNotice) return { error: 'calendar-missing' };
-    throw error;
+    if (!(error instanceof NoNotice)) throw error;
+    missing.push(due.y);
   }
+  let grace = plainGrace;
+  try {
+    while (oracleClosed(grace)) grace = next(grace);
+  } catch (error) {
+    if (!(error instanceof NoNotice)) throw error;
+    missing.push(grace.y);
+  }
+  return {
+    earliest: fmt(earliest),
+    due: fmt(due),
+    plainGrace: fmt(plainGrace),
+    grace: fmt(grace),
+    closedDue,
+    missingYears: [...new Set(missing)].sort((a, b) => a - b),
+    movable: [...(closedDue === null ? ['lastDayWithoutSurcharge'] : []), ...(missing.includes(grace.y) && fmt(grace) !== fmt(due) ? ['graceEnd'] : [])],
+  };
 }
 
 test('the renewal schedule agrees with the oracle for every filing date from 2016-01-01 to 2025-12-31 and years 3 to 20', () => {
@@ -314,19 +331,26 @@ test('the renewal schedule agrees with the oracle for every filing date from 201
       );
       const grace = got.trace.find((step) => step.op === 'grace');
       assert.deepEqual([grace.from, grace.to], [expected.due, expected.plainGrace], where);
+      const missing = expected.missingYears.length > 0;
       assert.deepEqual(
         got.notes.map((note) => note.kind),
-        expected.closedDue ? ['closed-due-date'] : [],
+        [...(expected.closedDue ? ['closed-due-date'] : []), ...(missing ? ['calendar-missing'] : [])],
         where,
       );
-      assert.equal(oracleClosed(parse(got.graceEnd)), false, where);
+      if (missing) {
+        const note = got.notes.at(-1);
+        assert.deepEqual([note.office, note.years, note.dates], ['EPO', expected.missingYears, expected.movable], where);
+        counts['calendar-missing']++;
+      } else assert.equal(oracleClosed(parse(got.graceEnd)), false, where);
       if (expected.closedDue) counts.closedDue++;
       counts.year++;
     }
   }
   // 3,653 filing dates times 18 years. Rule-not-effective: the 3rd year of the 274 filing dates from January
   // to September 2016 (earliest day before 1 April 2018). Calendar-missing: a due date before 2025, or a grace
-  // that ends in 2028 or later.
-  assert.equal(counts.year + counts['calendar-missing'] + counts['rule-not-effective'], 3653 * 18);
-  assert.deepEqual(counts, { year: 7723, 'calendar-missing': 57757, 'rule-not-effective': 274, closedDue: 2948 });
+  // that ends in 2028 or later; such a year keeps the days that the loaded calendars give, with the note.
+  // ClosedDue: 2,948 years with every calendar, and 930 more whose due date is in 2025 to 2027 and whose
+  // grace ends after the last calendar.
+  assert.equal(counts.year + counts['rule-not-effective'], 3653 * 18);
+  assert.deepEqual(counts, { year: 65480, 'calendar-missing': 57757, 'rule-not-effective': 274, closedDue: 3878 });
 });

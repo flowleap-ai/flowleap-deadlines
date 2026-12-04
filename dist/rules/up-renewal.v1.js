@@ -3,9 +3,6 @@ import { addDays, addMonths, endOfMonth, parseLocalDate } from '../date.js';
 import { anniversary, defineRenewalRule, invalidEpFacts, yearOfMention } from '../renewal.js';
 const UPR = 'https://www.epo.org/en/legal/up-upc/2022/upr_13.html';
 const UP_GUIDELINES = 'Unitary Patent Guidelines (April 2026)';
-function plainDue(filingDate, year) {
-    return endOfMonth(anniversary(filingDate, year - 1), 0);
-}
 /**
  * Rules 13 and 14 UPR: the renewal fees of a European patent with unitary effect, paid to the EPO for the
  * years after the year of the mention of grant (Rule 13(1) UPR). Due on the last day of the month of the
@@ -58,9 +55,6 @@ export const upRenewalV1 = defineRenewalRule({
     years(facts) {
         const from = Math.max(yearOfMention(facts.filingDate, facts.grant.mentionDate) + 1, 2);
         return Array.from({ length: Math.max(21 - from, 0) }, (_, index) => from + index);
-    },
-    effectiveDay(facts, year) {
-        return plainDue(facts.filingDate, year);
     },
     year(facts, year, calendars) {
         const mention = facts.grant.mentionDate;
