@@ -41,17 +41,30 @@ export function defineRule(definition) {
             if (input.documentDate < rule.effectiveFrom || (rule.effectiveTo !== null && input.documentDate > rule.effectiveTo)) {
                 return refuse('rule-not-effective', `${name} applies to document dates from ${rule.effectiveFrom} to ${rule.effectiveTo ?? 'no end date'}; the document date is ${input.documentDate}`);
             }
-            try {
-                const result = dueOf(input, calendars);
-                return 'ok' in result ? result : { ok: true, ...result };
-            }
-            catch (error) {
-                if (error instanceof CalendarMissing)
-                    return refuse('calendar-missing', error.message);
-                throw error;
-            }
+            return runDue(() => dueOf(input, calendars));
         },
     };
+}
+/** Runs a rule's computation core, converting `CalendarMissing` into a structured refusal. */
+export function runDue(compute) {
+    try {
+        const result = compute();
+        if ('ok' in result)
+            return result;
+        return {
+            ok: true,
+            due: result.due,
+            unrolledDue: result.unrolledDue ?? result.due,
+            trace: result.trace,
+            notes: result.notes,
+            remedies: result.remedies,
+        };
+    }
+    catch (error) {
+        if (error instanceof CalendarMissing)
+            return refuse('calendar-missing', error.message);
+        throw error;
+    }
 }
 /** A frozen copy, so that a caller who changes `rule.setPeriod` cannot change what `compute` accepts. */
 function checkedRange({ minMonths, maxMonths, cite }, rule) {
@@ -73,11 +86,12 @@ function periodMonths(value, range, rule) {
     }
     return value;
 }
-function invalidInput({ event, documentDate, receivedAt }) {
+function invalidInput({ event, documentDate, receivedAt, secondaryDate }) {
     const problems = [
         check('event', () => parseEventCode(event)),
         check('documentDate', () => parseLocalDate(documentDate)),
         check('receivedAt', () => receivedAt === null || parseLocalDate(receivedAt)),
+        check('secondaryDate', () => secondaryDate === undefined || secondaryDate === null || parseLocalDate(secondaryDate)),
     ].filter((problem) => problem !== null);
     return problems.length === 0 ? null : problems.join('; ');
 }

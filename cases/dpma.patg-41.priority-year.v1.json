@@ -1,0 +1,111 @@
+{
+  "rule": "dpma.patg-41.priority-year",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 12-month Paris Convention priority year",
+      "input": {
+        "event": "DPMA:PRIORITY",
+        "documentDate": "2025-03-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-12",
+        "unrolledDue": "2026-03-12",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-03-12",
+            "to": "2025-03-13",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-12",
+            "to": "2026-03-12",
+            "cite": "§ 41 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-03-12",
+            "to": "2026-03-12",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "Bavarian Assumption Day (15 August 2025, Friday) rolls to Monday 18 August",
+      "input": {
+        "event": "DPMA:PRIORITY",
+        "documentDate": "2024-08-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-08-18",
+        "unrolledDue": "2025-08-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2024-08-15",
+            "to": "2024-08-16",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-08-15",
+            "to": "2025-08-15",
+            "cite": "§ 41 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-08-15",
+            "to": "2025-08-18",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "non-Bavarian holiday (Berlin Women's Day, 8 March 2027) does NOT roll DPMA Munich",
+      "input": {
+        "event": "DPMA:PRIORITY",
+        "documentDate": "2026-03-08",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-03-08",
+        "unrolledDue": "2027-03-08",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-03-08",
+            "to": "2026-03-09",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-03-08",
+            "to": "2027-03-08",
+            "cite": "§ 41 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-03-08",
+            "to": "2027-03-08",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    }
+  ]
+}

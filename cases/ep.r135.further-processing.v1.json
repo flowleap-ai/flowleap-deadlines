@@ -1,0 +1,135 @@
+{
+  "rule": "ep.r135.further-processing",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain two-month further processing period from Rule 112(1) notice",
+      "input": {
+        "event": "EPO:R112(1)",
+        "documentDate": "2026-05-13",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-13",
+        "unrolledDue": "2026-07-13",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-05-13",
+            "to": "2026-05-13",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-05-13",
+            "to": "2026-05-14",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-05-13",
+            "to": "2026-07-13",
+            "cite": "Rule 135(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-13",
+            "to": "2026-07-13",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "Ascension Day 2026 rolls from Thursday 14 May to Friday 15 May",
+      "input": {
+        "event": "EPO:R112(1)",
+        "documentDate": "2026-03-14",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-05-15",
+        "unrolledDue": "2026-05-14",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-03-14",
+            "to": "2026-03-14",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-03-14",
+            "to": "2026-03-15",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-03-14",
+            "to": "2026-05-14",
+            "cite": "Rule 135(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-05-14",
+            "to": "2026-05-15",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "late receipt beyond 7 days emits note without changing statutory due date",
+      "input": {
+        "event": "EPO:R112(1)",
+        "documentDate": "2025-07-01",
+        "receivedAt": "2025-07-11"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-09-01",
+        "unrolledDue": "2025-09-01",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-07-01",
+            "to": "2025-07-01",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-07-01",
+            "to": "2025-07-02",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-07-01",
+            "to": "2025-09-01",
+            "cite": "Rule 135(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-09-01",
+            "to": "2025-09-01",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "late-receipt",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC",
+            "text": "The document reached the addressee on 2025-07-11, 10 days after the date it bears. If the EPO establishes this, the period ends 3 days after 2025-09-01, on 2025-09-04, and Rule 134(1) EPC then applies to that day. The due date does not include this extension."
+          }
+        ],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    }
+  ]
+}

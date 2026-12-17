@@ -1,0 +1,111 @@
+{
+  "rule": "dpma.patg-40.internal-priority",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 12-month German internal priority period",
+      "input": {
+        "event": "DPMA:DE-FILING",
+        "documentDate": "2025-06-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-06-10",
+        "unrolledDue": "2026-06-10",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-06-10",
+            "to": "2025-06-11",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-06-10",
+            "to": "2026-06-10",
+            "cite": "§ 40 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-06-10",
+            "to": "2026-06-10",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "Bavarian Epiphany (6 January 2026) rolls to Wednesday 7 January",
+      "input": {
+        "event": "DPMA:DE-FILING",
+        "documentDate": "2025-01-06",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-07",
+        "unrolledDue": "2026-01-06",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-01-06",
+            "to": "2025-01-07",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-01-06",
+            "to": "2026-01-06",
+            "cite": "§ 40 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-01-06",
+            "to": "2026-01-07",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "non-Bavarian holiday (Thuringia World Children's Day, 20 September 2027) does NOT roll DPMA Munich",
+      "input": {
+        "event": "DPMA:DE-FILING",
+        "documentDate": "2026-09-20",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-09-20",
+        "unrolledDue": "2027-09-20",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-09-20",
+            "to": "2026-09-21",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-09-20",
+            "to": "2027-09-20",
+            "cite": "§ 40 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-09-20",
+            "to": "2027-09-20",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    }
+  ]
+}

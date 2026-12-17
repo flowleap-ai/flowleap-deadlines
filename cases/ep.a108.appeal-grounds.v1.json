@@ -1,0 +1,129 @@
+{
+  "rule": "ep.a108.appeal-grounds",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain four-month statement of grounds of appeal",
+      "input": {
+        "event": "EPO:DECISION",
+        "documentDate": "2026-02-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-06-10",
+        "unrolledDue": "2026-06-10",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-02-10",
+            "to": "2026-02-10",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-10",
+            "to": "2026-02-11",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-10",
+            "to": "2026-06-10",
+            "cite": "Article 108 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-06-10",
+            "to": "2026-06-10",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "Corpus Christi (Munich) 2026 rolls from Thursday 4 June to Friday 5 June",
+      "input": {
+        "event": "EPO:DECISION",
+        "documentDate": "2026-02-04",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-06-05",
+        "unrolledDue": "2026-06-04",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-02-04",
+            "to": "2026-02-04",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-04",
+            "to": "2026-02-05",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-04",
+            "to": "2026-06-04",
+            "cite": "Article 108 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-06-04",
+            "to": "2026-06-05",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "year-end bridging closure rolls from 29 December 2025 to 2 January 2026",
+      "input": {
+        "event": "EPO:DECISION",
+        "documentDate": "2025-08-29",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-02",
+        "unrolledDue": "2025-12-29",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-08-29",
+            "to": "2025-08-29",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-08-29",
+            "to": "2025-08-30",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-08-29",
+            "to": "2025-12-29",
+            "cite": "Article 108 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-12-29",
+            "to": "2026-01-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    }
+  ]
+}

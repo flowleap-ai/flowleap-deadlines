@@ -1,0 +1,129 @@
+{
+  "rule": "dpma.gebrmg-5.utility-model-branchoff",
+  "version": 1,
+  "cases": [
+    {
+      "name": "two full calendar months from end of February 2026 ends on 30 April (not 28 April)",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-04-30",
+        "unrolledDue": "2026-04-30",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2026-02-10",
+            "to": "2026-02-28",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-28",
+            "to": "2026-03-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-28",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-30",
+            "to": "2026-04-30",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "December 2027 trigger runs to leap-year month-end 29 February 2028",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2027-12-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-02-29",
+        "unrolledDue": "2028-02-29",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2027-12-10",
+            "to": "2027-12-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2027-12-31",
+            "to": "2028-01-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2027-12-31",
+            "to": "2028-02-29",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-02-29",
+            "to": "2028-02-29",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "Sunday 31 August 2025 rolls to Monday 1 September",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2025-06-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-09-01",
+        "unrolledDue": "2025-08-31",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2025-06-15",
+            "to": "2025-06-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2025-06-30",
+            "to": "2025-07-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-06-30",
+            "to": "2025-08-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-08-31",
+            "to": "2025-09-01",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    }
+  ]
+}

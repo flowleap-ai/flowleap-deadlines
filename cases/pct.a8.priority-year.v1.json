@@ -1,0 +1,120 @@
+{
+  "rule": "pct.a8.priority-year",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 12-month PCT priority year",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-03-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-12",
+        "unrolledDue": "2026-03-12",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-03-12",
+            "to": "2025-03-13",
+            "cite": "Rule 80.1 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-12",
+            "to": "2026-03-12",
+            "cite": "Article 8 PCT; Article 4C Paris Convention; Rule 80.2 PCT"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-03-12",
+            "to": "2026-03-12",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2025; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "Swiss National Day observed at WIPO IB (Friday 31 July 2026) rolls to Monday 3 August",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-07-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-08-03",
+        "unrolledDue": "2026-07-31",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-07-31",
+            "to": "2025-08-01",
+            "cite": "Rule 80.1 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-07-31",
+            "to": "2026-07-31",
+            "cite": "Article 8 PCT; Article 4C Paris Convention; Rule 80.2 PCT"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-31",
+            "to": "2026-08-03",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2025; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "12-month priority year landing in unloaded 2028 returns earliest safe date with calendar-missing note",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2027-06-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-06-15",
+        "unrolledDue": "2028-06-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2027-06-15",
+            "to": "2027-06-16",
+            "cite": "Rule 80.1 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2027-06-15",
+            "to": "2028-06-15",
+            "cite": "Article 8 PCT; Article 4C Paris Convention; Rule 80.2 PCT"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-06-15",
+            "to": "2028-06-15",
+            "cite": "Rule 80.5 PCT; no WIPO-IB calendar of 2028 is loaded: the day may be later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "calendar-missing",
+            "cite": "Rule 80.5 PCT",
+            "office": "WIPO-IB",
+            "years": [2028],
+            "dates": ["due"],
+            "text": "No WIPO-IB calendar of closed days for 2028 is loaded. The due date (2028-06-15) may be later, when WIPO-IB is closed. The date given is the earliest that the calendar can give, so action by it is in time."
+          }
+        ],
+        "remedies": []
+      }
+    }
+  ]
+}

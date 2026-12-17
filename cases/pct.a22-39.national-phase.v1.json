@@ -1,0 +1,137 @@
+{
+  "rule": "pct.a22-39.national-phase",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 30-month national phase entry includes 31-month EP/DE informational note",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2023-09-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-12",
+        "unrolledDue": "2026-03-12",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-09-12",
+            "to": "2023-09-13",
+            "cite": "Rule 80.1 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2023-09-12",
+            "to": "2026-03-12",
+            "cite": "Articles 22(1) & 39(1)(a) PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-03-12",
+            "to": "2026-03-12",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2025; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 159(1) EPC; Art. III § 4 / § 31 IntPatÜG",
+            "text": "The general PCT national/regional phase time limit is 30 months from the priority date. Several offices allow 31 months, including the EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 / § 31 IntPatÜG)."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "New Year's Day 2027 (Friday) and weekend roll to Monday 4 January",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2024-07-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-01-04",
+        "unrolledDue": "2027-01-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2024-07-01",
+            "to": "2024-07-02",
+            "cite": "Rule 80.1 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-07-01",
+            "to": "2027-01-01",
+            "cite": "Articles 22(1) & 39(1)(a) PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-01-01",
+            "to": "2027-01-04",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2026; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 159(1) EPC; Art. III § 4 / § 31 IntPatÜG",
+            "text": "The general PCT national/regional phase time limit is 30 months from the priority date. Several offices allow 31 months, including the EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 / § 31 IntPatÜG)."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "30-month expiry in unloaded 2028 emits both calendar-missing and 31-month info notes",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-10-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-04-15",
+        "unrolledDue": "2028-04-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-10-15",
+            "to": "2025-10-16",
+            "cite": "Rule 80.1 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-10-15",
+            "to": "2028-04-15",
+            "cite": "Articles 22(1) & 39(1)(a) PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-04-15",
+            "to": "2028-04-15",
+            "cite": "Rule 80.5 PCT; no WIPO-IB calendar of 2028 is loaded: the day may be later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "calendar-missing",
+            "cite": "Rule 80.5 PCT",
+            "office": "WIPO-IB",
+            "years": [2028],
+            "dates": ["due"],
+            "text": "No WIPO-IB calendar of closed days for 2028 is loaded. The due date (2028-04-15) may be later, when WIPO-IB is closed. The date given is the earliest that the calendar can give, so action by it is in time."
+          },
+          {
+            "kind": "info",
+            "cite": "Rule 159(1) EPC; Art. III § 4 / § 31 IntPatÜG",
+            "text": "The general PCT national/regional phase time limit is 30 months from the priority date. Several offices allow 31 months, including the EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 / § 31 IntPatÜG)."
+          }
+        ],
+        "remedies": []
+      }
+    }
+  ]
+}

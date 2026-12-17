@@ -1,0 +1,114 @@
+{
+  "rule": "pct.a19.amendments",
+  "version": 1,
+  "cases": [
+    {
+      "name": "primary branch (ISR + 2m) expires later than priority + 16m, rolling from Saturday to Monday",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2026-06-01",
+        "receivedAt": null,
+        "secondaryDate": "2025-01-15"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-08-03",
+        "unrolledDue": "2026-08-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-06-01",
+            "to": "2026-06-02",
+            "cite": "Rule 80.1 PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-06-01",
+            "to": "2026-08-01",
+            "cite": "Rule 46.1 PCT (2 months from transmittal of ISR); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-01-15",
+            "to": "2026-05-15",
+            "cite": "Rule 46.1 PCT (16 months from priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2026-05-15",
+            "to": "2026-08-01",
+            "cite": "Article 19 PCT; Rule 46.1 PCT: whichever expires later"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-08-01",
+            "to": "2026-08-03",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2025; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "secondary branch (priority + 16m) expires later than ISR + 2m, rolling from Sunday 31 May to Monday 1 June",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2025-10-01",
+        "receivedAt": null,
+        "secondaryDate": "2025-01-31"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-06-01",
+        "unrolledDue": "2026-05-31",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-10-01",
+            "to": "2025-10-02",
+            "cite": "Rule 80.1 PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-10-01",
+            "to": "2025-12-01",
+            "cite": "Rule 46.1 PCT (2 months from transmittal of ISR); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-01-31",
+            "to": "2026-05-31",
+            "cite": "Rule 46.1 PCT (16 months from priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2025-12-01",
+            "to": "2026-05-31",
+            "cite": "Article 19 PCT; Rule 46.1 PCT: whichever expires later"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-05-31",
+            "to": "2026-06-01",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2025; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "missing secondaryDate (priority date) is refused",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2026-06-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ export type LocalDate = Branded<string, 'LocalDate'>;
 export type RuleId = Branded<string, 'RuleId'>;
 /** An office event code, `<OFFICE>:<code>`, for example `EPO:R71(3)`. Make one with `parseEventCode`. */
 export type EventCode = Branded<string, 'EventCode'>;
-export type OfficeCode = 'EPO';
+export type OfficeCode = 'EPO' | 'DPMA-MUNICH' | 'WIPO-IB';
 export type Source = {
     readonly cite: string;
     readonly url: string;
@@ -24,9 +24,14 @@ export type TriggerInput = {
      * and refuses the trigger without it. A rule whose period the law fixes ignores it.
      */
     readonly periodMonths?: number;
+    /**
+     * A second anchor date for rules whose period ends on the later of two dates (for example PCT
+     * Article 19 amendments or Chapter II demand). Rules with a single anchor ignore it.
+     */
+    readonly secondaryDate?: LocalDate | null;
 };
 export type TraceStep = {
-    readonly op: 'delivery' | 'start' | 'add-period' | 'month-end' | 'closure-roll';
+    readonly op: 'delivery' | 'start' | 'add-period' | 'month-end' | 'later-of' | 'closure-roll';
     readonly from: LocalDate;
     readonly to: LocalDate;
     readonly cite: string;
@@ -36,10 +41,11 @@ export type TraceStep = {
  * prove. `closed-due-date`: the due date is a closed day, and a later day may be in time. `open-question`:
  * the official texts do not settle the point; the library takes the earliest safe reading. `closed-day`: the
  * day is a Saturday or a Sunday, the law of a national office extends a period that ends on it, and the
- * library has no calendar of that office, so it keeps the day.
+ * library has no calendar of that office, so it keeps the day. `info`: statutory scope or caveat that applies
+ * alongside the computed date (for example, divisional pendency or 31-month designated-office exceptions).
  */
 export type Note = {
-    readonly kind: 'late-receipt' | 'closed-due-date' | 'open-question' | 'closed-day';
+    readonly kind: 'late-receipt' | 'closed-due-date' | 'open-question' | 'closed-day' | 'info';
     readonly text: string;
     readonly cite: string;
 } | CalendarMissingNote;
@@ -56,7 +62,7 @@ export type CalendarMissingNote = {
     readonly office: OfficeCode;
     /** The calendar years that are missing, in order. */
     readonly years: readonly number[];
-    readonly dates: readonly ('lastDayWithoutSurcharge' | 'graceEnd')[];
+    readonly dates: readonly ('due' | 'lastDayWithoutSurcharge' | 'graceEnd')[];
 };
 export type ComputationError = 'invalid-input' | 'calendar-missing' | 'unknown-event' | 'rule-not-effective' | 'period-missing' | 'period-out-of-range';
 /** The whole months, ends included, that the law allows for a period that the office sets in the document. */
@@ -68,6 +74,8 @@ export type SetPeriod = {
 export type Computation = {
     readonly ok: true;
     readonly due: LocalDate;
+    /** The statutory expiry date before rolling over weekends and office closing days. */
+    readonly unrolledDue: LocalDate;
     readonly trace: readonly TraceStep[];
     readonly notes: readonly Note[];
     readonly remedies: readonly RuleId[];
@@ -112,6 +120,13 @@ export type Calendar = {
 export type Calendars = {
     /** Throws `CalendarMissing` when no calendar for that office and year is loaded. */
     calendar(office: OfficeCode, year: number): Calendar;
+};
+/** The inclusive year span covered by loaded calendars for one office. */
+export type CalendarHorizon = {
+    readonly office: OfficeCode;
+    readonly minYear: number;
+    readonly maxYear: number;
+    readonly lastDate: LocalDate;
 };
 /** A state of version 1 in which a European patent is validated: its national office takes the fees after grant. */
 export type NationalState = 'DE' | 'FR' | 'GB' | 'NL' | 'IT' | 'ES' | 'CH';

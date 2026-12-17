@@ -1,0 +1,129 @@
+{
+  "rule": "ep.r70a.eesr-reply",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain six-month period to reply to EESR",
+      "input": {
+        "event": "EPO:R70a",
+        "documentDate": "2026-01-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-15",
+        "unrolledDue": "2026-07-15",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-01-15",
+            "to": "2026-01-15",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-01-15",
+            "to": "2026-01-16",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-01-15",
+            "to": "2026-07-15",
+            "cite": "Rule 70a EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-15",
+            "to": "2026-07-15",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "King's Day (The Hague) 2026 rolls from Monday 27 April to Tuesday 28 April",
+      "input": {
+        "event": "EPO:R70a",
+        "documentDate": "2025-10-27",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-04-28",
+        "unrolledDue": "2026-04-27",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-10-27",
+            "to": "2025-10-27",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-10-27",
+            "to": "2025-10-28",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-10-27",
+            "to": "2026-04-27",
+            "cite": "Rule 70a EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-27",
+            "to": "2026-04-28",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "month-end clamping to 28 February 2027 (Sunday) rolls to Monday 1 March",
+      "input": {
+        "event": "EPO:R70a",
+        "documentDate": "2026-08-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-03-01",
+        "unrolledDue": "2027-02-28",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-08-31",
+            "to": "2026-08-31",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-08-31",
+            "to": "2026-09-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "month-end",
+            "from": "2026-08-31",
+            "to": "2027-02-28",
+            "cite": "Rule 70a EPC; Rule 131(4) EPC, last day of the month"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-02-28",
+            "to": "2027-03-01",
+            "cite": "Rule 134(1) EPC; OJ EPO 2026, A30"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    }
+  ]
+}

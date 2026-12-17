@@ -1,0 +1,111 @@
+{
+  "rule": "ep.r70-1.exam-request",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain six-month period from publication of the European search report",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2025-03-19",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-09-19",
+        "unrolledDue": "2025-09-19",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-03-19",
+            "to": "2025-03-20",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-19",
+            "to": "2025-09-19",
+            "cite": "Rule 70(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-09-19",
+            "to": "2025-09-19",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "month-end clamping to 28 February (Saturday) rolls to Monday 2 March",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2025-08-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-02",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-08-31",
+            "to": "2025-09-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "month-end",
+            "from": "2025-08-31",
+            "to": "2026-02-28",
+            "cite": "Rule 70(1) EPC; Rule 131(4) EPC, last day of the month"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-02-28",
+            "to": "2026-03-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "Christmas bridging closure rolls across year-end from 24 December 2025 to 2 January 2026",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2025-06-24",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-02",
+        "unrolledDue": "2025-12-24",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-06-24",
+            "to": "2025-06-25",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-06-24",
+            "to": "2025-12-24",
+            "cite": "Rule 70(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-12-24",
+            "to": "2026-01-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    }
+  ]
+}
