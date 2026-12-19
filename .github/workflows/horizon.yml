@@ -1,0 +1,57 @@
+name: Calendar horizon
+
+# The horizon alarm. Each week it checks that the shipped calendars of each office cover the months
+# that scripts/horizon-check.mjs names. When a calendar ends too soon, it opens one issue.
+# It uses only GITHUB_TOKEN. dist/ is committed, so the check needs no install and no build.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  horizon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the horizon of each office calendar
+        id: check
+        run: |
+          set +e
+          node scripts/horizon-check.mjs > horizon.txt
+          status=$?
+          cat horizon.txt
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # 1 is the alarm. Any other failure is a fault of the check itself.
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+      - name: Open an issue when a calendar ends too soon
+        if: steps.check.outputs.status == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create calendar-horizon --color B60205 --description "A shipped calendar ends too soon" --force
+          open=$(gh issue list --label calendar-horizon --state open --json number --jq length)
+          if [ "$open" != "0" ]; then
+            echo "An open calendar-horizon issue exists. No new issue."
+            exit 1
+          fi
+          {
+            echo "The weekly horizon check found a calendar that ends too soon."
+            echo
+            echo '```'
+            cat horizon.txt
+            echo '```'
+            echo
+            echo "Add the calendar of the next year from the notice of the office. See the README, section Add a calendar."
+            echo "A year with no calendar makes a period rule refuse the trigger, or give a provisional day with a note."
+          } > body.md
+          gh issue create --title "A calendar ends too soon: add the next year" --label calendar-horizon --body-file body.md
+          exit 1

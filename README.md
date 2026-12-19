@@ -225,6 +225,18 @@ Rule 134(1) EPC extends a period that ends on a day on which at least one EPO fi
 
 The EPO closure from 24 December 2025 to 1 January 2026 is in these two calendars. A period that ends in it ends on 2 January 2026, as the [EPO notice of 11 December 2025](https://www.epo.org/en/service-support/website-updates/epo-offices-closed-24-december-2025-1-january-2026) states.
 
+### The horizon alarm
+
+A calendar covers one year, and the office publishes it only some months before that year. A year with no calendar makes a period rule refuse the trigger, or give a provisional day with a `calendar-missing` note. The horizon alarm tells the maintainers before that occurs.
+
+```bash
+node scripts/horizon-check.mjs
+```
+
+The check prints the last day that the shipped calendars of each office cover. It ends with 1 when an office does not have the necessary months from today: 8 months for the EPO and the WIPO International Bureau, 12 months for the DPMA in Munich. `--as-of YYYY-MM-DD` gives the check a different day. The workflow `.github/workflows/horizon.yml` runs the check each Monday and opens one issue with the label `calendar-horizon` when it fails. GitHub stops a scheduled workflow after 60 days with no activity in the repository; start it again on the Actions page.
+
+A service can make the same check at run time with `hasCalendarHorizon(office, asOf, months, calendars)`.
+
 ## Golden cases
 
 `cases/<rule id>.v<version>.json` holds the golden cases of one rule version. Each case has the trigger input and the expected result: the due date, the trace and the notes, or the error. The test runner computes each case with the shipped calendars and compares. The tests fail when a rule version has no case file.
@@ -316,6 +328,7 @@ Each rule after grant has its own case file (`cases/up.renewal.v1.json`, `cases/
 1. Find the EPO notice of the closing days of the year in the Official Journal.
 2. Copy each closing day other than Saturday and Sunday into `src/calendars/epo-<year>.ts`, with its name. Cite the notice and its URL in `source`.
 3. Add the calendar to `epoCalendars` in `src/index.ts`, and add a golden case that needs it.
+4. Run `node scripts/horizon-check.mjs`. It must end with 0.
 
 ## Develop
 
