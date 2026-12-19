@@ -1,0 +1,152 @@
+{
+  "rule": "ep.r36.divisional-window",
+  "version": 1,
+  "cases": [
+    {
+      "name": "four-month divisional window reminder anchored on Rule 71(3) includes pendency info note",
+      "input": {
+        "event": "EPO:R71(3)",
+        "documentDate": "2025-09-30",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-30",
+        "unrolledDue": "2026-01-30",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-09-30",
+            "to": "2025-09-30",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-09-30",
+            "to": "2025-10-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-09-30",
+            "to": "2026-01-30",
+            "cite": "Rule 36(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-01-30",
+            "to": "2026-01-30",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Article 76(1) EPC; G 1/09",
+            "text": "Reminder anchored on the Rule 71(3) EPC communication. Legally, a divisional application may be filed while the earlier European patent application is pending, up to the day before publication of the mention of grant in the European Patent Bulletin."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "Christmas closure rolls reminder to 2 January 2026 while preserving pendency info note",
+      "input": {
+        "event": "EPO:R71(3)",
+        "documentDate": "2025-08-24",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-02",
+        "unrolledDue": "2025-12-24",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-08-24",
+            "to": "2025-08-24",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-08-24",
+            "to": "2025-08-25",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-08-24",
+            "to": "2025-12-24",
+            "cite": "Rule 36(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-12-24",
+            "to": "2026-01-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Article 76(1) EPC; G 1/09",
+            "text": "Reminder anchored on the Rule 71(3) EPC communication. Legally, a divisional application may be filed while the earlier European patent application is pending, up to the day before publication of the mention of grant in the European Patent Bulletin."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "late receipt beyond 7 days emits both late-receipt and pendency info notes",
+      "input": {
+        "event": "EPO:R71(3)",
+        "documentDate": "2025-03-03",
+        "receivedAt": "2025-03-14"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-07-03",
+        "unrolledDue": "2025-07-03",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-03-03",
+            "to": "2025-03-03",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-03-03",
+            "to": "2025-03-04",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-03",
+            "to": "2025-07-03",
+            "cite": "Rule 36(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-07-03",
+            "to": "2025-07-03",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "late-receipt",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC",
+            "text": "The document reached the addressee on 2025-03-14, 11 days after the date it bears. If the EPO establishes this, the period ends 4 days after 2025-07-03, on 2025-07-07, and Rule 134(1) EPC then applies to that day. The due date does not include this extension."
+          },
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Article 76(1) EPC; G 1/09",
+            "text": "Reminder anchored on the Rule 71(3) EPC communication. Legally, a divisional application may be filed while the earlier European patent application is pending, up to the day before publication of the mention of grant in the European Patent Bulletin."
+          }
+        ],
+        "remedies": []
+      }
+    }
+  ]
+}

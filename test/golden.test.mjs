@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { epoCalendars, parseEventCode, parseLocalDate, renewalRules, renewalSchedule, rules } from '../src/index.ts';
+import { allCalendars, epoCalendars, parseEventCode, parseLocalDate, renewalRules, renewalSchedule, rules } from '../src/index.ts';
 
 const casesDir = new URL('../cases/', import.meta.url);
 const SCHEDULE = 'schedule.json';
@@ -101,11 +101,22 @@ for (const file of files) {
           documentDate: parseLocalDate(input.documentDate),
           receivedAt: input.receivedAt === null ? null : parseLocalDate(input.receivedAt),
           periodMonths: input.periodMonths,
+          secondaryDate:
+            input.secondaryDate === undefined || input.secondaryDate === null
+              ? input.secondaryDate
+              : parseLocalDate(input.secondaryDate),
         },
-        epoCalendars,
+        allCalendars,
       );
       if (expect.ok) {
-        assert.deepEqual(computation, expect);
+        if (expect.unrolledDue !== undefined) {
+          assert.deepEqual(computation, expect);
+        } else {
+          const { unrolledDue, ...rest } = computation;
+          assert.deepEqual(rest, expect);
+          const rollStep = computation.trace.find((step) => step.op === 'closure-roll');
+          assert.equal(unrolledDue, rollStep ? rollStep.from : computation.due);
+        }
       } else {
         assert.equal(computation.ok, false);
         assert.equal(computation.error, expect.error);

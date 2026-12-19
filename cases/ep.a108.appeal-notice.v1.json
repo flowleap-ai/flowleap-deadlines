@@ -1,0 +1,129 @@
+{
+  "rule": "ep.a108.appeal-notice",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain two-month notice of appeal period",
+      "input": {
+        "event": "EPO:DECISION",
+        "documentDate": "2026-02-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-04-10",
+        "unrolledDue": "2026-04-10",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-02-10",
+            "to": "2026-02-10",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-10",
+            "to": "2026-02-11",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-10",
+            "to": "2026-04-10",
+            "cite": "Article 108 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-10",
+            "to": "2026-04-10",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "month-end clamping from 31 December 2025 to 28 February 2026 (Saturday) rolls to 2 March",
+      "input": {
+        "event": "EPO:DECISION",
+        "documentDate": "2025-12-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-02",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-12-31",
+            "to": "2025-12-31",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-12-31",
+            "to": "2026-01-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "month-end",
+            "from": "2025-12-31",
+            "to": "2026-02-28",
+            "cite": "Article 108 EPC; Rule 131(4) EPC, last day of the month"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-02-28",
+            "to": "2026-03-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "Liberation Day (The Hague) 2025 rolls from Monday 5 May to Tuesday 6 May",
+      "input": {
+        "event": "EPO:DECISION",
+        "documentDate": "2025-03-05",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-05-06",
+        "unrolledDue": "2025-05-05",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-03-05",
+            "to": "2025-03-05",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-03-05",
+            "to": "2025-03-06",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-05",
+            "to": "2025-05-05",
+            "cite": "Article 108 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-05-05",
+            "to": "2025-05-06",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    }
+  ]
+}

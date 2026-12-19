@@ -1,0 +1,111 @@
+{
+  "rule": "ep.a87.priority-year",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 12-month priority year",
+      "input": {
+        "event": "EPO:PRIORITY",
+        "documentDate": "2025-03-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-10",
+        "unrolledDue": "2026-03-10",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-03-10",
+            "to": "2025-03-11",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-10",
+            "to": "2026-03-10",
+            "cite": "Article 87(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-03-10",
+            "to": "2026-03-10",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "leap-day priority 29 February 2024 clamps to 28 February 2025",
+      "input": {
+        "event": "EPO:PRIORITY",
+        "documentDate": "2024-02-29",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-02-28",
+        "unrolledDue": "2025-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2024-02-29",
+            "to": "2024-03-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "month-end",
+            "from": "2024-02-29",
+            "to": "2025-02-28",
+            "cite": "Article 87(1) EPC; Rule 131(4) EPC, last day of the month"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-02-28",
+            "to": "2025-02-28",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    },
+    {
+      "name": "All Saints' Day (Munich) 2027 rolls from Monday 1 November to Tuesday 2 November",
+      "input": {
+        "event": "EPO:PRIORITY",
+        "documentDate": "2026-11-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-11-02",
+        "unrolledDue": "2027-11-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-11-01",
+            "to": "2026-11-02",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-11-01",
+            "to": "2027-11-01",
+            "cite": "Article 87(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-11-01",
+            "to": "2027-11-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2026, A30"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.a122.re-establishment"]
+      }
+    }
+  ]
+}

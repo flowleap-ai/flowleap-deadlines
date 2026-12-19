@@ -1,0 +1,120 @@
+{
+  "rule": "dpma.patg-44.exam-request",
+  "version": 1,
+  "cases": [
+    {
+      "name": "leap-day filing 29 February 2020 clamps to 28 February 2027 (Sunday) and rolls to Monday 1 March",
+      "input": {
+        "event": "DPMA:DE-FILING",
+        "documentDate": "2020-02-29",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-03-01",
+        "unrolledDue": "2027-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2020-02-29",
+            "to": "2020-03-01",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "month-end",
+            "from": "2020-02-29",
+            "to": "2027-02-28",
+            "cite": "§ 44 Abs. 2 PatG; § 188 Abs. 2 BGB; § 188 Abs. 3 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-02-28",
+            "to": "2027-03-01",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "All Saints' Day (1 November 2028, Bavaria) rolls to Thursday 2 November",
+      "input": {
+        "event": "DPMA:DE-FILING",
+        "documentDate": "2021-11-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-11-02",
+        "unrolledDue": "2028-11-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2021-11-01",
+            "to": "2021-11-02",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2021-11-01",
+            "to": "2028-11-01",
+            "cite": "§ 44 Abs. 2 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-11-01",
+            "to": "2028-11-02",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "far-future 7-year period beyond loaded 2028 calendar returns earliest safe date with calendar-missing note",
+      "input": {
+        "event": "DPMA:DE-FILING",
+        "documentDate": "2026-05-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2033-05-15",
+        "unrolledDue": "2033-05-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-05-15",
+            "to": "2026-05-16",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-05-15",
+            "to": "2033-05-15",
+            "cite": "§ 44 Abs. 2 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2033-05-15",
+            "to": "2033-05-15",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; no DPMA-MUNICH calendar of 2033 is loaded: the day may be later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "calendar-missing",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO",
+            "office": "DPMA-MUNICH",
+            "years": [2033],
+            "dates": ["due"],
+            "text": "No DPMA-MUNICH calendar of closed days for 2033 is loaded. The due date (2033-05-15) may be later, when DPMA-MUNICH is closed. The date given is the earliest that the calendar can give, so action by it is in time."
+          }
+        ],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    }
+  ]
+}

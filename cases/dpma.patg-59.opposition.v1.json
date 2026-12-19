@@ -1,0 +1,88 @@
+{
+  "rule": "dpma.patg-59.opposition",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain nine-month German opposition period from publication of grant",
+      "input": {
+        "event": "DPMA:GRANT",
+        "documentDate": "2025-05-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-02-12",
+        "unrolledDue": "2026-02-12",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-05-12",
+            "to": "2025-05-13",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-05-12",
+            "to": "2026-02-12",
+            "cite": "§ 59 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-02-12",
+            "to": "2026-02-12",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "Saturday 15 May 2027 skips Sunday and Whit Monday (17 May) to Tuesday 18 May",
+      "input": {
+        "event": "DPMA:GRANT",
+        "documentDate": "2026-08-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-05-18",
+        "unrolledDue": "2027-05-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-08-15",
+            "to": "2026-08-16",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-08-15",
+            "to": "2027-05-15",
+            "cite": "§ 59 Abs. 1 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-05-15",
+            "to": "2027-05-18",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "grant before 1 April 2014 (former 3-month regime) is refused",
+      "input": {
+        "event": "DPMA:GRANT",
+        "documentDate": "2014-03-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 import { CalendarMissing } from './calendars.ts';
 import { parseLocalDate } from './date.ts';
-import type { Calendars, Computation, ComputationError, EventCode, Rule, SetPeriod, TriggerInput } from './types.ts';
+import type { Calendars, Computation, ComputationError, EventCode, LocalDate, Rule, SetPeriod, TriggerInput } from './types.ts';
 
-type Due = Omit<Extract<Computation, { ok: true }>, 'ok'>;
+export type Due = Omit<Extract<Computation, { ok: true }>, 'ok' | 'unrolledDue'> & { readonly unrolledDue?: LocalDate };
 
 type Definition = Omit<Rule, 'compute' | 'setPeriod'>;
 
@@ -12,8 +12,8 @@ type Definition = Omit<Rule, 'compute' | 'setPeriod'>;
  * document gives `setPeriod`, and its `due` gets `periodMonths` after `compute` checked it.
  */
 export type RuleDefinition =
-  | (Definition & { readonly setPeriod?: undefined; due(input: TriggerInput, calendars: Calendars): Due })
-  | (Definition & { readonly setPeriod: SetPeriod; due(input: TriggerInput, calendars: Calendars, periodMonths: number): Due });
+  | (Definition & { readonly setPeriod?: undefined; due(input: TriggerInput, calendars: Calendars): Due | Computation })
+  | (Definition & { readonly setPeriod: SetPeriod; due(input: TriggerInput, calendars: Calendars, periodMonths: number): Due | Computation });
 
 /** Throws `RangeError` unless `value` has the form `<OFFICE>:<code>`, for example `EPO:R71(3)`. */
 export function parseEventCode(value: string): EventCode {
@@ -56,15 +56,28 @@ export function defineRule(definition: RuleDefinition): Rule {
           `${name} applies to document dates from ${rule.effectiveFrom} to ${rule.effectiveTo ?? 'no end date'}; the document date is ${input.documentDate}`,
         );
       }
-      try {
-        const result = dueOf(input, calendars);
-        return 'ok' in result ? result : { ok: true, ...result };
-      } catch (error) {
-        if (error instanceof CalendarMissing) return refuse('calendar-missing', error.message);
-        throw error;
-      }
+      return runDue(() => dueOf(input, calendars));
     },
   };
+}
+
+/** Runs a rule's computation core, converting `CalendarMissing` into a structured refusal. */
+export function runDue(compute: () => Due | Computation): Computation {
+  try {
+    const result = compute();
+    if ('ok' in result) return result;
+    return {
+      ok: true,
+      due: result.due,
+      unrolledDue: result.unrolledDue ?? result.due,
+      trace: result.trace,
+      notes: result.notes,
+      remedies: result.remedies,
+    };
+  } catch (error) {
+    if (error instanceof CalendarMissing) return refuse('calendar-missing', error.message);
+    throw error;
+  }
 }
 
 /** A frozen copy, so that a caller who changes `rule.setPeriod` cannot change what `compute` accepts. */
@@ -95,11 +108,12 @@ function periodMonths(value: unknown, range: SetPeriod, rule: string): number | 
   return value;
 }
 
-function invalidInput({ event, documentDate, receivedAt }: TriggerInput): string | null {
+function invalidInput({ event, documentDate, receivedAt, secondaryDate }: TriggerInput): string | null {
   const problems = [
     check('event', () => parseEventCode(event)),
     check('documentDate', () => parseLocalDate(documentDate)),
     check('receivedAt', () => receivedAt === null || parseLocalDate(receivedAt)),
+    check('secondaryDate', () => secondaryDate === undefined || secondaryDate === null || parseLocalDate(secondaryDate)),
   ].filter((problem) => problem !== null);
   return problems.length === 0 ? null : problems.join('; ');
 }

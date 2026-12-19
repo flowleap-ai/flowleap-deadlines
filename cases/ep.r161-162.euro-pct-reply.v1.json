@@ -1,0 +1,100 @@
+{
+  "rule": "ep.r161-162.euro-pct-reply",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain six-month Euro-PCT Rules 161/162 communication",
+      "input": {
+        "event": "EPO:R161-162",
+        "documentDate": "2025-05-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-11-12",
+        "unrolledDue": "2025-11-12",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-05-12",
+            "to": "2025-05-12",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-05-12",
+            "to": "2025-05-13",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-05-12",
+            "to": "2025-11-12",
+            "cite": "Rules 161 & 162 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-11-12",
+            "to": "2025-11-12",
+            "cite": "Rule 134(1) EPC; OJ EPO 2024, A91"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "Good Friday through Easter Monday 2026 rolls from 3 April to Tuesday 7 April",
+      "input": {
+        "event": "EPO:R161-162",
+        "documentDate": "2025-10-03",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-04-07",
+        "unrolledDue": "2026-04-03",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2025-10-03",
+            "to": "2025-10-03",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2025-10-03",
+            "to": "2025-10-04",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-10-03",
+            "to": "2026-04-03",
+            "cite": "Rules 161 & 162 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-03",
+            "to": "2026-04-07",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "document date before 1 November 2023 abolition of 10-day rule is refused",
+      "input": {
+        "event": "EPO:R161-162",
+        "documentDate": "2023-10-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
-import type { Calendars, Computation, EventCode, Rule, SetPeriod, TriggerInput } from './types.ts';
-type Due = Omit<Extract<Computation, {
+import type { Calendars, Computation, EventCode, LocalDate, Rule, SetPeriod, TriggerInput } from './types.ts';
+export type Due = Omit<Extract<Computation, {
     ok: true;
-}>, 'ok'>;
+}>, 'ok' | 'unrolledDue'> & {
+    readonly unrolledDue?: LocalDate;
+};
 type Definition = Omit<Rule, 'compute' | 'setPeriod'>;
 /**
  * `due` computes the due date of a trigger that the rule accepts, and may throw `CalendarMissing`. A
@@ -10,10 +12,10 @@ type Definition = Omit<Rule, 'compute' | 'setPeriod'>;
  */
 export type RuleDefinition = (Definition & {
     readonly setPeriod?: undefined;
-    due(input: TriggerInput, calendars: Calendars): Due;
+    due(input: TriggerInput, calendars: Calendars): Due | Computation;
 }) | (Definition & {
     readonly setPeriod: SetPeriod;
-    due(input: TriggerInput, calendars: Calendars, periodMonths: number): Due;
+    due(input: TriggerInput, calendars: Calendars, periodMonths: number): Due | Computation;
 });
 /** Throws `RangeError` unless `value` has the form `<OFFICE>:<code>`, for example `EPO:R71(3)`. */
 export declare function parseEventCode(value: string): EventCode;
@@ -25,4 +27,6 @@ export declare function parseEventCode(value: string): EventCode;
  * a range of whole months from 1 up.
  */
 export declare function defineRule(definition: RuleDefinition): Rule;
+/** Runs a rule's computation core, converting `CalendarMissing` into a structured refusal. */
+export declare function runDue(compute: () => Due | Computation): Computation;
 export {};

@@ -1,0 +1,155 @@
+{
+  "rule": "ep.r159.euro-pct-entry",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 31-month Euro-PCT regional phase entry",
+      "input": {
+        "event": "EPO:PCT-ENTRY",
+        "documentDate": "2023-06-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-15",
+        "unrolledDue": "2026-01-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-06-15",
+            "to": "2023-06-16",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2023-06-15",
+            "to": "2026-01-15",
+            "cite": "Rule 159(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-01-15",
+            "to": "2026-01-15",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "Epiphany (Munich) 2026 rolls from 6 January to 7 January",
+      "input": {
+        "event": "EPO:PCT-ENTRY",
+        "documentDate": "2023-06-06",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-07",
+        "unrolledDue": "2026-01-06",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-06-06",
+            "to": "2023-06-07",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2023-06-06",
+            "to": "2026-01-06",
+            "cite": "Rule 159(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-01-06",
+            "to": "2026-01-07",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "month-end clamping to 28 February 2026 (Saturday) rolls to Monday 2 March",
+      "input": {
+        "event": "EPO:PCT-ENTRY",
+        "documentDate": "2023-07-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-02",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-07-31",
+            "to": "2023-08-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "month-end",
+            "from": "2023-07-31",
+            "to": "2026-02-28",
+            "cite": "Rule 159(1) EPC; Rule 131(4) EPC, last day of the month"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-02-28",
+            "to": "2026-03-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    },
+    {
+      "name": "31-month entry landing in unloaded 2028 returns earliest safe date with calendar-missing note",
+      "input": {
+        "event": "EPO:PCT-ENTRY",
+        "documentDate": "2025-08-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-03-15",
+        "unrolledDue": "2028-03-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-08-15",
+            "to": "2025-08-16",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-08-15",
+            "to": "2028-03-15",
+            "cite": "Rule 159(1) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-03-15",
+            "to": "2028-03-15",
+            "cite": "Rule 134(1) EPC; no EPO calendar of 2028 is loaded: the day may be later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "calendar-missing",
+            "cite": "Rule 134(1) EPC",
+            "office": "EPO",
+            "years": [2028],
+            "dates": ["due"],
+            "text": "No EPO calendar of closed days for 2028 is loaded. The due date (2028-03-15) may be later, when EPO is closed. The date given is the earliest that the calendar can give, so action by it is in time."
+          }
+        ],
+        "remedies": ["ep.r135.further-processing"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "rule": "dpma.patg-45.office-action",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain four-month examiner-set office action period",
+      "input": {
+        "event": "DPMA:OA",
+        "documentDate": "2026-03-10",
+        "receivedAt": null,
+        "periodMonths": 4
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-10",
+        "unrolledDue": "2026-07-10",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-03-10",
+            "to": "2026-03-11",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-03-10",
+            "to": "2026-07-10",
+            "cite": "§ 45 PatG, 4 months set in the communication; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-10",
+            "to": "2026-07-10",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": [
+          "dpma.patg-123a.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "month-end clamping in leap year 2028 ends on 29 February",
+      "input": {
+        "event": "DPMA:OA",
+        "documentDate": "2027-10-31",
+        "receivedAt": null,
+        "periodMonths": 4
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-02-29",
+        "unrolledDue": "2028-02-29",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2027-10-31",
+            "to": "2027-11-01",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "month-end",
+            "from": "2027-10-31",
+            "to": "2028-02-29",
+            "cite": "§ 45 PatG, 4 months set in the communication; § 188 Abs. 2 BGB; § 188 Abs. 3 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-02-29",
+            "to": "2028-02-29",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": [
+          "dpma.patg-123a.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "Bavarian Corpus Christi (4 June 2026) rolls to Friday 5 June",
+      "input": {
+        "event": "DPMA:OA",
+        "documentDate": "2026-02-04",
+        "receivedAt": null,
+        "periodMonths": 4
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-06-05",
+        "unrolledDue": "2026-06-04",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-02-04",
+            "to": "2026-02-05",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-04",
+            "to": "2026-06-04",
+            "cite": "§ 45 PatG, 4 months set in the communication; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-06-04",
+            "to": "2026-06-05",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": [
+          "dpma.patg-123a.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "period outside 2-8 month range is refused",
+      "input": {
+        "event": "DPMA:OA",
+        "documentDate": "2026-03-10",
+        "receivedAt": null,
+        "periodMonths": 9
+      },
+      "expect": {
+        "ok": false,
+        "error": "period-out-of-range"
+      }
+    }
+  ]
+}

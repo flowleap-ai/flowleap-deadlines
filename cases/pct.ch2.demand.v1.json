@@ -1,0 +1,159 @@
+{
+  "rule": "pct.ch2.demand",
+  "version": 1,
+  "cases": [
+    {
+      "name": "secondary branch (priority + 22m) expires later than ISR + 3m on an open weekday",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2025-11-10",
+        "receivedAt": null,
+        "secondaryDate": "2024-09-15"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-15",
+        "unrolledDue": "2026-07-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-11-10",
+            "to": "2025-11-11",
+            "cite": "Rule 80.1 PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-11-10",
+            "to": "2026-02-10",
+            "cite": "Rule 54bis.1(a) PCT (3 months from transmittal of ISR and written opinion); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-09-15",
+            "to": "2026-07-15",
+            "cite": "Rule 54bis.1(a) PCT (22 months from priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2026-02-10",
+            "to": "2026-07-15",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-15",
+            "to": "2026-07-15",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2025; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "primary branch (ISR + 3m) wins and rolls past Swiss National Day observed (Monday 2 August 2027) to Tuesday 3 August",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2027-05-02",
+        "receivedAt": null,
+        "secondaryDate": "2025-06-15"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-08-03",
+        "unrolledDue": "2027-08-02",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2027-05-02",
+            "to": "2027-05-03",
+            "cite": "Rule 80.1 PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2027-05-02",
+            "to": "2027-08-02",
+            "cite": "Rule 54bis.1(a) PCT (3 months from transmittal of ISR and written opinion); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-06-15",
+            "to": "2027-04-15",
+            "cite": "Rule 54bis.1(a) PCT (22 months from priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2027-04-15",
+            "to": "2027-08-02",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-08-02",
+            "to": "2027-08-03",
+            "cite": "Rule 80.5 PCT; WIPO Information Notice No. 11/2026; Official Notices (PCT Gazette)"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "winning branch landing in unloaded 2028 returns earliest safe date with calendar-missing note",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2027-11-01",
+        "receivedAt": null,
+        "secondaryDate": "2026-07-10"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-05-10",
+        "unrolledDue": "2028-05-10",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2027-11-01",
+            "to": "2027-11-02",
+            "cite": "Rule 80.1 PCT; Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2027-11-01",
+            "to": "2028-02-01",
+            "cite": "Rule 54bis.1(a) PCT (3 months from transmittal of ISR and written opinion); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-07-10",
+            "to": "2028-05-10",
+            "cite": "Rule 54bis.1(a) PCT (22 months from priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2028-02-01",
+            "to": "2028-05-10",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2028-05-10",
+            "to": "2028-05-10",
+            "cite": "Rule 80.5 PCT; no WIPO-IB calendar of 2028 is loaded: the day may be later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "calendar-missing",
+            "cite": "Rule 80.5 PCT",
+            "office": "WIPO-IB",
+            "years": [2028],
+            "dates": ["due"],
+            "text": "No WIPO-IB calendar of closed days for 2028 is loaded. The due date (2028-05-10) may be later, when WIPO-IB is closed. The date given is the earliest that the calendar can give, so action by it is in time."
+          }
+        ],
+        "remedies": []
+      }
+    }
+  ]
+}

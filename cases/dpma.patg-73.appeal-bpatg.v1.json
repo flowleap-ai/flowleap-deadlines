@@ -1,0 +1,146 @@
+{
+  "rule": "dpma.patg-73.appeal-bpatg",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain one-month appeal period to the Bundespatentgericht",
+      "input": {
+        "event": "DPMA:DECISION",
+        "documentDate": "2026-06-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-10",
+        "unrolledDue": "2026-07-10",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-06-10",
+            "to": "2026-06-11",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-06-10",
+            "to": "2026-07-10",
+            "cite": "§ 73 Abs. 2 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-10",
+            "to": "2026-07-10",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "month-end clamping from 31 January 2026 to 28 February (Saturday) rolls to Monday 2 March",
+      "input": {
+        "event": "DPMA:DECISION",
+        "documentDate": "2026-01-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-02",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-01-31",
+            "to": "2026-02-01",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "month-end",
+            "from": "2026-01-31",
+            "to": "2026-02-28",
+            "cite": "§ 73 Abs. 2 PatG; § 188 Abs. 2 BGB; § 188 Abs. 3 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-02-28",
+            "to": "2026-03-02",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "Christmas Day and Boxing Day 2025 roll through weekend to Monday 29 December",
+      "input": {
+        "event": "DPMA:DECISION",
+        "documentDate": "2025-11-25",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-12-29",
+        "unrolledDue": "2025-12-25",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-11-25",
+            "to": "2025-11-26",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-11-25",
+            "to": "2025-12-25",
+            "cite": "§ 73 Abs. 2 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-12-25",
+            "to": "2025-12-29",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "24 December 2025 is NOT a statutory holiday under BayFTG and does not roll at DPMA Munich",
+      "input": {
+        "event": "DPMA:DECISION",
+        "documentDate": "2025-11-24",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-12-24",
+        "unrolledDue": "2025-12-24",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-11-24",
+            "to": "2025-11-25",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-11-24",
+            "to": "2025-12-24",
+            "cite": "§ 73 Abs. 2 PatG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-12-24",
+            "to": "2025-12-24",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    }
+  ]
+}

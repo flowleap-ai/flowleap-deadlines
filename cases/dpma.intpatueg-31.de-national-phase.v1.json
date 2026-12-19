@@ -1,0 +1,132 @@
+{
+  "rule": "dpma.intpatueg-31.de-national-phase",
+  "version": 1,
+  "cases": [
+    {
+      "name": "plain 31-month German national phase entry post-1 May 2022",
+      "input": {
+        "event": "DPMA:PCT-ENTRY",
+        "documentDate": "2023-06-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-15",
+        "unrolledDue": "2026-01-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-06-15",
+            "to": "2023-06-16",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2023-06-15",
+            "to": "2026-01-15",
+            "cite": "Art. III § 4 / § 31 IntPatÜG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-01-15",
+            "to": "2026-01-15",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "All Saints' Day (1 November 2027, Bavaria) rolls to Tuesday 2 November",
+      "input": {
+        "event": "DPMA:PCT-ENTRY",
+        "documentDate": "2025-04-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-11-02",
+        "unrolledDue": "2027-11-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-04-01",
+            "to": "2025-04-02",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-04-01",
+            "to": "2027-11-01",
+            "cite": "Art. III § 4 / § 31 IntPatÜG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2027-11-01",
+            "to": "2027-11-02",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          }
+        ],
+        "notes": [],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    },
+    {
+      "name": "date before 1 May 2022 (former 30-month IntPatÜG regime) is refused",
+      "input": {
+        "event": "DPMA:PCT-ENTRY",
+        "documentDate": "2022-04-30",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    },
+    {
+      "name": "31-month entry landing in unloaded 2029 returns earliest safe date with calendar-missing note",
+      "input": {
+        "event": "DPMA:PCT-ENTRY",
+        "documentDate": "2026-08-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2029-03-15",
+        "unrolledDue": "2029-03-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-08-15",
+            "to": "2026-08-16",
+            "cite": "§ 187 Abs. 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-08-15",
+            "to": "2029-03-15",
+            "cite": "Art. III § 4 / § 31 IntPatÜG; § 188 Abs. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2029-03-15",
+            "to": "2029-03-15",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; no DPMA-MUNICH calendar of 2029 is loaded: the day may be later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "calendar-missing",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO",
+            "office": "DPMA-MUNICH",
+            "years": [2029],
+            "dates": ["due"],
+            "text": "No DPMA-MUNICH calendar of closed days for 2029 is loaded. The due date (2029-03-15) may be later, when DPMA-MUNICH is closed. The date given is the earliest that the calendar can give, so action by it is in time."
+          }
+        ],
+        "remedies": ["dpma.patg-123.re-establishment"]
+      }
+    }
+  ]
+}
