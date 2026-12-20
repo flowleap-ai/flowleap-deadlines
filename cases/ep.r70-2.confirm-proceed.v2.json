@@ -1,0 +1,165 @@
+{
+  "rule": "ep.r70-2.confirm-proceed",
+  "version": 2,
+  "cases": [
+    {
+      "name": "six months from the Bulletin mention of the search report, no delivery step",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2026-02-11",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-08-11",
+        "unrolledDue": "2026-08-11",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-02-11",
+            "to": "2026-02-12",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-11",
+            "to": "2026-08-11",
+            "cite": "Rule 70(2) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-08-11",
+            "to": "2026-08-11",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70(2) EPC; Guidelines C-II, 1.1; Guidelines C-II, 1.2",
+            "text": "For a European application that is not a Euro-PCT application, the six months count from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB), not from the invitation. Only for a Euro-PCT application with a supplementary European search do they count from the notification of the communication under Rule 70(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "Bulletin mention on 31 December: June has no 31st day, so the period ends on 30 June",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2025-12-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-06-30",
+        "unrolledDue": "2026-06-30",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-12-31",
+            "to": "2026-01-01",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "month-end",
+            "from": "2025-12-31",
+            "to": "2026-06-30",
+            "cite": "Rule 70(2) EPC; Rule 131(4) EPC, last day of the month"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-06-30",
+            "to": "2026-06-30",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70(2) EPC; Guidelines C-II, 1.1; Guidelines C-II, 1.2",
+            "text": "For a European application that is not a Euro-PCT application, the six months count from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB), not from the invitation. Only for a Euro-PCT application with a supplementary European search do they count from the notification of the communication under Rule 70(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "Euro-PCT with a supplementary search: the six months end on Sunday 16 August 2026 and move to Monday",
+      "input": {
+        "event": "EPO:R70(2)-EURO-PCT",
+        "documentDate": "2026-02-16",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-08-17",
+        "unrolledDue": "2026-08-16",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-02-16",
+            "to": "2026-02-16",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-16",
+            "to": "2026-02-17",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-16",
+            "to": "2026-08-16",
+            "cite": "Rule 70(2) EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-08-16",
+            "to": "2026-08-17",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70(2) EPC; Guidelines C-II, 1.1; Guidelines C-II, 1.2",
+            "text": "For a European application that is not a Euro-PCT application, the six months count from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB), not from the invitation. Only for a Euro-PCT application with a supplementary European search do they count from the notification of the communication under Rule 70(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "the event of version 1 (the invitation under Rule 70(2)) is not a trigger",
+      "input": {
+        "event": "EPO:R70(2)",
+        "documentDate": "2026-02-16",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "unknown-event"
+      }
+    },
+    {
+      "name": "a date before 1 November 2023 is refused",
+      "input": {
+        "event": "EPO:R70(2)-EURO-PCT",
+        "documentDate": "2023-10-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}

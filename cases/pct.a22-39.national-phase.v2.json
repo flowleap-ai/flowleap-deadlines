@@ -1,0 +1,198 @@
+{
+  "rule": "pct.a22-39.national-phase",
+  "version": 2,
+  "cases": [
+    {
+      "name": "30 months from the priority date",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2023-09-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-12",
+        "unrolledDue": "2026-03-12",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-09-12",
+            "to": "2023-09-13",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2023-09-12",
+            "to": "2026-03-12",
+            "cite": "Articles 22(1) and 39(1)(a) PCT; Rule 80.2 PCT"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 80.5 PCT",
+            "text": "The day given is the last day of the 30 months, with no extension for a closed day. When a designated or elected Office is not open on that day, the period ends on its next open day. The library does not know the Office and does not move the day."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(3) PCT; Article 39(1)(b) PCT; Rule 159(1) EPC; Art. III § 4 Abs. 2 IntPatÜbkG",
+            "text": "A national law can fix a later time limit. The EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 Abs. 2 IntPatÜbkG) give 31 months."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(1) PCT, Editor's Note; Article 39(1)(a) PCT; WIPO, Reservations, Declarations, Notifications and Incompatibilities",
+            "text": "The time limit of 20 months that was in force until 31 March 2002 still applies for a designated Office that has not withdrawn its notification of incompatibility, unless the applicant elected that State before the end of the 19th month. On 3 September 2026 the list of WIPO named Luxembourg and the United Republic of Tanzania. For the national Office of such a State the day given here is too late."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the 30 months end on New Year's Day 2027: the day does not move",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2024-07-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-01-01",
+        "unrolledDue": "2027-01-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2024-07-01",
+            "to": "2024-07-02",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-07-01",
+            "to": "2027-01-01",
+            "cite": "Articles 22(1) and 39(1)(a) PCT; Rule 80.2 PCT"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 80.5 PCT",
+            "text": "The day given is the last day of the 30 months, with no extension for a closed day. When a designated or elected Office is not open on that day, the period ends on its next open day. The library does not know the Office and does not move the day."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(3) PCT; Article 39(1)(b) PCT; Rule 159(1) EPC; Art. III § 4 Abs. 2 IntPatÜbkG",
+            "text": "A national law can fix a later time limit. The EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 Abs. 2 IntPatÜbkG) give 31 months."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(1) PCT, Editor's Note; Article 39(1)(a) PCT; WIPO, Reservations, Declarations, Notifications and Incompatibilities",
+            "text": "The time limit of 20 months that was in force until 31 March 2002 still applies for a designated Office that has not withdrawn its notification of incompatibility, unless the applicant elected that State before the end of the 19th month. On 3 September 2026 the list of WIPO named Luxembourg and the United Republic of Tanzania. For the national Office of such a State the day given here is too late."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "31 August: February 2026 has no 31st day, so the period ends on 28 February",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2023-08-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-02-28",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2023-08-31",
+            "to": "2023-09-01",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "month-end",
+            "from": "2023-08-31",
+            "to": "2026-02-28",
+            "cite": "Articles 22(1) and 39(1)(a) PCT; Rule 80.2 PCT, last day of the month"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 80.5 PCT",
+            "text": "The day given is the last day of the 30 months, with no extension for a closed day. When a designated or elected Office is not open on that day, the period ends on its next open day. The library does not know the Office and does not move the day."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(3) PCT; Article 39(1)(b) PCT; Rule 159(1) EPC; Art. III § 4 Abs. 2 IntPatÜbkG",
+            "text": "A national law can fix a later time limit. The EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 Abs. 2 IntPatÜbkG) give 31 months."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(1) PCT, Editor's Note; Article 39(1)(a) PCT; WIPO, Reservations, Declarations, Notifications and Incompatibilities",
+            "text": "The time limit of 20 months that was in force until 31 March 2002 still applies for a designated Office that has not withdrawn its notification of incompatibility, unless the applicant elected that State before the end of the 19th month. On 3 September 2026 the list of WIPO named Luxembourg and the United Republic of Tanzania. For the national Office of such a State the day given here is too late."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "a day in 2028 needs no calendar",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-09-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2028-03-10",
+        "unrolledDue": "2028-03-10",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-09-10",
+            "to": "2025-09-11",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-09-10",
+            "to": "2028-03-10",
+            "cite": "Articles 22(1) and 39(1)(a) PCT; Rule 80.2 PCT"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 80.5 PCT",
+            "text": "The day given is the last day of the 30 months, with no extension for a closed day. When a designated or elected Office is not open on that day, the period ends on its next open day. The library does not know the Office and does not move the day."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(3) PCT; Article 39(1)(b) PCT; Rule 159(1) EPC; Art. III § 4 Abs. 2 IntPatÜbkG",
+            "text": "A national law can fix a later time limit. The EPO (Rule 159(1) EPC) and the DPMA (Art. III § 4 Abs. 2 IntPatÜbkG) give 31 months."
+          },
+          {
+            "kind": "info",
+            "cite": "Article 22(1) PCT, Editor's Note; Article 39(1)(a) PCT; WIPO, Reservations, Declarations, Notifications and Incompatibilities",
+            "text": "The time limit of 20 months that was in force until 31 March 2002 still applies for a designated Office that has not withdrawn its notification of incompatibility, unless the applicant elected that State before the end of the 19th month. On 3 September 2026 the list of WIPO named Luxembourg and the United Republic of Tanzania. For the national Office of such a State the day given here is too late."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "a priority date before 1 April 2002 is refused",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2002-03-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}
