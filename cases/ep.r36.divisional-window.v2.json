@@ -1,0 +1,146 @@
+{
+  "rule": "ep.r36.divisional-window",
+  "version": 2,
+  "cases": [
+    {
+      "name": "the last day is the day before the mention of grant",
+      "input": {
+        "event": "EPO:GRANT",
+        "documentDate": "2026-03-04",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-03",
+        "unrolledDue": "2026-03-03",
+        "trace": [
+          {
+            "op": "day-before",
+            "from": "2026-03-04",
+            "to": "2026-03-03",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1: the application is pending up to, but not on, the date of the mention of the grant"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1",
+            "text": "The document date is the date on which the European Patent Bulletin mentions the grant. A divisional application filed on that date or later is not valid. Rule 134 EPC does not move the day, and further processing and re-establishment of rights are not available. The pendency ends earlier when the application is refused, withdrawn or deemed to be withdrawn, and a divisional application cannot be filed while the proceedings are stayed under Rule 14(1) EPC."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the day before the mention is Epiphany, a closed day in Munich: Rule 134 does not move it",
+      "input": {
+        "event": "EPO:GRANT",
+        "documentDate": "2026-01-07",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-01-06",
+        "unrolledDue": "2026-01-06",
+        "trace": [
+          {
+            "op": "day-before",
+            "from": "2026-01-07",
+            "to": "2026-01-06",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1: the application is pending up to, but not on, the date of the mention of the grant"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1",
+            "text": "The document date is the date on which the European Patent Bulletin mentions the grant. A divisional application filed on that date or later is not valid. Rule 134 EPC does not move the day, and further processing and re-establishment of rights are not available. The pendency ends earlier when the application is refused, withdrawn or deemed to be withdrawn, and a divisional application cannot be filed while the proceedings are stayed under Rule 14(1) EPC."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "a mention on 1 January gives 31 December of the year before",
+      "input": {
+        "event": "EPO:GRANT",
+        "documentDate": "2025-01-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2024-12-31",
+        "unrolledDue": "2024-12-31",
+        "trace": [
+          {
+            "op": "day-before",
+            "from": "2025-01-01",
+            "to": "2024-12-31",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1: the application is pending up to, but not on, the date of the mention of the grant"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1",
+            "text": "The document date is the date on which the European Patent Bulletin mentions the grant. A divisional application filed on that date or later is not valid. Rule 134 EPC does not move the day, and further processing and re-establishment of rights are not available. The pendency ends earlier when the application is refused, withdrawn or deemed to be withdrawn, and a divisional application cannot be filed while the proceedings are stayed under Rule 14(1) EPC."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "a mention on 2 April 2014 gives 1 April 2014, the first day of the current Rule 36(1) EPC",
+      "input": {
+        "event": "EPO:GRANT",
+        "documentDate": "2014-04-02",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2014-04-01",
+        "unrolledDue": "2014-04-01",
+        "trace": [
+          {
+            "op": "day-before",
+            "from": "2014-04-02",
+            "to": "2014-04-01",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1: the application is pending up to, but not on, the date of the mention of the grant"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 36(1) EPC; Guidelines A-IV, 1.1.1",
+            "text": "The document date is the date on which the European Patent Bulletin mentions the grant. A divisional application filed on that date or later is not valid. Rule 134 EPC does not move the day, and further processing and re-establishment of rights are not available. The pendency ends earlier when the application is refused, withdrawn or deemed to be withdrawn, and a divisional application cannot be filed while the proceedings are stayed under Rule 14(1) EPC."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "a mention on 1 April 2014 is refused: the day before it is under the old Rule 36(1) EPC",
+      "input": {
+        "event": "EPO:GRANT",
+        "documentDate": "2014-04-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    },
+    {
+      "name": "the event of version 1 (the Rule 71(3) communication) is not a trigger",
+      "input": {
+        "event": "EPO:R71(3)",
+        "documentDate": "2026-03-04",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "unknown-event"
+      }
+    }
+  ]
+}

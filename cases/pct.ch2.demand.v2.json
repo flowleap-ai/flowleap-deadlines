@@ -1,0 +1,223 @@
+{
+  "rule": "pct.ch2.demand",
+  "version": 2,
+  "cases": [
+    {
+      "name": "the 22 months from the priority date end later",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2025-11-10",
+        "receivedAt": null,
+        "secondaryDate": "2024-09-15"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-15",
+        "unrolledDue": "2026-07-15",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-11-10",
+            "to": "2025-11-11",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-11-10",
+            "to": "2026-02-10",
+            "cite": "Rule 54bis.1(a)(i) PCT (3 months from the transmittal of the international search report, or of the declaration of Article 17(2)(a), and of the written opinion); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-09-15",
+            "to": "2026-07-15",
+            "cite": "Rule 54bis.1(a)(ii) PCT (22 months from the priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2026-02-10",
+            "to": "2026-07-15",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Article 31(6)(a) PCT; Rule 80.5 PCT; Rule 54bis.1(b) PCT",
+            "text": "The day given has no extension for a closed day. When the competent International Preliminary Examining Authority is not open on that day, the period ends on its next open day. The library does not know the Authority and does not move the day. A demand made after the period is considered as if it had not been submitted."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "2 August 2027 is a closed day of the International Bureau only: the day does not move",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2027-02-10",
+        "receivedAt": null,
+        "secondaryDate": "2025-10-02"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-08-02",
+        "unrolledDue": "2027-08-02",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2027-02-10",
+            "to": "2027-02-11",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2027-02-10",
+            "to": "2027-05-10",
+            "cite": "Rule 54bis.1(a)(i) PCT (3 months from the transmittal of the international search report, or of the declaration of Article 17(2)(a), and of the written opinion); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-10-02",
+            "to": "2027-08-02",
+            "cite": "Rule 54bis.1(a)(ii) PCT (22 months from the priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2027-05-10",
+            "to": "2027-08-02",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Article 31(6)(a) PCT; Rule 80.5 PCT; Rule 54bis.1(b) PCT",
+            "text": "The day given has no extension for a closed day. When the competent International Preliminary Examining Authority is not open on that day, the period ends on its next open day. The library does not know the Authority and does not move the day. A demand made after the period is considered as if it had not been submitted."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the 3 months from the search report end later",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2026-06-01",
+        "receivedAt": null,
+        "secondaryDate": "2024-07-01"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-09-01",
+        "unrolledDue": "2026-09-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-06-01",
+            "to": "2026-06-02",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-06-01",
+            "to": "2026-09-01",
+            "cite": "Rule 54bis.1(a)(i) PCT (3 months from the transmittal of the international search report, or of the declaration of Article 17(2)(a), and of the written opinion); Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-07-01",
+            "to": "2026-05-01",
+            "cite": "Rule 54bis.1(a)(ii) PCT (22 months from the priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2026-05-01",
+            "to": "2026-09-01",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Article 31(6)(a) PCT; Rule 80.5 PCT; Rule 54bis.1(b) PCT",
+            "text": "The day given has no extension for a closed day. When the competent International Preliminary Examining Authority is not open on that day, the period ends on its next open day. The library does not know the Authority and does not move the day. A demand made after the period is considered as if it had not been submitted."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "search report of 30 November: the 3 months end on Saturday 28 February 2026, and the day does not move",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2025-11-30",
+        "receivedAt": null,
+        "secondaryDate": "2024-01-15"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-02-28",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-11-30",
+            "to": "2025-12-01",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "month-end",
+            "from": "2025-11-30",
+            "to": "2026-02-28",
+            "cite": "Rule 54bis.1(a)(i) PCT (3 months from the transmittal of the international search report, or of the declaration of Article 17(2)(a), and of the written opinion); Rule 80.2 PCT, last day of the month"
+          },
+          {
+            "op": "add-period",
+            "from": "2024-01-15",
+            "to": "2025-11-15",
+            "cite": "Rule 54bis.1(a)(ii) PCT (22 months from the priority date); Rule 80.2 PCT"
+          },
+          {
+            "op": "later-of",
+            "from": "2025-11-15",
+            "to": "2026-02-28",
+            "cite": "Article 31 PCT; Rule 54bis.1(a) PCT: whichever expires later"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Article 31(6)(a) PCT; Rule 80.5 PCT; Rule 54bis.1(b) PCT",
+            "text": "The day given has no extension for a closed day. When the competent International Preliminary Examining Authority is not open on that day, the period ends on its next open day. The library does not know the Authority and does not move the day. A demand made after the period is considered as if it had not been submitted."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "no priority date is refused",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2025-11-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "a search report before 1 January 2004 is refused",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2003-12-31",
+        "receivedAt": null,
+        "secondaryDate": "2002-06-01"
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}

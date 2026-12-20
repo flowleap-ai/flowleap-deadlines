@@ -1,10 +1,12 @@
-import type { Calendars, Computation, EventCode, LocalDate, Rule, SetPeriod, TriggerInput } from './types.ts';
+import type { Calendars, Computation, EventCode, LocalDate, Rule, RuleRef, SetPeriod, TriggerInput } from './types.ts';
 export type Due = Omit<Extract<Computation, {
     ok: true;
 }>, 'ok' | 'unrolledDue'> & {
     readonly unrolledDue?: LocalDate;
 };
-type Definition = Omit<Rule, 'compute' | 'setPeriod'>;
+type Definition = Omit<Rule, 'compute' | 'setPeriod' | 'replacedBy'> & {
+    readonly replacedBy?: RuleRef;
+};
 /**
  * `due` computes the due date of a trigger that the rule accepts, and may throw `CalendarMissing`. A
  * rule whose period the law fixes gives no `setPeriod`. A rule whose period the office sets in the

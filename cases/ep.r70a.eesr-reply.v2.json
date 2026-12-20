@@ -1,0 +1,262 @@
+{
+  "rule": "ep.r70a.eesr-reply",
+  "version": 2,
+  "cases": [
+    {
+      "name": "six months from the Bulletin mention of the search report, no delivery step",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2026-01-14",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-14",
+        "unrolledDue": "2026-07-14",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-01-14",
+            "to": "2026-01-15",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-01-14",
+            "to": "2026-07-14",
+            "cite": "Rule 70a EPC; Rule 70 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-14",
+            "to": "2026-07-14",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70a(1) EPC; Rule 70a(2) EPC; Guidelines C-II, 3.3; Guidelines A-XIV, 5.2",
+            "text": "For a European application that is not a Euro-PCT application, the period of Rule 70a(1) EPC is the period of Rule 70(1) EPC: six months from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB). The communication under Rule 69(1) and Rule 70a(1) EPC comes later and does not start the period. Only for a Euro-PCT application with a supplementary European search do the six months count from the notification of the communication under Rules 70(2) and 70a(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "Bulletin mention on 24 June 2026: the six months end in the EPO closure and move to Monday 4 January 2027",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2026-06-24",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2027-01-04",
+        "unrolledDue": "2026-12-24",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-06-24",
+            "to": "2026-06-25",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-06-24",
+            "to": "2026-12-24",
+            "cite": "Rule 70a EPC; Rule 70 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-12-24",
+            "to": "2027-01-04",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40; OJ EPO 2026, A30"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70a(1) EPC; Rule 70a(2) EPC; Guidelines C-II, 3.3; Guidelines A-XIV, 5.2",
+            "text": "For a European application that is not a Euro-PCT application, the period of Rule 70a(1) EPC is the period of Rule 70(1) EPC: six months from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB). The communication under Rule 69(1) and Rule 70a(1) EPC comes later and does not start the period. Only for a Euro-PCT application with a supplementary European search do the six months count from the notification of the communication under Rules 70(2) and 70a(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "a receipt date changes nothing for the Bulletin mention: it is not a notification",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2026-01-14",
+        "receivedAt": "2026-02-10"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-14",
+        "unrolledDue": "2026-07-14",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2026-01-14",
+            "to": "2026-01-15",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-01-14",
+            "to": "2026-07-14",
+            "cite": "Rule 70a EPC; Rule 70 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-14",
+            "to": "2026-07-14",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70a(1) EPC; Rule 70a(2) EPC; Guidelines C-II, 3.3; Guidelines A-XIV, 5.2",
+            "text": "For a European application that is not a Euro-PCT application, the period of Rule 70a(1) EPC is the period of Rule 70(1) EPC: six months from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB). The communication under Rule 69(1) and Rule 70a(1) EPC comes later and does not start the period. Only for a Euro-PCT application with a supplementary European search do the six months count from the notification of the communication under Rules 70(2) and 70a(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "Euro-PCT with a supplementary search: six months from the notification of the communication",
+      "input": {
+        "event": "EPO:R70(2)-EURO-PCT",
+        "documentDate": "2026-01-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-15",
+        "unrolledDue": "2026-07-15",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-01-15",
+            "to": "2026-01-15",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-01-15",
+            "to": "2026-01-16",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-01-15",
+            "to": "2026-07-15",
+            "cite": "Rule 70a EPC; Rule 70 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-07-15",
+            "to": "2026-07-15",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 70a(1) EPC; Rule 70a(2) EPC; Guidelines C-II, 3.3; Guidelines A-XIV, 5.2",
+            "text": "For a European application that is not a Euro-PCT application, the period of Rule 70a(1) EPC is the period of Rule 70(1) EPC: six months from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB). The communication under Rule 69(1) and Rule 70a(1) EPC comes later and does not start the period. Only for a Euro-PCT application with a supplementary European search do the six months count from the notification of the communication under Rules 70(2) and 70a(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "Euro-PCT: receipt 10 days after the document date gives a late-receipt note of 3 days",
+      "input": {
+        "event": "EPO:R70(2)-EURO-PCT",
+        "documentDate": "2026-03-02",
+        "receivedAt": "2026-03-12"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-09-02",
+        "unrolledDue": "2026-09-02",
+        "trace": [
+          {
+            "op": "delivery",
+            "from": "2026-03-02",
+            "to": "2026-03-02",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29"
+          },
+          {
+            "op": "start",
+            "from": "2026-03-02",
+            "to": "2026-03-03",
+            "cite": "Rule 131(2) EPC"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-03-02",
+            "to": "2026-09-02",
+            "cite": "Rule 70a EPC; Rule 70 EPC; Rule 131(4) EPC"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-09-02",
+            "to": "2026-09-02",
+            "cite": "Rule 134(1) EPC; OJ EPO 2025, A40"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "late-receipt",
+            "cite": "Rule 126(2) EPC; Rule 127(2) EPC",
+            "text": "The document reached the addressee on 2026-03-12, 10 days after the date it bears. If the EPO establishes this, the period ends 3 days after 2026-09-02, on 2026-09-05, and Rule 134(1) EPC then applies to that day. The due date does not include this extension."
+          },
+          {
+            "kind": "info",
+            "cite": "Rule 70a(1) EPC; Rule 70a(2) EPC; Guidelines C-II, 3.3; Guidelines A-XIV, 5.2",
+            "text": "For a European application that is not a Euro-PCT application, the period of Rule 70a(1) EPC is the period of Rule 70(1) EPC: six months from the mention of the publication of the European search report in the European Patent Bulletin (event EPO:ESR-PUB). The communication under Rule 69(1) and Rule 70a(1) EPC comes later and does not start the period. Only for a Euro-PCT application with a supplementary European search do the six months count from the notification of the communication under Rules 70(2) and 70a(2) EPC (event EPO:R70(2)-EURO-PCT). Do not use the event EPO:ESR-PUB for a Euro-PCT application."
+          }
+        ],
+        "remedies": [
+          "ep.r135.further-processing"
+        ]
+      }
+    },
+    {
+      "name": "the event of version 1 (the communication under Rule 70a) is not a trigger",
+      "input": {
+        "event": "EPO:R70a",
+        "documentDate": "2026-01-15",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "unknown-event"
+      }
+    },
+    {
+      "name": "a date before 1 November 2023 is refused",
+      "input": {
+        "event": "EPO:ESR-PUB",
+        "documentDate": "2023-10-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}

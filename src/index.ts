@@ -10,11 +10,14 @@ import { wipoIb2025 } from './calendars/wipo-ib-2025.ts';
 import { wipoIb2026 } from './calendars/wipo-ib-2026.ts';
 import { wipoIb2027 } from './calendars/wipo-ib-2027.ts';
 import { dpmaProsecutionRules } from './rules/dpma-prosecution.v1.ts';
+import { dpmaProsecutionRulesV2 } from './rules/dpma-prosecution.v2.ts';
 import { epA94_3ExaminationCommunicationV1 } from './rules/ep-a94-3-examination-communication.v1.ts';
 import { epR71_3GrantCommunicationV1 } from './rules/ep-r71-3-grant-communication.v1.ts';
 import { epRenewalApplicationV1 } from './rules/ep-renewal-application.v1.ts';
 import { epoProsecutionRules } from './rules/epo-prosecution.v1.ts';
+import { epoProsecutionRulesV2 } from './rules/epo-prosecution.v2.ts';
 import { pctProsecutionRules } from './rules/pct-prosecution.v1.ts';
+import { pctProsecutionRulesV2 } from './rules/pct-prosecution.v2.ts';
 import { upRenewalV1 } from './rules/up-renewal.v1.ts';
 import { usMaintenanceV1 } from './rules/us-maintenance.v1.ts';
 import { nationalRules } from './schedule.ts';
@@ -63,9 +66,13 @@ export const rules: readonly Rule[] = [
   ...epoProsecutionRules,
   ...dpmaProsecutionRules,
   ...pctProsecutionRules,
+  ...epoProsecutionRulesV2,
+  ...dpmaProsecutionRulesV2,
+  ...pctProsecutionRulesV2,
 ];
 
 export { dpmaProsecutionRules, epoProsecutionRules, pctProsecutionRules };
+export { dpmaProsecutionRulesV2, epoProsecutionRulesV2, pctProsecutionRulesV2 };
 
 /**
  * Overdue statutory remedy rule IDs indexed by prosecution rule ID.
@@ -132,7 +139,11 @@ export const allCalendars: Calendars = calendars([
   wipoIb2027,
 ]);
 
-/** The rule versions that `event` triggers. An empty list means that no rule knows the event. */
+/**
+ * The current rule versions that `event` triggers. An empty list means that no rule knows the event.
+ * A version that a later version replaced (`replacedBy`) is not in the list; `ruleById` with its
+ * version number still gives it.
+ */
 export function rulesFor(event: EventCode): readonly Rule[] {
-  return rules.filter((rule) => rule.trigger.includes(event));
+  return rules.filter((rule) => rule.replacedBy === null && rule.trigger.includes(event));
 }

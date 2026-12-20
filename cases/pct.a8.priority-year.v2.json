@@ -1,0 +1,170 @@
+{
+  "rule": "pct.a8.priority-year",
+  "version": 2,
+  "cases": [
+    {
+      "name": "twelve months from the filing date of the earlier application",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-03-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-12",
+        "unrolledDue": "2026-03-12",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-03-12",
+            "to": "2025-03-13",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-03-12",
+            "to": "2026-03-12",
+            "cite": "Article 4C(1) Paris Convention; Rule 2.4(a) PCT; Rule 80.2 PCT"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 2.4(b) PCT; Rule 80.5 PCT; Article 4C(3) Paris Convention",
+            "text": "The day given is the last day of the twelve months, with no extension for a closed day. When the receiving Office is not open on that day, the period ends on its next open day. The library does not know the receiving Office and does not move the day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "31 July 2026 is a closed day of the International Bureau only: the day does not move",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-07-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-07-31",
+        "unrolledDue": "2026-07-31",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-07-31",
+            "to": "2025-08-01",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-07-31",
+            "to": "2026-07-31",
+            "cite": "Article 4C(1) Paris Convention; Rule 2.4(a) PCT; Rule 80.2 PCT"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 2.4(b) PCT; Rule 80.5 PCT; Article 4C(3) Paris Convention",
+            "text": "The day given is the last day of the twelve months, with no extension for a closed day. When the receiving Office is not open on that day, the period ends on its next open day. The library does not know the receiving Office and does not move the day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "29 February: February 2025 has no 29th day, so the period ends on 28 February",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2024-02-29",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-02-28",
+        "unrolledDue": "2025-02-28",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2024-02-29",
+            "to": "2024-03-01",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "month-end",
+            "from": "2024-02-29",
+            "to": "2025-02-28",
+            "cite": "Article 4C(1) Paris Convention; Rule 2.4(a) PCT; Rule 80.2 PCT, last day of the month"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 2.4(b) PCT; Rule 80.5 PCT; Article 4C(3) Paris Convention",
+            "text": "The day given is the last day of the twelve months, with no extension for a closed day. When the receiving Office is not open on that day, the period ends on its next open day. The library does not know the receiving Office and does not move the day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the twelve months end on Saturday 1 August 2026: the day does not move",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "2025-08-01",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-08-01",
+        "unrolledDue": "2026-08-01",
+        "trace": [
+          {
+            "op": "start",
+            "from": "2025-08-01",
+            "to": "2025-08-02",
+            "cite": "Rule 80.2 PCT"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-08-01",
+            "to": "2026-08-01",
+            "cite": "Article 4C(1) Paris Convention; Rule 2.4(a) PCT; Rule 80.2 PCT"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "info",
+            "cite": "Rule 2.4(b) PCT; Rule 80.5 PCT; Article 4C(3) Paris Convention",
+            "text": "The day given is the last day of the twelve months, with no extension for a closed day. When the receiving Office is not open on that day, the period ends on its next open day. The library does not know the receiving Office and does not move the day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "a date before 1 January 2000 is refused",
+      "input": {
+        "event": "PCT:PRIORITY",
+        "documentDate": "1999-12-31",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    },
+    {
+      "name": "the search report is not a trigger",
+      "input": {
+        "event": "PCT:ISR",
+        "documentDate": "2025-03-12",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "unknown-event"
+      }
+    }
+  ]
+}

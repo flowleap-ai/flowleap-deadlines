@@ -115,6 +115,18 @@ const MUTATIONS = [
   ["src/rules/up-renewal.v1.ts", "if (earliest < floor) {", "if (false) {", "UP Guidelines 3.9: payment before the request"],
   ["src/rules/up-renewal.v1.ts", "const floor = requested ?? notified;", "const floor = notified;", "UP: the request date ignored"],
   ["src/rules/ep-renewal-gb.v1.ts", "const caseB = anniversary(filingDate, yearOfMention);", "const caseB = anniversary(filingDate, onAnniversary ? yearOfMention + 1 : yearOfMention);", "GB: a mention on an anniversary skips a year"],
+  // Version 2 of the seven rules that docs/verification/2026-12-19-f58-prosecution-pack-v1.md names.
+  ['src/rules/epo-prosecution.v2.ts', "delivery: [EURO_PCT_COMMUNICATION],\n  provisionalOnMissingCalendar: true,\n  periodCite: 'Rule 70(2) EPC',", "delivery: true,\n  provisionalOnMissingCalendar: true,\n  periodCite: 'Rule 70(2) EPC',", 'R.70(2) v2: the Bulletin mention is a notification'],
+  ['src/rules/epo-prosecution.v2.ts', "delivery: [EURO_PCT_COMMUNICATION],\n  provisionalOnMissingCalendar: true,\n  periodCite: 'Rule 70a EPC; Rule 70 EPC',", "delivery: false,\n  provisionalOnMissingCalendar: true,\n  periodCite: 'Rule 70a EPC; Rule 70 EPC',", 'R.70a v2: the Euro-PCT communication is not a notification'],
+  ['src/rules/epo-prosecution.v2.ts', 'const last = addDays(documentDate, -1);', 'const last = documentDate;', 'R.36 v2: the day of the mention of grant'],
+  ['src/rules/pct-prosecution.v2.ts', "months: 12,\n  closure: 'none',", 'months: 12,', 'PCT priority v2: moved on the calendar of the International Bureau'],
+  ['src/rules/pct-prosecution.v2.ts', "months: 30,\n  closure: 'none',", 'months: 30,', 'PCT national phase v2: moved on the calendar of the International Bureau'],
+  ['src/rules/pct-prosecution.v2.ts', "reviewedBy: null,\n  closure: 'none',\n  startCite: START_CITE,\n  periodCite: 'Article 31 PCT", "reviewedBy: null,\n  startCite: START_CITE,\n  periodCite: 'Article 31 PCT", 'PCT demand v2: moved on the calendar of the International Bureau'],
+  ['src/rules/pct-prosecution.v2.ts', 'months: 30,', 'months: 31,', 'PCT national phase v2: wrong period'],
+  ['src/rules/dpma-prosecution.v2.ts', 'years: 10,', 'years: 11,', 'GebrMG v2: wrong limit'],
+  ['src/rules/factories.ts', 'const limited = end < roll.to;', 'const limited = false;', 'GebrMG v2: the limit ignored'],
+  ['src/rules/factories.ts', 'const limited = end < roll.to;', 'const limited = end <= roll.to;', 'GebrMG v2: a note when the two days are the same'],
+  ['src/index.ts', 'rule.replacedBy === null && ', '', 'rulesFor gives a replaced version'],
 ];
 
 const survivors = [];

@@ -61,7 +61,6 @@ test('parseEventCode refuses a code without an office', () => {
 test('rulesFor gives the rule versions that an event triggers, and none for an unknown event', () => {
   assert.deepEqual(rulesFor(parseEventCode('EPO:R71(3)')).map((rule) => `${rule.id} v${rule.version}`), [
     'ep.r71-3.grant-communication v1',
-    'ep.r36.divisional-window v1',
   ]);
   assert.deepEqual(rulesFor(parseEventCode('EPO:A94(3)')).map((rule) => `${rule.id} v${rule.version}`), [
     'ep.a94-3.examination-communication v1',
@@ -76,13 +75,13 @@ test('rulesFor gives the rule versions that an event triggers, and none for an u
   ]);
   assert.deepEqual(rulesFor(parseEventCode('PCT:ISR')).map((rule) => `${rule.id} v${rule.version}`), [
     'pct.a19.amendments v1',
-    'pct.ch2.demand v1',
+    'pct.ch2.demand v2',
   ]);
   assert.deepEqual(rulesFor(parseEventCode('EPO:R161(1)')), []);
 });
 
 test('a rule tells whether the office sets its period and in which range', () => {
-  assert.equal(rules.length, 25);
+  assert.equal(rules.length, 32);
   assert.deepEqual(
     rules.filter((rule) => rule.setPeriod !== null).map((rule) => [rule.id, rule.setPeriod]),
     [
@@ -90,7 +89,7 @@ test('a rule tells whether the office sets its period and in which range', () =>
       ['dpma.patg-45.office-action', { minMonths: 2, maxMonths: 8, cite: '§ 45 PatG' }],
     ],
   );
-  assert.equal(rules.filter((rule) => rule.setPeriod === null).length, 23);
+  assert.equal(rules.filter((rule) => rule.setPeriod === null).length, 30);
 });
 
 test('a rule whose period the law fixes ignores periodMonths, as before the field existed', () => {

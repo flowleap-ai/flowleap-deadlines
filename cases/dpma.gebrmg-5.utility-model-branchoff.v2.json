@@ -1,0 +1,399 @@
+{
+  "rule": "dpma.gebrmg-5.utility-model-branchoff",
+  "version": 2,
+  "cases": [
+    {
+      "name": "two months after the end of February 2026; the ten years end later",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null,
+        "secondaryDate": "2020-05-04"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-04-30",
+        "unrolledDue": "2026-04-30",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2026-02-10",
+            "to": "2026-02-28",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-28",
+            "to": "2026-03-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-28",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-30",
+            "to": "2026-04-30",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          },
+          {
+            "op": "add-period",
+            "from": "2020-05-04",
+            "to": "2030-05-04",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB"
+          },
+          {
+            "op": "earlier-of",
+            "from": "2030-05-04",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: the earlier day"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the ten years from the filing date end first, on 16 March 2026",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null,
+        "secondaryDate": "2016-03-16"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-03-16",
+        "unrolledDue": "2026-03-16",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2026-02-10",
+            "to": "2026-02-28",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-28",
+            "to": "2026-03-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-28",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-30",
+            "to": "2026-04-30",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          },
+          {
+            "op": "add-period",
+            "from": "2016-03-16",
+            "to": "2026-03-16",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB"
+          },
+          {
+            "op": "earlier-of",
+            "from": "2026-04-30",
+            "to": "2026-03-16",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: the earlier day"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "open-question",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB",
+            "text": "The limit of 10 years from the filing date of the patent application ends on 2026-03-16, before the end of the period (2026-04-30). It is not settled if a closed day moves this limit (§ 193 BGB); the library does not move it. The day given is the earlier day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the two months end on Sunday 31 August 2025 and move to Monday; the ten years end later",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2025-06-15",
+        "receivedAt": null,
+        "secondaryDate": "2019-01-10"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-09-01",
+        "unrolledDue": "2025-08-31",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2025-06-15",
+            "to": "2025-06-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2025-06-30",
+            "to": "2025-07-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-06-30",
+            "to": "2025-08-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-08-31",
+            "to": "2025-09-01",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          },
+          {
+            "op": "add-period",
+            "from": "2019-01-10",
+            "to": "2029-01-10",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB"
+          },
+          {
+            "op": "earlier-of",
+            "from": "2029-01-10",
+            "to": "2025-09-01",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: the earlier day"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the ten years end on Sunday 31 August 2025, before the moved day: the limit does not move",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2025-06-15",
+        "receivedAt": null,
+        "secondaryDate": "2015-08-31"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2025-08-31",
+        "unrolledDue": "2025-08-31",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2025-06-15",
+            "to": "2025-06-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2025-06-30",
+            "to": "2025-07-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2025-06-30",
+            "to": "2025-08-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2025-08-31",
+            "to": "2025-09-01",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          },
+          {
+            "op": "add-period",
+            "from": "2015-08-31",
+            "to": "2025-08-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB"
+          },
+          {
+            "op": "earlier-of",
+            "from": "2025-09-01",
+            "to": "2025-08-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: the earlier day"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "open-question",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB",
+            "text": "The limit of 10 years from the filing date of the patent application ends on 2025-08-31, before the end of the period (2025-09-01). It is not settled if a closed day moves this limit (§ 193 BGB); the library does not move it. The day given is the earlier day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "the ten years end on the same day as the two months: no note",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null,
+        "secondaryDate": "2016-04-30"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-04-30",
+        "unrolledDue": "2026-04-30",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2026-02-10",
+            "to": "2026-02-28",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2026-02-28",
+            "to": "2026-03-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-02-28",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-04-30",
+            "to": "2026-04-30",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          },
+          {
+            "op": "add-period",
+            "from": "2016-04-30",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB"
+          },
+          {
+            "op": "earlier-of",
+            "from": "2026-04-30",
+            "to": "2026-04-30",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: the earlier day"
+          }
+        ],
+        "notes": [],
+        "remedies": []
+      }
+    },
+    {
+      "name": "filing on 29 February 2016: the ten years end on 28 February 2026",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-01-20",
+        "receivedAt": null,
+        "secondaryDate": "2016-02-29"
+      },
+      "expect": {
+        "ok": true,
+        "due": "2026-02-28",
+        "unrolledDue": "2026-02-28",
+        "trace": [
+          {
+            "op": "month-end",
+            "from": "2026-01-20",
+            "to": "2026-01-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG, end of the month"
+          },
+          {
+            "op": "start",
+            "from": "2026-01-31",
+            "to": "2026-02-01",
+            "cite": "§ 187 Abs. 2 Satz 1 BGB"
+          },
+          {
+            "op": "add-period",
+            "from": "2026-01-31",
+            "to": "2026-03-31",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG; § 188 Abs. 2 Alt. 2 BGB"
+          },
+          {
+            "op": "closure-roll",
+            "from": "2026-03-31",
+            "to": "2026-03-31",
+            "cite": "§ 193 BGB; § 222 Abs. 2 ZPO; Art. 1 BayFTG (DPMA Munich)"
+          },
+          {
+            "op": "month-end",
+            "from": "2016-02-29",
+            "to": "2026-02-28",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB; § 188 Abs. 3 BGB"
+          },
+          {
+            "op": "earlier-of",
+            "from": "2026-03-31",
+            "to": "2026-02-28",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: the earlier day"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "open-question",
+            "cite": "§ 5 Abs. 1 Satz 3 GebrMG: ten years from the filing date of the patent application; § 187 Abs. 1 BGB; § 188 Abs. 2 Alt. 1 BGB",
+            "text": "The limit of 10 years from the filing date of the patent application ends on 2026-02-28, before the end of the period (2026-03-31). It is not settled if a closed day moves this limit (§ 193 BGB); the library does not move it. The day given is the earlier day."
+          }
+        ],
+        "remedies": []
+      }
+    },
+    {
+      "name": "no filing date of the patent application is refused",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "a filing date that is null is refused",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null,
+        "secondaryDate": null
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "a filing date after the trigger date is refused",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "2026-02-10",
+        "receivedAt": null,
+        "secondaryDate": "2026-03-01"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid-input"
+      }
+    },
+    {
+      "name": "a date before 1 January 2000 is refused",
+      "input": {
+        "event": "DPMA:BRANCHOFF-TRIGGER",
+        "documentDate": "1999-12-31",
+        "receivedAt": null,
+        "secondaryDate": "1995-01-01"
+      },
+      "expect": {
+        "ok": false,
+        "error": "rule-not-effective"
+      }
+    }
+  ]
+}

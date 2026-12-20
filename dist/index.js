@@ -10,11 +10,14 @@ import { wipoIb2025 } from './calendars/wipo-ib-2025.js';
 import { wipoIb2026 } from './calendars/wipo-ib-2026.js';
 import { wipoIb2027 } from './calendars/wipo-ib-2027.js';
 import { dpmaProsecutionRules } from './rules/dpma-prosecution.v1.js';
+import { dpmaProsecutionRulesV2 } from './rules/dpma-prosecution.v2.js';
 import { epA94_3ExaminationCommunicationV1 } from './rules/ep-a94-3-examination-communication.v1.js';
 import { epR71_3GrantCommunicationV1 } from './rules/ep-r71-3-grant-communication.v1.js';
 import { epRenewalApplicationV1 } from './rules/ep-renewal-application.v1.js';
 import { epoProsecutionRules } from './rules/epo-prosecution.v1.js';
+import { epoProsecutionRulesV2 } from './rules/epo-prosecution.v2.js';
 import { pctProsecutionRules } from './rules/pct-prosecution.v1.js';
+import { pctProsecutionRulesV2 } from './rules/pct-prosecution.v2.js';
 import { upRenewalV1 } from './rules/up-renewal.v1.js';
 import { usMaintenanceV1 } from './rules/us-maintenance.v1.js';
 import { nationalRules } from './schedule.js';
@@ -30,8 +33,12 @@ export const rules = [
     ...epoProsecutionRules,
     ...dpmaProsecutionRules,
     ...pctProsecutionRules,
+    ...epoProsecutionRulesV2,
+    ...dpmaProsecutionRulesV2,
+    ...pctProsecutionRulesV2,
 ];
 export { dpmaProsecutionRules, epoProsecutionRules, pctProsecutionRules };
+export { dpmaProsecutionRulesV2, epoProsecutionRulesV2, pctProsecutionRulesV2 };
 /**
  * Overdue statutory remedy rule IDs indexed by prosecution rule ID.
  * Includes the original v1 EPO rules whose immutable v1 computation output remains unchanged, as well
@@ -90,7 +97,11 @@ export const allCalendars = calendars([
     wipoIb2026,
     wipoIb2027,
 ]);
-/** The rule versions that `event` triggers. An empty list means that no rule knows the event. */
+/**
+ * The current rule versions that `event` triggers. An empty list means that no rule knows the event.
+ * A version that a later version replaced (`replacedBy`) is not in the list; `ruleById` with its
+ * version number still gives it.
+ */
 export function rulesFor(event) {
-    return rules.filter((rule) => rule.trigger.includes(event));
+    return rules.filter((rule) => rule.replacedBy === null && rule.trigger.includes(event));
 }

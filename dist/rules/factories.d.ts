@@ -1,4 +1,4 @@
-import type { Calendars, Computation, EventCode, LocalDate, Note, Rule, RuleId, SetPeriod, Source, TriggerInput } from '../types.ts';
+import type { Calendars, Computation, EventCode, LocalDate, Note, Rule, RuleId, RuleRef, SetPeriod, Source, TriggerInput } from '../types.ts';
 type BaseSpec = {
     readonly id: RuleId;
     readonly version: number;
@@ -22,6 +22,8 @@ type BaseSpec = {
      * periods (`setPeriod`) and `false` for fixed statutory periods (e.g. R.71(3), Art. 87, Art. 99).
      */
     readonly extendable?: boolean;
+    /** The version that replaces this one because its reading of the law was wrong. */
+    readonly replacedBy?: RuleRef;
 };
 type FixedOrSetPeriod = {
     readonly months: number;
@@ -33,9 +35,10 @@ type FixedOrSetPeriod = {
 export type EpoPeriodRuleSpec = BaseSpec & FixedOrSetPeriod & {
     /**
      * Whether Rule 126(2)/127(2) EPC notification delivery and the >7-day late-receipt safeguard
-     * note apply. Defaults to `true`. Set `false` for publication- or priority-anchored periods.
+     * note apply. Defaults to `true`. Set `false` for publication- or priority-anchored periods. A
+     * list names the trigger events that are notifications, for a rule with events of the two kinds.
      */
-    readonly delivery?: boolean;
+    readonly delivery?: boolean | readonly EventCode[];
 };
 type DpmaPeriodSpec = {
     readonly months: number;
@@ -56,6 +59,16 @@ export type DpmaPeriodRuleSpec = BaseSpec & DpmaPeriodSpec & {
      * the last day of the target month (e.g. § 5 Abs. 1 Satz 3 GebrMG). Defaults to `false`.
      */
     readonly endOfMonth?: boolean;
+    /**
+     * A limit in years from `secondaryDate` (`from` names that date): the period ends on the earlier
+     * of its own end and the end of the limit. The trigger is refused without `secondaryDate`. The
+     * limit is not moved past a closed day, because it is not settled if § 193 BGB moves it.
+     */
+    readonly limit?: {
+        readonly years: number;
+        readonly cite: string;
+        readonly from: string;
+    };
 };
 export type PctLaterOf = {
     /** Months added to `documentDate` (primary anchor, e.g. ISR transmittal date). */
@@ -71,7 +84,16 @@ export type PctPeriodRuleSpec = BaseSpec & ({
 } | {
     readonly months?: undefined;
     readonly laterOf: PctLaterOf;
-});
+}) & {
+    /**
+     * `'none'`: the day is not moved past a closed day. Use it when the document does not go to the
+     * International Bureau: Rule 80.5 PCT then reads the closed days of an office that the library
+     * does not know. Without it, the day moves on the calendar of the International Bureau.
+     */
+    readonly closure?: 'none';
+    /** The citation of the `start` step, when it is not the one of version 1. */
+    readonly startCite?: string;
+};
 /**
  * Recomputes a prosecution rule with `addMonths` added to its base statutory or stated period
  * BEFORE rolling over weekends and office closing days. This guarantees, for example, that

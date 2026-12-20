@@ -11,6 +11,7 @@ import type {
   OfficeCode,
   Rule,
   RuleId,
+  RuleRef,
   SetPeriod,
   Source,
   TraceStep,
@@ -42,6 +43,8 @@ type BaseSpec = {
    * periods (`setPeriod`) and `false` for fixed statutory periods (e.g. R.71(3), Art. 87, Art. 99).
    */
   readonly extendable?: boolean;
+  /** The version that replaces this one because its reading of the law was wrong. */
+  readonly replacedBy?: RuleRef;
 };
 
 type FixedOrSetPeriod =
@@ -52,9 +55,10 @@ export type EpoPeriodRuleSpec = BaseSpec &
   FixedOrSetPeriod & {
     /**
      * Whether Rule 126(2)/127(2) EPC notification delivery and the >7-day late-receipt safeguard
-     * note apply. Defaults to `true`. Set `false` for publication- or priority-anchored periods.
+     * note apply. Defaults to `true`. Set `false` for publication- or priority-anchored periods. A
+     * list names the trigger events that are notifications, for a rule with events of the two kinds.
      */
-    readonly delivery?: boolean;
+    readonly delivery?: boolean | readonly EventCode[];
   };
 
 type DpmaPeriodSpec =
@@ -69,6 +73,12 @@ export type DpmaPeriodRuleSpec = BaseSpec &
      * the last day of the target month (e.g. § 5 Abs. 1 Satz 3 GebrMG). Defaults to `false`.
      */
     readonly endOfMonth?: boolean;
+    /**
+     * A limit in years from `secondaryDate` (`from` names that date): the period ends on the earlier
+     * of its own end and the end of the limit. The trigger is refused without `secondaryDate`. The
+     * limit is not moved past a closed day, because it is not settled if § 193 BGB moves it.
+     */
+    readonly limit?: { readonly years: number; readonly cite: string; readonly from: string };
   };
 
 export type PctLaterOf = {
@@ -84,11 +94,20 @@ export type PctPeriodRuleSpec = BaseSpec &
   (
     | { readonly months: number; readonly laterOf?: undefined }
     | { readonly months?: undefined; readonly laterOf: PctLaterOf }
-  );
+  ) & {
+    /**
+     * `'none'`: the day is not moved past a closed day. Use it when the document does not go to the
+     * International Bureau: Rule 80.5 PCT then reads the closed days of an office that the library
+     * does not know. Without it, the day moves on the calendar of the International Bureau.
+     */
+    readonly closure?: 'none';
+    /** The citation of the `start` step, when it is not the one of version 1. */
+    readonly startCite?: string;
+  };
 
 type ExtensionInfo = { readonly baseMonths: number; readonly addMonths: number };
 
-const EXTENDERS = new WeakMap<Rule, (input: TriggerInput, addMonths: number, calendars: Calendars) => Due>();
+const EXTENDERS = new WeakMap<Rule, (input: TriggerInput, addMonths: number, calendars: Calendars) => Due | Computation>();
 
 /**
  * Recomputes a prosecution rule with `addMonths` added to its base statutory or stated period
@@ -130,11 +149,12 @@ export function defineEpoPeriodRule(spec: EpoPeriodRuleSpec): Rule {
   const remedies = spec.remedies ?? [];
   const compute = (input: TriggerInput, calendars: Calendars, months: number, extension: ExtensionInfo | null): Due => {
     const { documentDate, receivedAt } = input;
+    const delivered = typeof delivery === 'boolean' ? delivery : delivery.includes(input.event);
     const expiry = addMonths(documentDate, months);
     const { roll, missingNote } = rollWithProvisional('EPO', expiry, calendars, provisional);
     const periodText = formatPeriodCite(spec.periodCite, spec.setPeriod, months, extension, 'Rule 131(4) EPC');
     const trace: TraceStep[] = [];
-    if (delivery) {
+    if (delivered) {
       trace.push({ op: 'delivery', from: documentDate, to: documentDate, cite: 'Rule 126(2) EPC; Rule 127(2) EPC; OJ EPO 2023, A29' });
     }
     trace.push(
@@ -143,7 +163,7 @@ export function defineEpoPeriodRule(spec: EpoPeriodRuleSpec): Rule {
       roll,
     );
     let lateNote: Note | null = null;
-    if (delivery && receivedAt !== null) {
+    if (delivered && receivedAt !== null) {
       const lateDays = daysBetween(documentDate, receivedAt);
       if (lateDays > EPO_DELIVERY_GRACE_DAYS) {
         const extra = lateDays - EPO_DELIVERY_GRACE_DAYS;
@@ -170,8 +190,15 @@ export function defineDpmaPeriodRule(spec: DpmaPeriodRuleSpec): Rule {
   const fixedOrSet: number | SetPeriod =
     spec.setPeriod !== undefined ? spec.setPeriod : spec.years !== undefined ? spec.years * 12 : spec.months;
 
-  const compute = (input: TriggerInput, calendars: Calendars, months: number, extension: ExtensionInfo | null): Due => {
-    const { documentDate } = input;
+  const { limit } = spec;
+  const compute = (input: TriggerInput, calendars: Calendars, months: number, extension: ExtensionInfo | null): Due | Computation => {
+    const { documentDate, secondaryDate } = input;
+    if (limit !== undefined && (secondaryDate === undefined || secondaryDate === null)) {
+      return refuseInput(`${spec.id} v${spec.version} requires secondaryDate (${limit.from})`);
+    }
+    if (limit !== undefined && secondaryDate! > documentDate) {
+      return refuseInput(`${spec.id} v${spec.version}: secondaryDate (${limit.from}) ${secondaryDate} is after the document date ${documentDate}`);
+    }
     let expiry: LocalDate;
     const trace: TraceStep[] = [];
     if (fromEndOfMonth) {
@@ -193,8 +220,24 @@ export function defineDpmaPeriodRule(spec: DpmaPeriodRuleSpec): Rule {
     }
     const { roll, missingNote } = rollWithProvisional('DPMA-MUNICH', expiry, calendars, provisional);
     trace.push(roll);
-    const notes = buildNotes(spec.staticNotes, missingNote);
-    return { due: roll.to, unrolledDue: expiry, trace, notes, remedies };
+    if (limit === undefined) {
+      return { due: roll.to, unrolledDue: expiry, trace, notes: buildNotes(spec.staticNotes, missingNote), remedies };
+    }
+    const end = addMonths(secondaryDate!, limit.years * 12);
+    const limited = end < roll.to;
+    trace.push(
+      monthStep(secondaryDate!, end, limit.cite, '; § 188 Abs. 3 BGB'),
+      { op: 'earlier-of', from: limited ? roll.to : end, to: limited ? end : roll.to, cite: `${spec.periodCite}: the earlier day` },
+    );
+    const limitNote: Note | null = limited
+      ? {
+          kind: 'open-question',
+          cite: limit.cite,
+          text: `The limit of ${limit.years} years from ${limit.from} ends on ${end}, before the end of the period (${roll.to}). It is not settled if a closed day moves this limit (§ 193 BGB); the library does not move it. The day given is the earlier day.`,
+        }
+      : null;
+    const notes = buildNotes(spec.staticNotes, limitNote, missingNote);
+    return { due: limited ? end : roll.to, unrolledDue: limited ? end : expiry, trace, notes, remedies };
   };
   return buildExtendableRule(spec, 'DPMA-MUNICH', fixedOrSet, compute);
 }
@@ -225,16 +268,16 @@ export function definePctPeriodRule(spec: PctPeriodRuleSpec): Rule {
         const primaryWins = primaryExpiry >= secondaryExpiry;
         const expiry = primaryWins ? primaryExpiry : secondaryExpiry;
         const earlier = primaryWins ? secondaryExpiry : primaryExpiry;
-        const { roll, missingNote } = rollWithProvisional('WIPO-IB', expiry, calendars, provisional);
+        const closure = pctClosure(spec.closure, expiry, calendars, provisional);
         const trace: TraceStep[] = [
-          { op: 'start', from: documentDate, to: startDay(documentDate), cite: 'Rule 80.1 PCT; Rule 80.2 PCT' },
+          { op: 'start', from: documentDate, to: startDay(documentDate), cite: spec.startCite ?? 'Rule 80.1 PCT; Rule 80.2 PCT' },
           monthStep(documentDate, primaryExpiry, `${laterOf.primaryCite}; Rule 80.2 PCT`, ', last day of the month'),
           monthStep(secondaryDate, secondaryExpiry, `${laterOf.secondaryCite}; Rule 80.2 PCT`, ', last day of the month'),
           { op: 'later-of', from: earlier, to: expiry, cite: `${spec.periodCite}: whichever expires later` },
-          roll,
+          ...closure.steps,
         ];
-        const notes = buildNotes(spec.staticNotes, missingNote);
-        return { due: roll.to, unrolledDue: expiry, trace, notes, remedies };
+        const notes = buildNotes(spec.staticNotes, closure.missingNote);
+        return { due: closure.due, unrolledDue: expiry, trace, notes, remedies };
       },
     });
   }
@@ -242,24 +285,40 @@ export function definePctPeriodRule(spec: PctPeriodRuleSpec): Rule {
   const compute = (input: TriggerInput, calendars: Calendars, months: number, extension: ExtensionInfo | null): Due => {
     const { documentDate } = input;
     const expiry = addMonths(documentDate, months);
-    const { roll, missingNote } = rollWithProvisional('WIPO-IB', expiry, calendars, provisional);
+    const closure = pctClosure(spec.closure, expiry, calendars, provisional);
     const cite = formatPeriodCite(spec.periodCite, undefined, months, extension, 'Rule 80.2 PCT');
     const trace: TraceStep[] = [
-      { op: 'start', from: documentDate, to: startDay(documentDate), cite: 'Rule 80.1 PCT' },
+      { op: 'start', from: documentDate, to: startDay(documentDate), cite: spec.startCite ?? 'Rule 80.1 PCT' },
       monthStep(documentDate, expiry, cite, ', last day of the month'),
-      roll,
+      ...closure.steps,
     ];
-    const notes = buildNotes(spec.staticNotes, missingNote);
-    return { due: roll.to, unrolledDue: expiry, trace, notes, remedies };
+    const notes = buildNotes(spec.staticNotes, closure.missingNote);
+    return { due: closure.due, unrolledDue: expiry, trace, notes, remedies };
   };
   return buildExtendableRule(spec, 'WIPO-IB', spec.months, compute);
+}
+
+/** The closure step of a PCT period: none for `'none'`, else the roll on the calendar of the International Bureau. */
+function pctClosure(
+  closure: 'none' | undefined,
+  expiry: LocalDate,
+  calendars: Calendars,
+  provisional: boolean,
+): { readonly steps: readonly TraceStep[]; readonly due: LocalDate; readonly missingNote: CalendarMissingNote | null } {
+  if (closure === 'none') return { steps: [], due: expiry, missingNote: null };
+  const { roll, missingNote } = rollWithProvisional('WIPO-IB', expiry, calendars, provisional);
+  return { steps: [roll], due: roll.to, missingNote };
+}
+
+function refuseInput(detail: string): Computation {
+  return { ok: false, error: 'invalid-input', detail };
 }
 
 function buildExtendableRule(
   spec: BaseSpec,
   office: OfficeCode,
   period: number | SetPeriod,
-  compute: (input: TriggerInput, calendars: Calendars, months: number, extension: ExtensionInfo | null) => Due,
+  compute: (input: TriggerInput, calendars: Calendars, months: number, extension: ExtensionInfo | null) => Due | Computation,
 ): Rule {
   const meta = ruleMetadata(spec, office);
   if (typeof period === 'number') {
@@ -293,6 +352,7 @@ function ruleMetadata(spec: BaseSpec, office: OfficeCode) {
     effectiveTo: spec.effectiveTo,
     reviewedBy: spec.reviewedBy,
     legalSource: spec.legalSource,
+    ...(spec.replacedBy === undefined ? {} : { replacedBy: spec.replacedBy }),
   };
 }
 
