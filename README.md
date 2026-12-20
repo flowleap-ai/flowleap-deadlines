@@ -66,6 +66,9 @@ Each trace step has `op`, `from`, `to` and `cite`:
 | `start` | The computation starts on the day after the delivery. | Rule 131(2) EPC |
 | `add-period` | The period ends in the later month on the day with the same number. When the office sets the period, the citation gives the months from `periodMonths`, for example `4 months set in the communication`. | The rule of the period; Rule 131(4) EPC |
 | `month-end` | The later month has no day with that number, so the period ends on the last day of that month. This step replaces `add-period`. | The rule of the period; Rule 131(4) EPC |
+| `later-of` | The period ends on the later of two days. `from` is the earlier day and `to` is the later day. | The rule of the period |
+| `earlier-of` | The period ends on the earlier of two days, for example its own end and a limit in years. `from` is the later day and `to` is the earlier day. | The rule of the period |
+| `day-before` | The last day is the day before an event. No closed day moves it. | The rule of the period |
 | `closure-roll` | A period that ends on a closed day ends on the next day on which all filing offices are open. `from` and `to` are the same when the day is open. The citation names each calendar that the step read. | Rule 134(1) EPC; the OJ notice of each calendar |
 
 The library computes the earliest safe date. When a law gives a later date that depends on a fact that the library cannot prove, the library gives a note and does not change the date. In version 1 of each rule this is the late receipt of Rule 126(2) and Rule 127(2) EPC: when `receivedAt` is more than seven days after the document date, the note gives the number of extra days and the later date before Rule 134(1) EPC. The extra days count from the end of the period before Rule 134(1) EPC, not from the due date after the closure roll (Guidelines E-II, 2.3). A `receivedAt` before the document date changes nothing: the date that the document bears is the deemed receipt (OJ EPO 2023, A29, section II).
@@ -97,6 +100,22 @@ The library never guesses a date. It refuses with a named error:
 Both version 1 rules start on 1 November 2023 because the delivery rules of Rule 126(2) and Rule 127(2) EPC changed on that day. They apply to documents to be notified on or after that day (CA/D 10/22, Article 3, OJ EPO 2022, A101), and the date that the document bears decides (OJ EPO 2023, A29, section V). Version 1 does not compute remedies, a disruption under Rule 134(2) EPC, an extension under Rule 134(5) EPC, or an extension under the second sentence of Rule 134(1) EPC when the EPO's electronic filing services cannot receive documents. The EPO announces such an outage in a separate notice; a person must check for one.
 
 The law does not fix the period of an Art. 94(3) communication. Rule 71(1) EPC says "within a period to be specified", and Rule 132(2) EPC limits a period that the EPO specifies to two to four months, in certain circumstances up to six months. The communication must state the period (Guidelines C-III, 4.2). In practice it is four months for substantive matters and two months for minor or formal deficiencies (Guidelines E-VIII, 1.2). `ep.a94-3.examination-communication` version 1 therefore takes the period as `periodMonths` and refuses a trigger without it. Version 1 does not compute an extension on request under Rule 132(2) EPC: the EPO tells the parties the new time limit, which counts from the start of the original period (Guidelines E-VIII, 1.6.1). `remedies` is empty, but the law has further processing for a missed reply (Article 121 EPC, Rule 135 EPC, Guidelines C-III, 4.2 and E-VIII, 2).
+
+### Version 2 of seven prosecution rules
+
+An independent check ([docs/verification/2026-12-19-f58-prosecution-pack-v1.md](docs/verification/2026-12-19-f58-prosecution-pack-v1.md)) found that version 1 of seven rules can give a day later than the true last day. Each has a version 2. Version 1 stays and computes as before, so that a stored deadline can be recomputed, but it has `replacedBy`, and `rulesFor` does not give it. `ruleById(id)` gives version 2; `ruleById(id, 1)` gives version 1.
+
+| Rule | Version 2 trigger and input | What version 2 does |
+|---|---|---|
+| `ep.r70-2.confirm-proceed` | `EPO:ESR-PUB`: the Bulletin mention of the search report. `EPO:R70(2)-EURO-PCT`: the communication after a supplementary European search. | Six months from the Bulletin mention, with no delivery step. For the Euro-PCT communication, six months from the notification. The event `EPO:R70(2)` of version 1 is not a trigger. |
+| `ep.r70a.eesr-reply` | The same two events. | The same two periods. The event `EPO:R70a` of version 1 is not a trigger: the communication under Rule 70a(1) EPC does not start the period. |
+| `ep.r36.divisional-window` | `EPO:GRANT`: the date on which the Bulletin mentions the grant. | The day before that date. Rule 134 EPC does not move it and the law has no remedy. Version 1 counted four months from the Rule 71(3) communication. |
+| `pct.a8.priority-year` | `PCT:PRIORITY` | Twelve months, not moved past a closed day. A note says that the receiving Office decides the closed days. |
+| `pct.ch2.demand` | `PCT:ISR`, with the priority date in `secondaryDate` | The later of the two periods, not moved past a closed day. A note says that the examining Authority decides the closed days. |
+| `pct.a22-39.national-phase` | `PCT:PRIORITY` | 30 months, not moved past a closed day. Notes: each Office decides its closed days; a national law can give more time; the 20 months still apply for the national Office of two States. |
+| `dpma.gebrmg-5.utility-model-branchoff` | `DPMA:BRANCHOFF-TRIGGER`, with the filing date of the patent application in `secondaryDate` | The earlier of the two months after the end of the month and ten years from the filing date. The trigger is refused without the filing date. The limit is not moved past a closed day. |
+
+Version 2 of a PCT rule reads no calendar. The day that it gives is the earliest of the days that an office can give under Rule 80.5 PCT.
 
 ## Renewal schedules
 
@@ -307,7 +326,7 @@ Each rule after grant has its own case file (`cases/up.renewal.v1.json`, `cases/
 
 1. Do not change a released rule version. A change of the law, or of our reading of it, is a new version.
 2. Add the file `src/rules/<rule id>.v<version>.ts`. Make the rule with `defineRule`, or a renewal rule with `defineRenewalRule`. Give the legal sources with their URLs, `effectiveFrom`, `effectiveTo`, the triggers, and `reviewedBy`. When the office sets the period in the document, give `setPeriod` with the range that the law allows; `due` then gets the checked `periodMonths`. When the new version replaces an old one, set `effectiveTo` of the old version to the day before `effectiveFrom` of the new version.
-3. Add the rule to `rules` (or `renewalRules`) in `src/index.ts`.
+3. Add the rule to `rules` (or `renewalRules`) in `src/index.ts`. When the new version corrects a wrong reading of the law, give the old version `replacedBy` with the id and the number of the new version: `rulesFor` then gives only the new version.
 4. Write `cases/<rule id>.v<version>.json` first. Derive each expected date from the legal text, not from a run of the code.
 5. Run `npm run build` and `npm test`. Commit `dist/` with the source.
 

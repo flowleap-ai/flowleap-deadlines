@@ -14,7 +14,7 @@ export function parseEventCode(value) {
  * a range of whole months from 1 up.
  */
 export function defineRule(definition) {
-    const { due: _due, setPeriod: _setPeriod, ...rule } = definition;
+    const { due: _due, setPeriod: _setPeriod, replacedBy, ...rule } = definition;
     const name = `${rule.id} v${rule.version}`;
     let setPeriod = null;
     let dueOf;
@@ -31,6 +31,7 @@ export function defineRule(definition) {
     }
     return {
         ...rule,
+        replacedBy: replacedBy ?? null,
         setPeriod,
         compute(input, calendars) {
             const invalid = invalidInput(input);

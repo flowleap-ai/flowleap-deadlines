@@ -64,7 +64,7 @@ test('the built package exposes multi-office calendars, horizon, rolling, and un
   assert.equal(ext.ok, true);
   assert.equal(ext.unrolledDue, '2026-04-30');
   assert.equal(ext.due, '2026-04-30');
-  assert.equal(rules.length, 25);
+  assert.equal(rules.length, 32);
   assert.equal(ruleById('dpma.intpatueg-31.de-national-phase')?.office, 'DPMA-MUNICH');
   assert.deepEqual(remediesFor('ep.r71-3.grant-communication'), ['ep.r135.further-processing']);
 });

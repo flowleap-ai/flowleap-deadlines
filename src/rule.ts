@@ -1,10 +1,10 @@
 import { CalendarMissing } from './calendars.ts';
 import { parseLocalDate } from './date.ts';
-import type { Calendars, Computation, ComputationError, EventCode, LocalDate, Rule, SetPeriod, TriggerInput } from './types.ts';
+import type { Calendars, Computation, ComputationError, EventCode, LocalDate, Rule, RuleRef, SetPeriod, TriggerInput } from './types.ts';
 
 export type Due = Omit<Extract<Computation, { ok: true }>, 'ok' | 'unrolledDue'> & { readonly unrolledDue?: LocalDate };
 
-type Definition = Omit<Rule, 'compute' | 'setPeriod'>;
+type Definition = Omit<Rule, 'compute' | 'setPeriod' | 'replacedBy'> & { readonly replacedBy?: RuleRef };
 
 /**
  * `due` computes the due date of a trigger that the rule accepts, and may throw `CalendarMissing`. A
@@ -29,7 +29,7 @@ export function parseEventCode(value: string): EventCode {
  * a range of whole months from 1 up.
  */
 export function defineRule(definition: RuleDefinition): Rule {
-  const { due: _due, setPeriod: _setPeriod, ...rule } = definition;
+  const { due: _due, setPeriod: _setPeriod, replacedBy, ...rule } = definition;
   const name = `${rule.id} v${rule.version}`;
   let setPeriod: SetPeriod | null = null;
   let dueOf: (input: TriggerInput, calendars: Calendars) => Due | Computation;
@@ -45,6 +45,7 @@ export function defineRule(definition: RuleDefinition): Rule {
   }
   return {
     ...rule,
+    replacedBy: replacedBy ?? null,
     setPeriod,
     compute(input, calendars) {
       const invalid = invalidInput(input);

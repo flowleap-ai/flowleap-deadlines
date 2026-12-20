@@ -50,6 +50,7 @@ export const epR70_1ExamRequestV1 = defineEpoPeriodRule({
 export const epR70_2ConfirmProceedV1 = defineEpoPeriodRule({
   id: 'ep.r70-2.confirm-proceed' as RuleId,
   version: 1,
+  replacedBy: { id: 'ep.r70-2.confirm-proceed' as RuleId, version: 2 },
   trigger: [parseEventCode('EPO:R70(2)')],
   effectiveFrom: EPO_DELIVERY_2023,
   effectiveTo: null,
@@ -70,6 +71,7 @@ export const epR70_2ConfirmProceedV1 = defineEpoPeriodRule({
 export const epR70aEesrReplyV1 = defineEpoPeriodRule({
   id: 'ep.r70a.eesr-reply' as RuleId,
   version: 1,
+  replacedBy: { id: 'ep.r70a.eesr-reply' as RuleId, version: 2 },
   trigger: [parseEventCode('EPO:R70a')],
   effectiveFrom: EPO_DELIVERY_2023,
   effectiveTo: null,
@@ -237,6 +239,7 @@ export const epR135FurtherProcessingV1 = defineEpoPeriodRule({
 export const epR36DivisionalWindowV1 = defineEpoPeriodRule({
   id: 'ep.r36.divisional-window' as RuleId,
   version: 1,
+  replacedBy: { id: 'ep.r36.divisional-window' as RuleId, version: 2 },
   trigger: [parseEventCode('EPO:R71(3)')],
   effectiveFrom: EPO_DELIVERY_2023,
   effectiveTo: null,

@@ -143,6 +143,7 @@ export const dpmaIntpatueg31DeNationalPhaseV1 = defineDpmaPeriodRule({
 export const dpmaGebrmg5UtilityModelBranchoffV1 = defineDpmaPeriodRule({
     id: 'dpma.gebrmg-5.utility-model-branchoff',
     version: 1,
+    replacedBy: { id: 'dpma.gebrmg-5.utility-model-branchoff', version: 2 },
     trigger: [parseEventCode('DPMA:BRANCHOFF-TRIGGER')],
     effectiveFrom: PATG_BASE_FROM,
     effectiveTo: null,

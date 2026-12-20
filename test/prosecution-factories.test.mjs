@@ -492,17 +492,17 @@ test('extendProsecutionRule always recomputes from unrolled statutory base befor
 
 test('v1 25-rule prosecution pack registry, ruleById, remediesFor, and DPMA office-action extension', () => {
   // Exact rule inventory: 13 EPO (2 legacy + 11 new) + 8 DPMA + 4 PCT = 25
-  assert.equal(rules.length, 25);
+  assert.equal(rules.length, 32);
   assert.equal(epoProsecutionRules.length, 11);
   assert.equal(dpmaProsecutionRules.length, 8);
   assert.equal(pctProsecutionRules.length, 4);
-  assert.equal(rules.filter((r) => r.office === 'EPO').length, 13);
-  assert.equal(rules.filter((r) => r.office === 'DPMA-MUNICH').length, 8);
-  assert.equal(rules.filter((r) => r.office === 'WIPO-IB').length, 4);
+  assert.equal(rules.filter((r) => r.office === 'EPO').length, 16);
+  assert.equal(rules.filter((r) => r.office === 'DPMA-MUNICH').length, 9);
+  assert.equal(rules.filter((r) => r.office === 'WIPO-IB').length, 7);
 
   // Unique (id, version) and official https legalSource URLs on every rule
   const keys = new Set(rules.map((r) => `${r.id}@${r.version}`));
-  assert.equal(keys.size, 25);
+  assert.equal(keys.size, 32);
   for (const rule of rules) {
     assert.ok(rule.legalSource.length > 0, `${rule.id} missing legalSource`);
     for (const src of rule.legalSource) {

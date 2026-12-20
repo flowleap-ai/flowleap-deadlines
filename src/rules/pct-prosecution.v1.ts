@@ -13,6 +13,7 @@ const PCT_R80_SOURCE: Source = { cite: 'Rule 80 PCT', url: 'https://www.wipo.int
 export const pctA8PriorityYearV1 = definePctPeriodRule({
   id: 'pct.a8.priority-year' as RuleId,
   version: 1,
+  replacedBy: { id: 'pct.a8.priority-year' as RuleId, version: 2 },
   trigger: [parseEventCode('PCT:PRIORITY')],
   effectiveFrom: PCT_BASE_FROM,
   effectiveTo: null,
@@ -62,6 +63,7 @@ export const pctA19AmendmentsV1 = definePctPeriodRule({
 export const pctCh2DemandV1 = definePctPeriodRule({
   id: 'pct.ch2.demand' as RuleId,
   version: 1,
+  replacedBy: { id: 'pct.ch2.demand' as RuleId, version: 2 },
   trigger: [parseEventCode('PCT:ISR')],
   effectiveFrom: PCT_R54BIS_FROM,
   effectiveTo: null,
@@ -85,6 +87,7 @@ export const pctCh2DemandV1 = definePctPeriodRule({
 export const pctA22_39NationalPhaseV1 = definePctPeriodRule({
   id: 'pct.a22-39.national-phase' as RuleId,
   version: 1,
+  replacedBy: { id: 'pct.a22-39.national-phase' as RuleId, version: 2 },
   trigger: [parseEventCode('PCT:PRIORITY')],
   effectiveFrom: PCT_30M_FROM,
   effectiveTo: null,

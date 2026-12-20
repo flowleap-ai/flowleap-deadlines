@@ -9,8 +9,11 @@ import { wipoIb2025 } from './calendars/wipo-ib-2025.ts';
 import { wipoIb2026 } from './calendars/wipo-ib-2026.ts';
 import { wipoIb2027 } from './calendars/wipo-ib-2027.ts';
 import { dpmaProsecutionRules } from './rules/dpma-prosecution.v1.ts';
+import { dpmaProsecutionRulesV2 } from './rules/dpma-prosecution.v2.ts';
 import { epoProsecutionRules } from './rules/epo-prosecution.v1.ts';
+import { epoProsecutionRulesV2 } from './rules/epo-prosecution.v2.ts';
 import { pctProsecutionRules } from './rules/pct-prosecution.v1.ts';
+import { pctProsecutionRulesV2 } from './rules/pct-prosecution.v2.ts';
 import type { Calendars, EventCode, RenewalRule, Rule, RuleId, UsPatentFacts } from './types.ts';
 export type * from './types.ts';
 export { CalendarMissing, calendarHorizon, calendars, hasCalendarHorizon, rollClosure, rollOnOfficeCalendar, } from './calendars.ts';
@@ -22,6 +25,7 @@ export { dpmaMunich2025, dpmaMunich2026, dpmaMunich2027, dpmaMunich2028, epo2025
 /** Every rule version of the library. Old versions stay, so a stored deadline can be recomputed. */
 export declare const rules: readonly Rule[];
 export { dpmaProsecutionRules, epoProsecutionRules, pctProsecutionRules };
+export { dpmaProsecutionRulesV2, epoProsecutionRulesV2, pctProsecutionRulesV2 };
 /**
  * Overdue statutory remedy rule IDs indexed by prosecution rule ID.
  * Includes the original v1 EPO rules whose immutable v1 computation output remains unchanged, as well
@@ -42,5 +46,9 @@ export declare const renewalRules: readonly (RenewalRule | RenewalRule<UsPatentF
 export declare const epoCalendars: Calendars;
 /** Every shipped office calendar: EPO (2025–2027), DPMA-MUNICH (2025–2028), and WIPO-IB (2025–2027). */
 export declare const allCalendars: Calendars;
-/** The rule versions that `event` triggers. An empty list means that no rule knows the event. */
+/**
+ * The current rule versions that `event` triggers. An empty list means that no rule knows the event.
+ * A version that a later version replaced (`replacedBy`) is not in the list; `ruleById` with its
+ * version number still gives it.
+ */
 export declare function rulesFor(event: EventCode): readonly Rule[];

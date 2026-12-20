@@ -34,7 +34,7 @@ export type TriggerInput = {
 };
 
 export type TraceStep = {
-  readonly op: 'delivery' | 'start' | 'add-period' | 'month-end' | 'later-of' | 'closure-roll';
+  readonly op: 'delivery' | 'start' | 'add-period' | 'month-end' | 'later-of' | 'earlier-of' | 'day-before' | 'closure-roll';
   readonly from: LocalDate;
   readonly to: LocalDate;
   readonly cite: string;
@@ -109,6 +109,12 @@ export type Rule = {
   readonly setPeriod: SetPeriod | null;
   /** `null` until a qualified attorney signs off this version. */
   readonly reviewedBy: { readonly attorney: string; readonly date: LocalDate } | null;
+  /**
+   * The version that replaces this one because its reading of the law was wrong; `null` for a current
+   * version. A replaced version stays, and computes as before, so that a stored deadline can be
+   * recomputed. `rulesFor` does not give it.
+   */
+  readonly replacedBy: RuleRef | null;
   compute(input: TriggerInput, calendars: Calendars): Computation;
 };
 
